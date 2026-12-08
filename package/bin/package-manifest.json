@@ -35,15 +35,15 @@
     },
     {
       "path": "bin/poe2tpc_runtime.dll",
-      "sha256": "df465cbc1dca0187b5c261e64397262b2c772a40251623c807783195f508c266"
+      "sha256": "8fdfc65c61db49feafb95e95910a2467d9c364e177f36a9b101278e6715bae6a"
     },
     {
       "path": "bin/poe2tpc_runtime_v90.dll",
-      "sha256": "df465cbc1dca0187b5c261e64397262b2c772a40251623c807783195f508c266"
+      "sha256": "8fdfc65c61db49feafb95e95910a2467d9c364e177f36a9b101278e6715bae6a"
     },
     {
       "path": "bin/supported-builds.json",
-      "sha256": "79fa1fd161136904b76b21ef460de0b638dcb79741ff37ff3f678451db5482ee"
+      "sha256": "c4fb8eef06c8447ee6a9b2fdf7b8c8ed6661bb514e33dbb8e4ac08dda1a92949"
     },
     {
       "path": "config/runtime.defaults.ini",

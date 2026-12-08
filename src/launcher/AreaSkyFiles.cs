@@ -33,6 +33,17 @@ namespace Poe2Tpc
             string dir=Dir(root), index=Path.Combine(dir,"_.index.bin"), bundle=Path.Combine(dir,BundleName);
             string recipe=Path.Combine(release,"skies"), record=Path.Combine(dir,MarkerName);
             string[] h=ReadHashes(Path.Combine(recipe,"hashes.txt"));
+            // Self-heal leftovers from interrupted or older sessions so a retry can rebuild:
+            // finish any stale session, drop orphaned stage/bundle files, and put the stock
+            // index back over a drifted one using the backup before gating on the pin.
+            if(File.Exists(record)) Restore(root);
+            foreach(string leftover in new[]{index+".poe2tpc-sky-stage",bundle+".stage",bundle})
+                if(File.Exists(leftover)) File.Delete(leftover);
+            string original=index+".poe2tpc-sky-original";
+            if(File.Exists(original)){
+                if(ReleaseFiles.HashFile(index)!=ReleaseFiles.HashFile(original)) File.Copy(original,index,true);
+                File.Delete(original);
+            }
             if(!File.Exists(index) || ReleaseFiles.HashFile(index)!=h[0]) return false;
             foreach(string file in new[]{record,index+".poe2tpc-sky-original",index+".poe2tpc-sky-stage",bundle,bundle+".stage"})
                 if(File.Exists(file)) throw new IOException("An existing sky file needs recovery at "+file);

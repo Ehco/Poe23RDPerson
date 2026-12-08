@@ -10,3 +10,5 @@ Thumbs.db
 desktop.ini
 # generated per-machine caches
 tools/node_modules/.cache/
+# keep the prebuilt third-party link input
+!src/native/build_obj/minhook.lib
