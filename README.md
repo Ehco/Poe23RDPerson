@@ -52,3 +52,7 @@ Coverage: **256 weather attachments / 868 of 870 environments**. See
   [DEVELOPER-START.txt](DEVELOPER-START.txt).
 - The working history lives in the project notes; QA artefacts (`qa/*.json`) are the source
   of truth for what is preset where.
+
+PROBE1 <font color="#8250df">purpleprobe</font>
+PROBE2 <span style="color:#e5484d">redprobe</span>
+PROBE3 <p style="border:1px solid red;">boxprobe</p>
