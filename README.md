@@ -15,7 +15,7 @@ Grab the [`install/Poe2Tpc/`](install/Poe2Tpc) folder — it is self-contained:
 | `Poe2Tpc.exe` | The launcher/player exe. Finds your Steam library, builds/patches the sky + terrain assets, starts the game, restores the stock index on exit. |
 | `config/runtime.ini` | The current trainer settings (camera layout, third-person values, terrain/decoration distance, Alt-cursor behaviour). |
 | `config/runtime.defaults.ini`, `supported-builds.json`, `terrain-fields.tsv` | Factory defaults, supported client builds, terrain field map. |
-| `skies/` | All 13 sky panoramas (5 originals, Cemetery Vigil, 7 palette variants) as 4096×2048 PNG art + 2048×1024 DDS/headers + the recipe and colour-atlas CSVs. |
+| `skies/` | All 13 sky panoramas (5 originals, Cemetery Vigil, 7 palette variants) as 4096×2048 DDS/headers + the recipe and colour-atlas CSVs. Source PNG art lives in the repo at `src/launcher/skies/art/`. |
 | `START HERE.txt` | In-game controls and first-run notes. |
 
 Run `Poe2Tpc.exe`, log in, press Play. **F8** toggles third person, **F10** opens settings,

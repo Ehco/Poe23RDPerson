@@ -19,11 +19,16 @@ def header(width, height, mips, preview):
 def build(source, output):
     sky = prepare_panorama(source)
     width, height = 4096, 2048
-    count = width.bit_length()
+    # Single mip: a dome samples huge triangles, so a full mip chain lets the renderer
+    # pick a low mip and the whole sky turns soft and blocky. Skyboxes ship mip 0 only.
+    count = 1
+    BAYER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]], dtype=np.float32) / 16.0 - 0.5
     body = bytearray(header(width, height, count, False))
     for level in range(count):
         w, h = max(1, width >> level), max(1, height >> level)
-        rgb = np.rint(cv2.resize(sky, (w, h), interpolation=cv2.INTER_AREA)).clip(0, 255).astype(np.uint8)
+        rgb = cv2.resize(sky, (w, h), interpolation=cv2.INTER_AREA).astype(np.float32)
+        # Ordered dither breaks BC1 banding on the smooth gradients before quantisation.
+        rgb = np.clip(rgb + np.tile(BAYER, (h // 4, w // 4))[..., None] * 2.0, 0, 255).astype(np.uint8)
         edge = (rgb[:, 0].astype(float) + rgb[:, -1]) * 0.5
         rgb[:, :min(4,w)] = rgb[:, -min(4,w):] = edge.astype(np.uint8)[:, None]
         encoded = io.BytesIO()
@@ -38,7 +43,7 @@ def build(source, output):
         tiny.extend(cv2.cvtColor(np.rint(rgb).astype(np.uint8), cv2.COLOR_RGB2RGBA).tobytes())
     (output / (source.stem + '.dds')).write_bytes(body)
     (output / (source.stem + '.dds.header')).write_bytes(struct.pack('<7I', 3, width, height, count, 205, len(tiny), len(body)) + tiny)
-    print(source.stem, len(body), '12 checked panorama joins')
+    print(source.stem, len(body), 'single-mip panorama join checked')
 
 
 if __name__ == '__main__':
