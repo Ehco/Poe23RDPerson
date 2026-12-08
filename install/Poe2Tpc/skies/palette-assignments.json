@@ -1,0 +1,74 @@
+{
+ "Moss / olive": {
+  "base": "Dreadnought",
+  "dist": 21.2,
+  "direct": false,
+  "sky": "variant-moss-olive"
+ },
+ "Sand / ochre": {
+  "base": "Dreadnought",
+  "dist": 17.8,
+  "direct": false,
+  "sky": "variant-sand-ochre"
+ },
+ "Warm earth / sepia": {
+  "base": "Dreadnought",
+  "dist": 16.6,
+  "direct": false,
+  "sky": "variant-warm-earth-sepia"
+ },
+ "Crimson / umber": {
+  "base": "Dreadnought",
+  "dist": 20.4,
+  "direct": false,
+  "sky": "variant-crimson-umber"
+ },
+ "Ember / copper": {
+  "base": "Dreadnought",
+  "dist": 19.2,
+  "direct": false,
+  "sky": "variant-ember-copper"
+ },
+ "Charcoal / soot": {
+  "base": "Cemetery Vigil",
+  "dist": 13.5,
+  "direct": true,
+  "sky": "cemetery-vigil"
+ },
+ "Midnight blue": {
+  "base": "Night",
+  "dist": 13.6,
+  "direct": true,
+  "sky": "night"
+ },
+ "Storm blue / slate": {
+  "base": "Alpine",
+  "dist": 7.8,
+  "direct": true,
+  "sky": "alpine"
+ },
+ "Lagoon / teal": {
+  "base": "Coast",
+  "dist": 16.2,
+  "direct": false,
+  "sky": "variant-lagoon-teal"
+ },
+ "Glacial blue": {
+  "base": "Alpine",
+  "dist": 7.5,
+  "direct": true,
+  "sky": "alpine"
+ },
+ "Violet / plum": {
+  "base": "Night",
+  "dist": 12.7,
+  "direct": true,
+  "sky": "night"
+ },
+ "Ash / silver": {
+  "base": "Red Vale",
+  "dist": 12.4,
+  "direct": false,
+  "sky": "variant-ash-silver"
+ }
+}

@@ -1,0 +1,64 @@
+Poe2Tpc camera changes for Path of Exile 2 Steam 0.5.5h
+
+43 changes since the supplied v90 project. Related implementation details count as one change.
+
+Camera and movement
+01. Restored the two shoulder offsets and the preferred +62 starting view.
+02. Sample the player and camera eye together so strafing does not rotate the view between updates.
+03. Interpolate camera poses at render time using an 18 ms history offset.
+04. Follow the orbit arc through fast turns and the wrap between +180 and -180 degrees.
+05. Reset camera history on area changes, large position jumps and stale samples.
+06. Run the camera update on a high-resolution 8 ms timer with a fallback.
+07. Removed the default speed-related zoom kick during movement and reversals.
+08. Restored wheel distance control and separated it from the game's own wheel zoom.
+09. Added floor clearance at close zoom and low pitch.
+10. Kept movement camera-relative and made mouse-only orbit the standard behavior. Move-facing and auto-swing default to off.
+11. Rotate the movement direction the game sampled and discard short keyboard impulses after key-up.
+12. Gently correct sideways drift during quick W/S reversals. Turning, attacking and sidestepping release that correction.
+13. Zoom along the reticle sightline with the standard shoulder camera. The floor limit can stop an inward zoom early.
+14. Keep the gameplay pointer at the reticle between mouse samples and release it for F10, Alt, other windows and the native camera.
+15. Give each camera hotkey its own key-down state so holding one cannot repeatedly trigger another.
+
+Settings and scenery
+16. Rebuilt F10 with a Path of Exile-inspired dark bronze design, an original compass graphic and four labeled tabs.
+17. Kept the system pointer visible and usable over the settings panel, including the first frame it opens.
+18. Added monitor-aware panel placement and high-DPI sizing.
+19. Added precise numeric value editing and corrected sensitivity display and slider rounding.
+20. Connected the orbit-response setting to the visible turn smoothing.
+21. Added Reset framing to recover the preferred shoulder view.
+22. Fixed preset list initialization, saving, recalling and deletion, plus an out-of-bounds slider-lock access.
+23. Added six mirrored shoulder presets and four additional views. Built-in viewpoints preserve the current heading and the player's control settings.
+24. Added a rebindable shoulder-swap key and a short, reversible eased transition between shoulders.
+25. Added a scenery-distance control for shared static decorations using the game's own longer-distance templates. Its effect was observed on the snowy ridge.
+26. Added automatic backup, fixed-build checks and restoration for temporary scenery changes when the game exits.
+
+Launcher and distribution
+27. Added a one-file Windows launcher with a control guide and bundled runtime.
+28. Added Steam install discovery through running processes, registries, library manifests and a search across mounted drives.
+29. Added first-launch input setup, with an original-preferences backup and retention of the player's unrelated options.
+30. Wait for character entry into the world before activating the camera. Recognize a camera already loaded in the current session.
+31. Verify the game version and individual release files before loading. Store camera settings and logs per user.
+32. Added build checks for Steam library formats, custom install locations, settings preservation, camera geometry and rapid directional reversals.
+
+Terrain, skies and targeting
+33. Indexed the camera clipping distance for 514 gameplay environment definitions. Longer map-authored distances take precedence.
+34. Added an independent F10 terrain-distance slider with a 19,800-unit maximum. The launcher checks the original map archives and restores them after a session.
+35. Limited upward orbit using the current camera height, zoom and reticle height. Reversing the mouse at the stop responds immediately.
+36. Removed a second projectile-height correction that put the game pointer below the drawn crosshair. The pointer and reticle now use the same pixel rounding on every viewport.
+37. Created five original sky panoramas for desert, woodland, alpine, coastal and night settings. Each has 12 mip levels with matching left and right borders after texture compression.
+38. Attached the panoramas using the game's native sky material. The release assigns 46 local environment objects across 68 environment definitions and preserves their existing weather and audio components.
+39. Embedded the sky installation recipe and art in the single executable. The launcher verifies its new asset index and restores the original on exit.
+40. Re-pinned the sky recipe to the re-compressed asset index the December 8 game revision ships; every launch had been reporting "Area skies unavailable on this asset index." The launcher now builds the panorama bundle from the live index and restores the original on exit.
+41. Assigned one of the five panoramas to every area environment — 234 environments across 498 definitions, up from 46 across 68. Keyword biomes win, mixed matches resolve by keyword precedence, and indoor, fog and unmatched environments take the woodland sky, so no area keeps the stock sky.
+
+42. Terrain distance also applies to the installed environment overrides used by the Dreadnought and the Red Vale.
+43. F10 > Controls > Alt cursor switches between Hold and Toggle. Toggle releases the pointer on the first Left Alt press and resumes mouse-look on the next. The mode is saved; Hold remains the default.
+
+Test notes
+The snowy ridge is a repeatable reference for the scenery change. At the far position both trees appeared with the extended template. Restoring the original bundle made them disappear again.
+Native-resolution rendering reduced measured moving health-bar trails on this PC. The friend launcher leaves graphics choices alone.
+Repeated left-clicks and a held button each produced ten Chaos Bolt casts in the seven-second baseline. An occasional pause with other skills is still under test.
+In the Red Vale, 9,900 units revealed a band of distant forest and 19,800 revealed another row. Two higher test distances produced no further stable scenery at those viewpoints.
+The Dreadnought's copper clouds were seen in live third person. Outdoor assignments outside the tested areas have only been checked against their installed assets. Hideout decoration pop-in can still occur.
+Earlier live recordings cover rapid movement, shoulder changes, high-angle casting and Red Vale combat. Projectile alignment across every skill and terrain slope remains unverified.
+The all-area sky pass was verified live on 2026-12-08: the launcher reports "Area skies active", the installed bundle and patched index match the recipe hashes, and the third-person camera engages in the world. The terrain index was re-scanned across both asset trees (18,540 archives); every map with an authored camera distance is covered, and areas without one keep the engine's own distance.

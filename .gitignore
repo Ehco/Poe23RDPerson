@@ -1,0 +1,12 @@
+# build artifacts
+src/native/build_obj/
+src/native/build_log.txt
+obj/
+bin/Debug/
+bin/Release/
+__pycache__/
+*.pyc
+Thumbs.db
+desktop.ini
+# generated per-machine caches
+tools/node_modules/.cache/

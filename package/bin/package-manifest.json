@@ -1,0 +1,61 @@
+{
+  "version": "0.5.5h-v90-smooth",
+  "files": [
+    {
+      "path": "Start Poe2Tpc.cmd",
+      "sha256": "aa0f12942472a2c73eb2b561170c2c4218f9111749dfa9e1d1835bd492591adb"
+    },
+    {
+      "path": "Start-Poe2Tpc.ps1",
+      "sha256": "7f682fc1b979979645a1c4157612e0911961f6ab553c0ccde602e5c1cb5e8946"
+    },
+    {
+      "path": "Stop Poe2Tpc.cmd",
+      "sha256": "c54ce9686a1e8611e808a44922a6031965ae40603e9e3bc773fc6fa92b3c57d0"
+    },
+    {
+      "path": "Stop-Poe2Tpc.ps1",
+      "sha256": "2295770aa3569ec8a7533a1330f7b4fb6a59c1164bb21e7c25bfa45e95d52913"
+    },
+    {
+      "path": "bin/Poe2Tpc.Injector.deps.json",
+      "sha256": "789871497558224f5997858697f7b5e29909ef0fa7b4fb3c70858d3a1835084c"
+    },
+    {
+      "path": "bin/Poe2Tpc.Injector.dll",
+      "sha256": "26d86b7e8b89bd59748b89478732bbbbb8ef2b97d7074f6480fe54bda7a26fb8"
+    },
+    {
+      "path": "bin/Poe2Tpc.Injector.exe",
+      "sha256": "02e955f195caa2fa4701aa0abe5d370da72773e775471118949ba69ee169d7f5"
+    },
+    {
+      "path": "bin/Poe2Tpc.Injector.runtimeconfig.json",
+      "sha256": "3e965cd7cfd553c2ff4e842d8d8019aaae2da0a21d92ff85a87573dd8d1b95c6"
+    },
+    {
+      "path": "bin/poe2tpc_runtime.dll",
+      "sha256": "df465cbc1dca0187b5c261e64397262b2c772a40251623c807783195f508c266"
+    },
+    {
+      "path": "bin/poe2tpc_runtime_v90.dll",
+      "sha256": "df465cbc1dca0187b5c261e64397262b2c772a40251623c807783195f508c266"
+    },
+    {
+      "path": "bin/supported-builds.json",
+      "sha256": "79fa1fd161136904b76b21ef460de0b638dcb79741ff37ff3f678451db5482ee"
+    },
+    {
+      "path": "config/runtime.defaults.ini",
+      "sha256": "387e0c80f405d819a1850861ca47c95390010b0b03c21a86c519ec8120fbb329"
+    },
+    {
+      "path": "SteamLibrary.cs",
+      "sha256": "ba7476ee32b0a8586d7e7ca28d99bcf27f65ac87afafada0dda998567b4f3ea6"
+    },
+    {
+      "path": "config/terrain-fields.tsv",
+      "sha256": "e8a50654cdcda8ab9102a38071738d4ef543342d0e9247e069822be6482e67cc"
+    }
+  ]
+}
