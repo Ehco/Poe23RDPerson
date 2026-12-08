@@ -62,8 +62,10 @@ namespace Poe2Tpc
                 f.Write(bytes,0,bytes.Length); f.Flush(true);
             }
             try {
+                string pano=Path.Combine(AppContext.BaseDirectory,"skies","panoramas");
+                if(!Directory.Exists(pano)) pano=Path.Combine(recipe,"panoramas");
                 var run=new ProcessStartInfo(Path.Combine(release,"bin","poe2-scenery.exe"),
-                    "skies "+Quote(dir)+" "+Quote(recipe)+" "+Quote(index+".poe2tpc-sky-stage")+" "+Quote(bundle+".stage"))
+                    "skies "+Quote(dir)+" "+Quote(recipe)+" "+Quote(index+".poe2tpc-sky-stage")+" "+Quote(bundle+".stage")+" "+Quote(pano))
                     {UseShellExecute=false,CreateNoWindow=true};
                 using(var process=Process.Start(run)) {
                     process.WaitForExit();

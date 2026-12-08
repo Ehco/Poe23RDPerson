@@ -10,10 +10,12 @@ from build_sky_textures import prepare_panorama, ROOT
 
 
 def header(width, height, mips, preview):
-    pixel = [32, 65, 0, 32, 255, 65280, 16711680, 4278190080] if preview else [32, 4, int.from_bytes(b'DX10', 'little'), 0, 0, 0, 0, 0]
-    data = [124, 0x2100F if preview else 0x21007, height, width, width * 4 if preview else 0, 1, mips,
+    # Uncompressed 32-bit RGBA: the dome must show the art exactly as authored, no block
+    # compression anywhere. The preview tier stays a tiny 32-bit texture as before.
+    pixel = [32, 65, 0, 32, 255, 65280, 16711680, 4278190080] if preview else [32, 0x40, 0, 24, 0x00FF0000, 0x0000FF00, 0x000000FF, 0]
+    data = [124, 0x2100F if preview else 0x21007, height, width, (width * 4 if preview else ((width * 24 + 31) // 32) * 4), 1, mips,
             *([0] * 11), *pixel, 0x401008, 0, 0, 0, 0]
-    return b'DDS ' + struct.pack('<31I', *data) + (b'' if preview else struct.pack('<5I', 72, 3, 0, 1, 0))
+    return b'DDS ' + struct.pack('<31I', *data) + (b'' if preview else struct.pack('<5I', 72, 3, 87, 3, 0))
 
 
 def build(source, output):
@@ -32,11 +34,11 @@ def build(source, output):
         # Ordered dither breaks BC1 banding on the smooth gradients before quantisation.
         if h >= 4 and w >= 4:
             rgb = rgb + np.tile(BAYER, (h // 4, w // 4))[..., None] * 2.0
-        rgb = np.clip(rgb, 0, 255).astype(np.uint8)
+        rgb = np.clip(rgb, 0, 255).astype(np.uint8)[..., :3]
         edge = (rgb[:, 0].astype(float) + rgb[:, -1]) * 0.5
         rgb[:, :min(4,w)] = rgb[:, -min(4,w):] = edge.astype(np.uint8)[:, None]
         encoded = io.BytesIO()
-        Image.fromarray(rgb).save(encoded, format='DDS', pixel_format='DXT1')
+        Image.fromarray(rgb).save(encoded, format='DDS')
         encoded.seek(0)
         decoded = np.asarray(Image.open(encoded).convert('RGB'))
         assert np.array_equal(decoded[:, 0], decoded[:, -1]), (source, level)

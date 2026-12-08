@@ -56,8 +56,10 @@ fn build(input: &Path, output: &Path, level: &str) -> Result<(), Box<dyn std::er
 
 fn main() {
     let args: Vec<_> = env::args_os().skip(1).collect();
-    let result = if args.len()==5 && args[0]=="skies" {
-        skies::build(Path::new(&args[1]),Path::new(&args[2]),Path::new(&args[3]),Path::new(&args[4]))
+    let result = if args.len()==6 && args[0]=="skies" {
+        skies::build(Path::new(&args[1]),Path::new(&args[2]),Path::new(&args[3]),Path::new(&args[4]),Path::new(&args[5]))
+    } else if args.len()==5 && args[0]=="skies" {
+        skies::build(Path::new(&args[1]),Path::new(&args[2]),Path::new(&args[3]),Path::new(&args[4]),&Path::new(&args[2]).join("panoramas"))
     } else if args.len()==5 && args[0]=="terrain" {
         let distance = args[3].to_string_lossy().parse().unwrap_or(0);
         terrain::build(Path::new(&args[1]), Path::new(&args[2]), distance, &args[4].to_string_lossy())

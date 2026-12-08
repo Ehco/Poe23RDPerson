@@ -38,6 +38,12 @@ function source(name) {
     const bytes=Buffer.alloc(info.size); decompressSliceInBundle(cache.get(info.bundle),info.offset,bytes);
     const value={...info,bytes}; reference.set(name,value); return value;
 }
+function filePart(rel, data) {
+    // External asset: the bytes stay a loose file beside the exe and scenery copies them
+    // into the bundle at apply time, so the exe never carries the (uncompressed) skies.
+    if(!Buffer.isBuffer(data)) data=Buffer.from(data);
+    return {bytes:data, line:['F',rel].join('\t')};
+}
 function lit(data) {
     if(!Buffer.isBuffer(data)) data=Buffer.from(data);
     const part={bytes:data,line:['L',literalSize,data.length].join('\t')};
@@ -150,7 +156,7 @@ function emitSky(type,base=ns+'/'+type) {
     const swaps=[[graph,base+'.fxgraph'],['[1.0,0.959999978542328]','[0.0,0.0]'],['[3.0,2.0]','[1.0,1.0]'],['0.0560000017285347','0.8']];
     assets.set(key,edited(mat,swaps.map(([a,b])=>change(mat,a,b))));
     const fx=source(graph);assets.set(base+'.fxgraph',edited(fx,['01','02'].map(i=>change(fx,'Art/Models/Terrain/Maps/Arenas/Divinity/Textures/LightWhiteCloudsOnBlueSky_'+i+'_colour.dds',base+'.dds'))));
-    for(const ext of ['.dds','.dds.header'])assets.set(base+ext,[lit(fs.readFileSync(path.join(project,'src/launcher/skies/panoramas',type+ext)))]);
+    for(const ext of ['.dds','.dds.header'])assets.set(base+ext,[filePart(type+ext, fs.readFileSync(path.join(project,'src/launcher/skies/panoramas',type+ext)))]);
 }
 for(const type of [...new Set([...CAT2SKY.values(),'red-vale'])]) emitSky(type);
 emitSky('red-vale',ns+'/poe2tpc_base');

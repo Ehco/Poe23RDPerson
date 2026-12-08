@@ -64,7 +64,7 @@ fn emit(raw: &[u8], template: &[u8], dest: &Path) -> Result<()> {
     Ok(())
 }
 
-pub fn build(root: &Path, recipe: &Path, index: &Path, bundle: &Path) -> Result<()> {
+pub fn build(root: &Path, recipe: &Path, index: &Path, bundle: &Path, pano: &Path) -> Result<()> {
     let literals=fs::read(recipe.join("literals.bin"))
         .or_else(|_| fs::read(recipe.parent().unwrap_or(recipe).join("literals.bin")))?;
     let original=Archive::open(&root.join("_.index.bin"))?;
@@ -79,6 +79,9 @@ pub fn build(root: &Path, recipe: &Path, index: &Path, bundle: &Path) -> Result<
                     let pos=pos.parse::<usize>()?;
                     let end=pos.checked_add(len.parse()?).ok_or("Sky literal range overflow")?;
                     output.extend_from_slice(literals.get(pos..end).ok_or("Invalid sky literal")?);
+                }
+                ["F",rel] => {
+                    output.extend_from_slice(&fs::read(pano.join(rel))?);
                 }
                 ["C",name,pos,len] => {
                     let rel=Path::new(name);
