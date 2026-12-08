@@ -153,7 +153,7 @@ function emitSky(type,base=ns+'/'+type) {
         const src=source(mesh+ext);assets.set(base+'.fmt'+ext,edited(src,[change(src,material,key,ext?'utf8':'utf16le')]));
     }
     const mat=source(material);
-    const swaps=[[graph,base+'.fxgraph'],['[1.0,0.959999978542328]','[0.0,0.0]'],['[3.0,2.0]','[1.0,1.0]'],['0.0560000017285347','0.8']];
+    const swaps=[[graph,base+'.fxgraph'],['[1.0,0.959999978542328]','[0.0,0.0]'],['[3.0,2.0]','[1.0,1.0]'],['0.0560000017285347','0.25']];
     assets.set(key,edited(mat,swaps.map(([a,b])=>change(mat,a,b))));
     const fx=source(graph);assets.set(base+'.fxgraph',edited(fx,['01','02'].map(i=>change(fx,'Art/Models/Terrain/Maps/Arenas/Divinity/Textures/LightWhiteCloudsOnBlueSky_'+i+'_colour.dds',base+'.dds'))));
     for(const ext of ['.dds','.dds.header'])assets.set(base+ext,[filePart(type+ext, fs.readFileSync(path.join(project,'src/launcher/skies/panoramas',type+ext)))]);
@@ -198,7 +198,18 @@ for(const [name,types] of assignments){
     const match=/^AttachedAnimatedObject\s*\{/mi.exec(string), before=/^client\s*\{/mi.exec(string);
     const pos=match?match.index+match[0].length:(before?before.index:string.trimEnd().length);
     const add=match?attach:'AttachedAnimatedObject\r\n{'+attach+'}\r\n\r\n';
-    assets.set(name,src?edited(src,[[Buffer.byteLength(string.slice(0,pos),enc),0,Buffer.from(add,enc)]]):[lit(Buffer.from(add,enc))]);
+    // Second render pass: the dome mesh alone never shows through fog/canopy areas, so the
+    // sky material also draws as the weather's first fullscreen pass (view-direction
+    // projection via SkyboxProjection), behind the stock fog passes.
+    const keyMat=(ns+'/'+type+'/').padEnd(material.length-4,'s')+'.mat';
+    const passAt=string.indexOf('"passes": [');
+    let final=string;
+    if(passAt>=0){const ins='\n\t\t\t\t\t{\n\t\t\t\t\t\t"is_main": false,\n\t\t\t\t\t\t"type": "Append",\n\t\t\t\t\t\t"filename": "'+keyMat+'"\n\t\t\t\t\t},\n\t\t\t\t';
+        final=final.slice(0,passAt+11)+ins+final.slice(passAt+11);}
+    const m2=/^AttachedAnimatedObject\s*\{/mi.exec(final), b2=/^client\s*\{/mi.exec(final);
+    const pos2=m2?m2.index+m2[0].length:(b2?b2.index:final.trimEnd().length);
+    final=final.slice(0,pos2)+add+final.slice(pos2);
+    assets.set(name,[lit(Buffer.from(final,enc))]);
     // Dense-fog weathers (7 screenfog layers) veil the dome to a flat colour; thin the
     // fog slabs so the sky reads through. Mat name = weather dir + stem - leaves + _ao_pass0.mat.
     const wdir=name.slice(0,name.lastIndexOf('/')+1);
