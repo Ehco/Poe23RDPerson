@@ -4,7 +4,7 @@ Third-person camera + area skies mod for **Path of Exile 2** (Steam, build 0.5.5
 One launcher exe: soulslike third-person camera, trainer settings, and a 13-sky palette pack
 preset across every one of the game's 870 environment definitions.
 
-![This program was made because we saw others making similar projects but nobody had made it public so we made it ourselves, please feel free to do any work or suggestions on the program and we hope you enjoy the program. This mod was not made with permission of GGG and we do not promise the safety of anybody who uses it but we do use it ourselves if that says anything.](docs/readme-notes.png)
+![This program was made because we saw others making similar projects but nobody had made it public so we made it ourselves, please feel free to do any work or suggestions on the program and we hope you enjoy. This mod was not made with permission of GGG and we do not promise the safety of anybody who uses it but we do use it ourselves if that says anything.](docs/readme-notes.png)
 
 ## Install and play (download a folder)
 
