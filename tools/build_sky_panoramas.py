@@ -18,7 +18,7 @@ def header(width, height, mips, preview):
 
 def build(source, output):
     sky = prepare_panorama(source)
-    width, height = 2048, 1024
+    width, height = 4096, 2048
     count = width.bit_length()
     body = bytearray(header(width, height, count, False))
     for level in range(count):

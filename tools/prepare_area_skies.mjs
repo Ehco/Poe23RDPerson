@@ -74,7 +74,14 @@ const terrain=JSON.parse(fs.readFileSync(path.join(path.dirname(inventory),'terr
 const environments=new Set([...weather.map(row=>row[0]),...terrain.map(row=>row.name)]);
 // Palette pack join: area-id -> colour category, and category -> sky stem (area-skybox.csv).
 const CAT2SKY=new Map(),ID2CAT=new Map();
-for(const line of fs.readFileSync(path.join(project,'..','..','Area Skyboxes','Palette Pack','area-skybox.csv'),'utf8').split('\n').slice(1)){
+// The palette atlas lives beside the project root, not inside the repo; try the known shapes.
+const ATLAS=(()=>{const here=path.dirname(decodeURIComponent(new URL(import.meta.url).pathname).replace(/^\//,''));
+ for(const c of [path.join(project,'..','..','Area Skyboxes','Palette Pack','area-skybox.csv'),
+                 path.join(here,'..','..','Area Skyboxes','Palette Pack','area-skybox.csv'),
+                 path.join(here,'..','..','..','Area Skyboxes','Palette Pack','area-skybox.csv')])
+  if(fs.existsSync(c))return c;
+ throw new Error('area-skybox.csv not found; tried '+[path.join(project,'..','..','Area Skyboxes'),path.join(here,'..','..','Area Skyboxes')].join(' and '));})();
+for(const line of fs.readFileSync(ATLAS,'utf8').split('\n').slice(1)){
  const f=(()=>{const out=[];let cur='',q=false;for(let i=0;i<line.length;i++){const ch=line[i];if(q){if(ch==='"'){if(line[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=ch;}else if(ch==='"')q=true;else if(ch===','){out.push(cur);cur='';}else cur+=ch;}out.push(cur);return out;})();if(f.length<6)continue;
  const g=f.map(x=>x.trim());
  if(g[1])for(const id of g[1].split(' | '))ID2CAT.set(id.toLowerCase().replace(/[^a-z0-9]/g,''),g[3]);
@@ -82,7 +89,7 @@ for(const line of fs.readFileSync(path.join(project,'..','..','Area Skyboxes','P
 }
 const CATS=[...CAT2SKY.keys()];
 const NAME2CAT=new Map();
-for(const line of fs.readFileSync(path.join(project,'..','..','Area Skyboxes','Palette Pack','area-skybox.csv'),'utf8').split('\n').slice(1)){
+for(const line of fs.readFileSync(ATLAS,'utf8').split('\n').slice(1)){
  const f=(()=>{const out=[];let cur='',q=false;for(let i=0;i<line.length;i++){const ch=line[i];if(q){if(ch==='"'){if(line[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=ch;}else if(ch==='"')q=true;else if(ch===','){out.push(cur);cur='';}else cur+=ch;}out.push(cur);return out;})();
  const nn=x=>String(x).toLowerCase().replace(/[^a-z0-9]/g,'');
  if(f.length>=6&&f[3])NAME2CAT.set(nn(f[0]),f[3]);}
