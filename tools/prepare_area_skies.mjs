@@ -181,6 +181,7 @@ function resolveSky(key,types){
 }
 const selected=[];
 const perType={};
+const fogThinned=[];
 for(const name of orphans){
     const src=source(name),enc=src.bytes[1]===0||src.bytes[0]===255?'utf16le':'utf8';
     const str=src.bytes.toString(enc);
@@ -198,6 +199,18 @@ for(const [name,types] of assignments){
     const pos=match?match.index+match[0].length:(before?before.index:string.trimEnd().length);
     const add=match?attach:'AttachedAnimatedObject\r\n{'+attach+'}\r\n\r\n';
     assets.set(name,src?edited(src,[[Buffer.byteLength(string.slice(0,pos),enc),0,Buffer.from(add,enc)]]):[lit(Buffer.from(add,enc))]);
+    // Dense-fog weathers (7 screenfog layers) veil the dome to a flat colour; thin the
+    // fog slabs so the sky reads through. Mat name = weather dir + stem - leaves + _ao_pass0.mat.
+    const wdir=name.slice(0,name.lastIndexOf('/')+1);
+    const wstem=name.slice(name.lastIndexOf('/')+1).replace(/\.ao$/i,'').replace(/(withleaves|leaves)$/i,'');
+    const matPath=wdir+wstem+'_ao_pass0.mat';
+    let msrc=null;try{msrc=source(matPath);}catch(e){}
+    if(msrc){const menc=msrc.bytes[1]===0||msrc.bytes[0]===255?'utf16le':'utf8';
+        let mstr=msrc.bytes.toString(menc);
+        const m=/"name": "Layers count",\s*"parameters":\s*\[\s*\{\s*"value":\s*(\d+)/.exec(mstr);
+        if(m&&+m[1]>5){const thin=mstr.slice(0,m.index)+m[0].replace(/(\d+)$/,4)+mstr.slice(m.index+m[0].length);
+            assets.set(matPath,edited(msrc,[[0,msrc.bytes.length,Buffer.from(thin,menc)]]));
+            perType[type]=(perType[type]||0);fogThinned.push(matPath);}}
     selected.push([name,type,types.length]);
 }
 assert(selected.some(r=>r[0].includes('hideout_dreadnought')) && selected.some(r=>r[0].includes('red_vale')));
@@ -238,3 +251,4 @@ fs.writeFileSync(path.join(project,'qa/sky-area-coverage.json'),JSON.stringify(s
 if(trialDir){fs.writeFileSync(path.join(trialDir,'sky-overlay-trial.index'),index);fs.writeFileSync(path.join(trialDir,'sky-overlay-content.bin'),bundle);}
 console.log(selected.length,'weather attachments for',selected.reduce((acc,r)=>acc+r[2],0),'environments;',assets.size,'assets;',literalSize,'bytes of distributed art and edits');
 console.log('sky distribution:',JSON.stringify(perType),'| fallback:',SKY_FALLBACK);
+console.log('fog thinned mats:',fogThinned.length);
