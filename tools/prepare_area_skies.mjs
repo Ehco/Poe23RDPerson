@@ -206,6 +206,12 @@ for(const [name,types] of assignments){
     let final=string;
     if(passAt>=0){const ins='\n\t\t\t\t\t{\n\t\t\t\t\t\t"is_main": false,\n\t\t\t\t\t\t"type": "Append",\n\t\t\t\t\t\t"filename": "'+keyMat+'"\n\t\t\t\t\t},\n\t\t\t\t';
         final=final.slice(0,passAt+11)+ins+final.slice(passAt+11);}
+    else{
+        // Fog-only weathers carry an AnimatedRender block with no passes at all; give them
+        // one containing only the fullscreen sky pass so every area paints its panorama.
+        const arRe=/AnimatedRender\s*\{\s*cannot_be_disabled\s*=\s*true\s*\}/;
+        if(arRe.test(final))final=final.replace(arRe,'AnimatedRender\n\t{\n\t\tcannot_be_disabled = true\n\t\tRenderPasses = \n\t\t\'{\n\t\t\t"passes": [\n\t\t\t\t{\n\t\t\t\t\t"is_main": false,\n\t\t\t\t\t"type": "Append",\n\t\t\t\t\t"filename": "'+keyMat+'"\n\t\t\t\t}\n\t\t\t]\n\t\t}\'\n\t}');
+    }
     const m2=/^AttachedAnimatedObject\s*\{/mi.exec(final), b2=/^client\s*\{/mi.exec(final);
     const pos2=m2?m2.index+m2[0].length:(b2?b2.index:final.trimEnd().length);
     final=final.slice(0,pos2)+add+final.slice(pos2);
