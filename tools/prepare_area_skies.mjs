@@ -211,10 +211,23 @@ const target=Buffer.concat(segments.map(p=>p.bytes)), index=packed(target);
 indexOps.push(...segments.map(p=>p.line));
 const checked=readIndexBundle(target);
 for(const [name,parts] of assets){const rec=getFileInfo(name,checked.bundlesInfo,checked.filesInfo);assert.equal(rec.bundle,gameName+'.bundle.bin');assert.equal(rec.size,parts.reduce((n,p)=>n+p.bytes.length,0));}
+const stockHash=sha(stock);
 fs.writeFileSync(path.join(output,'literals.bin'),Buffer.concat(literal));
-fs.writeFileSync(path.join(output,'index.tsv'),indexOps.join('\n')+'\n');
-fs.writeFileSync(path.join(output,'bundle.tsv'),bundleOps.join('\n')+'\n');
-fs.writeFileSync(path.join(output,'hashes.txt'),[sha(stock),sha(index),sha(bundle)].join('\n')+'\n');
+for(const stale of ['index.tsv','bundle.tsv','hashes.txt'])fs.rmSync(path.join(output,stale),{force:true});
+fs.mkdirSync(path.join(output,stockHash),{recursive:true});
+fs.writeFileSync(path.join(output,stockHash,'index.tsv'),indexOps.join('\n')+'\n');
+fs.writeFileSync(path.join(output,stockHash,'bundle.tsv'),bundleOps.join('\n')+'\n');
+fs.writeFileSync(path.join(output,stockHash,'hashes.txt'),[stockHash,sha(index),sha(bundle)].join('\n')+'\n');
+// variants.txt: <stock index hash>\t<variant dir>. Another machine running this script against
+// its own Bundles2 appends its variant; literals stay shared because every edit here is
+// revision-independent (the index only supplies file offsets, which live in the tsvs).
+const variantsPath=path.join(output,'variants.txt');
+const known=fs.existsSync(variantsPath)?fs.readFileSync(variantsPath,'utf8').split('\n').filter(l=>l.trim()):[];
+const lines=known.filter(l=>!l.startsWith(stockHash+'\t'));
+lines.push(stockHash+'\t'+stockHash);
+fs.writeFileSync(variantsPath,lines.join('\n')+'\n');
+// coverage.json is merged across variants on purpose: the assignments come from the .env files,
+// not from the index, so every variant would produce the identical list.
 fs.writeFileSync(path.join(project,'qa/sky-area-coverage.json'),JSON.stringify(selected,null,2));
 if(trialDir){fs.writeFileSync(path.join(trialDir,'sky-overlay-trial.index'),index);fs.writeFileSync(path.join(trialDir,'sky-overlay-content.bin'),bundle);}
 console.log(selected.length,'weather attachments for',selected.reduce((acc,r)=>acc+r[2],0),'environments;',assets.size,'assets;',literalSize,'bytes of distributed art and edits');

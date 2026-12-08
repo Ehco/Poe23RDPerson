@@ -12,3 +12,6 @@ desktop.ini
 tools/node_modules/.cache/
 # keep the prebuilt third-party link input
 !src/native/build_obj/minhook.lib
+# release zip lives on the release page, not in git (>100 MiB blob limit)
+Poe2Tpc-*.zip
+dist/

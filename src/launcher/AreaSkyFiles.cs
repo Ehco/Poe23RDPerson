@@ -31,7 +31,17 @@ namespace Poe2Tpc
         internal static bool Apply(string root,string release)
         {
             string dir=Dir(root), index=Path.Combine(dir,"_.index.bin"), bundle=Path.Combine(dir,BundleName);
-            string recipe=Path.Combine(release,"skies"), record=Path.Combine(dir,MarkerName);
+            string recipeRoot=Path.Combine(release,"skies"), record=Path.Combine(dir,MarkerName);
+            // One exe serves every client: the recipe ships one variant dir per stock asset-index
+            // revision (variants.txt maps index hash -> dir). No variant for this client -> stock sky.
+            string live=File.Exists(index)?ReleaseFiles.HashFile(index):"";
+            string recipe=null;
+            if(File.Exists(Path.Combine(recipeRoot,"variants.txt")))
+                foreach(string line in File.ReadAllLines(Path.Combine(recipeRoot,"variants.txt"))) {
+                    string[] parts=line.Split('\t');
+                    if(parts.Length==2 && parts[0]==live) { recipe=Path.Combine(recipeRoot,parts[1]); break; }
+                }
+            if(recipe==null) return false;
             string[] h=ReadHashes(Path.Combine(recipe,"hashes.txt"));
             // Self-heal leftovers from interrupted or older sessions so a retry can rebuild:
             // finish any stale session, drop orphaned stage/bundle files, and put the stock

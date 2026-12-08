@@ -65,7 +65,8 @@ fn emit(raw: &[u8], template: &[u8], dest: &Path) -> Result<()> {
 }
 
 pub fn build(root: &Path, recipe: &Path, index: &Path, bundle: &Path) -> Result<()> {
-    let literals=fs::read(recipe.join("literals.bin"))?;
+    let literals=fs::read(recipe.join("literals.bin"))
+        .or_else(|_| fs::read(recipe.parent().unwrap_or(recipe).join("literals.bin")))?;
     let original=Archive::open(&root.join("_.index.bin"))?;
     let header=original.bytes[..60].to_vec();
     let mut archives=HashMap::from([(String::from("_.index.bin"),original)]);
