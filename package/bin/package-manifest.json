@@ -23,11 +23,11 @@
     },
     {
       "path": "bin/Poe2Tpc.Injector.dll",
-      "sha256": "4f664e1f793fc440b242260f2a62d0506200baa7a9704b8210a08739327a1c2c"
+      "sha256": "f98d08e858f787fa8f0b13276dbd3a295b5d05e6ea29cafb7364088b58dd2b5a"
     },
     {
       "path": "bin/Poe2Tpc.Injector.exe",
-      "sha256": "3e4f9cff53b06a84aaa075f4653c731ee3ab2fb99ede77d54ea3ecf81d1e723f"
+      "sha256": "0d2b4ab9a598aa2a11b3cc1b59099941b39df9a4bbce3617ef2a6e919c2d2117"
     },
     {
       "path": "bin/Poe2Tpc.Injector.runtimeconfig.json",

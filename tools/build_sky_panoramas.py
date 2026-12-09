@@ -26,6 +26,10 @@ def build(source, output):
     count = width.bit_length()
     if sky.shape[1] < width or sky.shape[0] < height:
         sky = cv2.resize(sky, (width, height), interpolation=cv2.INTER_LANCZOS4)
+        # Unsharp mask after the upscale: recovers the edge crispness the interpolation
+        # softens (A/B judged closer to a native 4K painting; faint halos accepted).
+        blur = cv2.GaussianBlur(sky, (0, 0), 2.0)
+        sky = np.clip(sky + (sky - blur) * 0.9, 0, 255)
     BAYER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]], dtype=np.float32) / 16.0 - 0.5
     body = bytearray(header(width, height, count, False))
     for level in range(count):
