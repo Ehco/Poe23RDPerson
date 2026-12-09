@@ -94,3 +94,7 @@ src\Poe2Tpc.ValidateBuild\bin\Release\net10.0\Poe2Tpc.ValidateBuild.exe --self-t
 
 Then against a pinned, installed client as described above — the validator must print `PASS`
 for the pinned build and a plain-message failure for anything else.
+
+## Sky art pipeline (BC7)
+
+`build_pack.py` (variants/CSVs) -> `tools/build_sky_panoramas.py` (BC7_UNORM_SRGB via the vendored `tools/texconv.exe` — DirectXTex, MIT; no download needed) -> `tools/prepare_area_skies.mjs` (recipe) -> `BUILD.cmd`. All 13 source PNGs are native 4096×2048; the encoder asserts format, 13 mips and the wrap seam (±1/255).

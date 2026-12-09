@@ -99,6 +99,16 @@ Working ledger. Resume here. Last updated: 2026-12-09 (both index variants shipp
   fb57da37…): exe 38,427,648 B (sha 643e96dc…), runtime DLL 631,296 B, payload ships both variants. Proof run: "Area skies active.",
   patched index ae4ac976... + bundle 4fef2a0c... hash-verified, exit-restore returns stock.
   Release v0.5.5h asset re-cut + tag re-pointed at the fix; CAMERA-CHANGES #49.
+- [2026-12-09 sky quality] Skies re-encoded + art swapped: five base skies from Poly Haven CC0
+  HDRIs (ACES-tonemapped, graded per theme; night darkened to keep the indigo mood), Cemetery Vigil
+  kept (native-4K ImageGen art), 7 variants re-derived; all 13 panoramas now native 4096×2048
+  BC7_UNORM_SRGB via the vendored `tools/texconv.exe` (DirectXTex MIT). `build_pack.py`: BASE ->
+  in-repo `art/`, tracked `Colour Atlas/` inputs (palette-key-dump.json + Public area palettes.csv
+  rebuilt from the tracked outputs), PIN (midnight blue / violet plum -> night) + SRC extended
+  (moss-olive / warm-earth-sepia -> Dreadnought) so category->sky assignments match the old pack
+  exactly. 88cd8911 recipe variant dropped from `variants.txt` (stale hashes; regenerate on the dev
+  machine). Proof run: "Area skies active.", patched index e7c0bbb1... + bundle 9a92e5b0...
+  hash-verified, exit-restore returns stock. Final exe 38,358,016 B sha 9ebc3cc3...
 - [earlier, verified] Full source build passes end to end; recipe regenerated on this client
   (gate `47c172b3...` = live index); 13 panoramas 4096×2048 BC1/13-mips (5,592,572 B each,
   seam joins asserted); exe 37,795,328 B (36 MiB) with skies external; release asset matches HEAD.
@@ -120,6 +130,9 @@ Working ledger. Resume here. Last updated: 2026-12-09 (both index variants shipp
    `build_pack.py` → `build_sky_panoramas.py` → recipe → `BUILD.cmd`.
 2. (When Steam updates the client) generate a new recipe variant against the new Bundles2,
    update `config/supported-builds.json` hashes, cut a new release tag.
+3. Regenerate the `88cd8911` recipe variant on the dev machine (its index lives there):
+   `node tools/prepare_area_skies.mjs "C:/SteamLibrary/steamapps/common/Path of Exile 2/Bundles2" . tools/node_modules/pathofexile-dat tools/sky-inventory/sky-weathers.json ""`
+   -> re-adds the variants.txt line; commit + push + re-tag.
 3. (Optional) GitHub social-preview image (UI-only setting) — candidate: `docs/readme-notes.png`
    or an in-game screenshot.
 

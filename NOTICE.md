@@ -35,3 +35,6 @@ and it ships **no GGG game files** (no textures, models or audio from the game).
 - Camera runtime and launcher developed with **Codex** (AI pair-programming).
 - Sky artworks generated with **OpenAI ImageGen**.
 - Client reverse engineering performed with **Ghidra**.
+
+- **Poly Haven (CC0)** — the Red Vale, Dreadnought, Alpine, Coast and Night panoramas derive from the CC0 HDRIs *the_sky_is_on_fire*, *safari_sunset*, *horn-koppe_snow*, *kloppenheim_06_puresky* and *satara_night*, ACES-tonemapped to 4096×2048.
+- **DirectXTex / texconv (MIT, Microsoft)** — `tools/texconv.exe` (vendored) encodes the BC7 panoramas.

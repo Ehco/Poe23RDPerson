@@ -36,8 +36,8 @@ logs live in `%LOCALAPPDATA%\Poe2Tpc`. The same folder is tracked in this repo a
 
 ![Contact sheet of all 13 sky panoramas](src/launcher/skies/palette-pack-guide.jpg)
 
-Every area environment is preset with one of 13 original panoramas — six base skies (Red Vale,
-Dreadnought, Alpine, Coast, Night, Cemetery Vigil) and seven palette variants — through a
+Every area environment is preset with one of 13 native 4096×2048 BC7 panoramas — five base skies from CC0 Poly Haven HDRIs (ACES-tonemapped),
+Cemetery Vigil from original ImageGen art, and seven palette variants re-derived from them — through a
 colour-atlas join (area id → colour category → sky), with owner/majority resolution for shared
 weather attachments and a red-vale base sky for orphans. Coverage: **256 weather attachments
 across 868 of 870 environment definitions**. Full method and atlas:
@@ -103,7 +103,7 @@ the release zip in `dist/`. Step-by-step toolchain notes and one-time prerequisi
 - **[Bordddd](https://github.com/Bordddd)** — release packaging and documentation polish.
 - **[ashtonkstehenson-ui](https://github.com/ashtonkstehenson-ui)** — contributions and support.
 
-Developed with **Codex**; sky artworks generated with **OpenAI ImageGen**; client
+Developed with **Codex**; five sky panoramas from **Poly Haven** CC0 HDRIs (ACES-tonemapped); Cemetery Vigil generated with **OpenAI ImageGen**; client
 reverse-engineered with **Ghidra**; API hooking by
 [MinHook](https://github.com/TsudaKageyu/minhook) (TsudaKageyu); bundle indexing by
 [pathofexile-dat](https://github.com/SnosMe/poe-dat-viewer); ooz/oozextract decompression.
@@ -115,6 +115,6 @@ MIT — see [LICENSE](LICENSE).
 
 Path of Exile 2 is a work of [Grinding Gear Games](https://www.grindinggear.com/); this is a
 fan project, not affiliated with or endorsed by GGG, and it ships no GGG game files — the
-panoramas are original generated art and the asset tables are derived from the client's own
+panoramas are Poly Haven CC0 / ImageGen art and the asset tables are derived from the client's own
 bundle data. Not made with GGG's permission, and no safety is promised to anyone who uses it —
 but we use it ourselves, if that says anything.
