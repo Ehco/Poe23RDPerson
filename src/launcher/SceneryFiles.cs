@@ -35,6 +35,15 @@ namespace Poe2Tpc
                 ? value : TerrainFiles.DefaultDistance;
         }
 
+        static void LogScenery(string message)
+        {
+            try {
+                string home=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Poe2Tpc","logs");
+                Directory.CreateDirectory(home);
+                File.AppendAllText(Path.Combine(home,"scenery.log"),DateTime.Now.ToString("s")+" "+message+Environment.NewLine);
+            } catch(IOException) { } catch(UnauthorizedAccessException) { }
+        }
+
         internal static bool HasBackup(string root) { return File.Exists(Backup(Bundle(root))) || TerrainFiles.HasSession(root) || AreaSkyFiles.HasSession(root); }
         static bool OwnDecoration(string relative,string hash) {
             return relative.Equals("Tiny.V9.1.bundle.bin",StringComparison.OrdinalIgnoreCase) && Array.IndexOf(Hashes,hash)>0;
@@ -97,8 +106,13 @@ namespace Poe2Tpc
                     RestoreAll(root);
                     string file=Bundle(root), marker=Backup(file)+".lease";
                     File.WriteAllText(marker,Guid.NewGuid().ToString("N"));
+                    // A sky failure (for example no panorama pack beside this exe) must not
+                    // cancel the decoration and terrain steps: view distance is independent
+                    // of skies, and the launcher degrades to the original sky on its own.
+                    bool skies;
+                    try { skies=AreaSkyFiles.Apply(root,release); }
+                    catch(Exception error) { skies=false; LogScenery("Area skies: "+error.Message); }
                     try {
-                        bool skies=AreaSkyFiles.Apply(root,release);
                         bool decorative=ApplyDecorations(file,release,level);
                         int terrain=TerrainFiles.Apply(root,release,distance,OwnDecoration);
                         if(skies || decorative || terrain>0) return true;
