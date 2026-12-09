@@ -1,6 +1,6 @@
 # RE_STATE — Poe23RDPerson (Poe2Tpc 0.5.5h)
 
-Working ledger. Resume here. Last updated: 2026-12-08 (repo-hygiene + publish session).
+Working ledger. Resume here. Last updated: 2026-12-09 (both index variants shipped + verified live; per-variant literals).
 
 ## Target & Environment
 
@@ -33,9 +33,10 @@ Working ledger. Resume here. Last updated: 2026-12-08 (repo-hygiene + publish se
    injector → portable exe → friend zip → `install/` sync → `dist/` release zip.
 2. Camera + skies live in game. **DONE** — "Area skies active." in the launcher log; third
    person engaged in-world; 256 weather attachments / 868 of 870 envs preset.
-3. Skies on every computer (index-hash recipe variants). **DONE** — `variants.txt` +
-   `<indexHash>/` recipe dirs; one exe serves every client revision; unknown index degrades
-   gracefully ("Area skies unavailable on this asset index.").
+3. Skies on every computer (index-hash recipe variants). **DONE + verified live on this
+   client** — `variants.txt` + `<indexHash>/` dirs with per-variant `literals.bin`; the release
+   exe ships BOTH variants (88cd8911 + 47c172b3) and logs "Area skies active." here
+   (2026-12-09). Unknown index still degrades gracefully.
 4. Release-cache pruning. **DONE** — `ReleaseFiles` prunes stale
    `%LOCALAPPDATA%\Poe2Tpc\releases` dirs (lock-tolerant).
 5. Professional public repo. **DONE (2026-12-08 session)** — MIT `LICENSE`, `NOTICE.md`
@@ -88,6 +89,16 @@ Working ledger. Resume here. Last updated: 2026-12-08 (repo-hygiene + publish se
   `docs/OTS_RESEARCH.md`); `Start-Poe2Tpc.ps1` hotkey message corrected (F4 shoulder, not F9
   auto-swing) + manifest re-hashed; `.gitattributes` pins CRLF for bat/cmd/ini/ps1/csv/tsv/txt/vdf
   and marks binaries; `docs/INDEX.md` added.
+- [2026-12-09] Sky fix + release refresh: the shipped exe carried only the 88cd8911 variant,
+  so this client got stock skies ("Area skies unavailable on this asset index." at 07:53)
+  despite the zip's panoramas. `prepare_area_skies.mjs`: pin assert -> optional 6th arg;
+  atlas CSV falls back to the tracked in-repo copy; literals per variant. New 47c172b3 variant
+  generated from this client's Bundles2 (256 attachments / 868 envs — identical assignments);
+  88cd8911 variant + literals preserved byte-identical. Rebuilt on the MERGED tree (the
+  WorldData-witness runtime + trace-path logging commits landed upstream mid-fix; supersedes
+  fb57da37…): exe 38,427,648 B (sha 643e96dc…), runtime DLL 631,296 B, payload ships both variants. Proof run: "Area skies active.",
+  patched index ae4ac976... + bundle 4fef2a0c... hash-verified, exit-restore returns stock.
+  Release v0.5.5h asset re-cut + tag re-pointed at the fix; CAMERA-CHANGES #49.
 - [earlier, verified] Full source build passes end to end; recipe regenerated on this client
   (gate `47c172b3...` = live index); 13 panoramas 4096×2048 BC1/13-mips (5,592,572 B each,
   seam joins asserted); exe 37,795,328 B (36 MiB) with skies external; release asset matches HEAD.
@@ -98,9 +109,10 @@ Working ledger. Resume here. Last updated: 2026-12-08 (repo-hygiene + publish se
 
 - Nothing half-edited in code. `docs/TASK-SKY-PORTABILITY.md` Task 3 (true-4K source art for
   the 12 upscaled skies) is optional and unstarted.
-- [UNVERIFIED] Whether the ~675 literals edits are byte-identical across index revisions
-  (assumed yes for the shared-literals design; the Dec 8 revision was described as index
-  re-compression only).
+- [RESOLVED 2026-12-09] Literals are NOT revision-independent: the 47c172b3 `.env` blobs
+  differ from the 88cd8911 ones (fog/ssf params + JSON re-serialization; +1,256 B) and the tsv
+  `L`-offsets point into them. `literals.bin` now lives in each variant dir and is staged per
+  variant by `build_portable.py`.
 
 ## Planned / To-Do Queue
 
@@ -113,5 +125,6 @@ Working ledger. Resume here. Last updated: 2026-12-08 (repo-hygiene + publish se
 
 ## Blockers & Unknowns
 
-- None open. (Historical: the second recipe variant needed the dev machine's `88cd8911...`
-  index — resolved by the variants.txt design.)
+- None open. (Historical: the second recipe variant was thought to need the dev machine's
+  `88cd8911...` index — resolved: each machine generates its own variant from its own
+  Bundles2, and both ship in the one exe since 2026-12-09.)

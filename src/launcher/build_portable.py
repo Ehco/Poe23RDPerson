@@ -70,12 +70,11 @@ def package_inputs():
             raise ValueError("Player package verification failed for " + name)
     recipe = HERE / "skies/recipe"
     inputs["skies/variants.txt"] = (recipe / "variants.txt").read_bytes()
-    inputs["skies/literals.bin"] = (recipe / "literals.bin").read_bytes()
     for line in (recipe / "variants.txt").read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue
         variant = recipe / line.split("\t")[1]
-        for name in ("hashes.txt", "index.tsv", "bundle.tsv"):
+        for name in ("hashes.txt", "index.tsv", "bundle.tsv", "literals.bin"):
             inputs["skies/" + variant.name + "/" + name] = (variant / name).read_bytes()
     for file in [sdk / "dotnet.exe", sdk / "LICENSE.txt", sdk / "ThirdPartyNotices.txt",
                  *fxr.glob("*"), *framework.rglob("*")]:

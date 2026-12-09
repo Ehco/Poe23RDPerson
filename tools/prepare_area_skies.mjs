@@ -4,7 +4,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
-const [root, project, moduleRoot, inventory, trialDir] = process.argv.slice(2);
+const [root, project, moduleRoot, inventory, trialDir, expectedHash] = process.argv.slice(2);
 const lib = pathToFileURL(path.join(moduleRoot, 'dist/bundles.js')).href;
 const {decompressedBundleSize, decompressSliceInBundle, readIndexBundle, getFileInfo} = await import(lib);
 const {murmur64a} = await import(pathToFileURL(path.join(moduleRoot,'dist/utils/murmur2.js')).href);
@@ -16,11 +16,14 @@ const u32 = n => {const b=Buffer.alloc(4); b.writeUInt32LE(n); return b;};
 const stockPath = fs.existsSync(path.join(root,'_.index.bin.poe2tpc-sky-original'))
     ? '_.index.bin.poe2tpc-sky-original' : '_.index.bin';
 const stock = fs.readFileSync(path.join(root,stockPath));
-// Pinned to the stock asset index the recipe is generated from. The December 8 game
-// revision re-compressed _.index.bin (151,260,338 bytes of content, 122,107,222 on
-// disk); the earlier 47c172b3... pin predated that revision and made every launch
-// report "Area skies unavailable on this asset index."
-assert.equal(sha(stock),'88cd8911703faab51d766833c3780c9f77f944d4bb13e2decbe5e795d2b91b01');
+// Every run names its variant by the stock index hash and appends it to variants.txt
+// (see below), so each machine contributes its own index revision to the one exe.
+// Pass a 6th argument to pin the run to an expected stock-index hash (regression guard).
+// History: the December 8 game revision re-compressed _.index.bin (151,260,338 bytes
+// of content, 122,107,222 on disk); a single hard pin - 88cd8911... or the older
+// 47c172b3... - made every launch on the other revision report "Area skies
+// unavailable on this asset index."
+if(expectedHash) assert.equal(sha(stock),expectedHash);
 const raw=Buffer.alloc(decompressedBundleSize(stock)); decompressSliceInBundle(stock,0,raw);
 const idx=readIndexBundle(raw), ns='metadata/poe2tpcskies', gameName='Poe2TpcSkies';
 const output=path.join(project,'src/launcher/skies/recipe'); fs.mkdirSync(output,{recursive:true});
@@ -80,13 +83,16 @@ const terrain=JSON.parse(fs.readFileSync(path.join(path.dirname(inventory),'terr
 const environments=new Set([...weather.map(row=>row[0]),...terrain.map(row=>row.name)]);
 // Palette pack join: area-id -> colour category, and category -> sky stem (area-skybox.csv).
 const CAT2SKY=new Map(),ID2CAT=new Map();
-// The palette atlas lives beside the project root, not inside the repo; try the known shapes.
+// The palette atlas historically lived beside the project root; the tracked in-repo
+// copy (src/launcher/skies/area-skybox.csv, shipped to players) is the fallback so any
+// checkout can regenerate its own variant. Try the known shapes, outermost first.
 const ATLAS=(()=>{const here=path.dirname(decodeURIComponent(new URL(import.meta.url).pathname).replace(/^\//,''));
  for(const c of [path.join(project,'..','..','Area Skyboxes','Palette Pack','area-skybox.csv'),
                  path.join(here,'..','..','Area Skyboxes','Palette Pack','area-skybox.csv'),
-                 path.join(here,'..','..','..','Area Skyboxes','Palette Pack','area-skybox.csv')])
+                 path.join(here,'..','..','..','Area Skyboxes','Palette Pack','area-skybox.csv'),
+                 path.join(here,'..','src','launcher','skies','area-skybox.csv')])
   if(fs.existsSync(c))return c;
- throw new Error('area-skybox.csv not found; tried '+[path.join(project,'..','..','Area Skyboxes'),path.join(here,'..','..','Area Skyboxes')].join(' and '));})();
+ throw new Error('area-skybox.csv not found; tried '+[path.join(project,'..','..','Area Skyboxes'),path.join(here,'..','..','Area Skyboxes'),path.join(here,'..','src','launcher','skies')].join(' and '));})();
 for(const line of fs.readFileSync(ATLAS,'utf8').split('\n').slice(1)){
  const f=(()=>{const out=[];let cur='',q=false;for(let i=0;i<line.length;i++){const ch=line[i];if(q){if(ch==='"'){if(line[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=ch;}else if(ch==='"')q=true;else if(ch===','){out.push(cur);cur='';}else cur+=ch;}out.push(cur);return out;})();if(f.length<6)continue;
  const g=f.map(x=>x.trim());
@@ -248,15 +254,16 @@ indexOps.push(...segments.map(p=>p.line));
 const checked=readIndexBundle(target);
 for(const [name,parts] of assets){const rec=getFileInfo(name,checked.bundlesInfo,checked.filesInfo);assert.equal(rec.bundle,gameName+'.bundle.bin');assert.equal(rec.size,parts.reduce((n,p)=>n+p.bytes.length,0));}
 const stockHash=sha(stock);
-fs.writeFileSync(path.join(output,'literals.bin'),Buffer.concat(literal));
-for(const stale of ['index.tsv','bundle.tsv','hashes.txt'])fs.rmSync(path.join(output,stale),{force:true});
+for(const stale of ['index.tsv','bundle.tsv','hashes.txt','literals.bin'])fs.rmSync(path.join(output,stale),{force:true});
 fs.mkdirSync(path.join(output,stockHash),{recursive:true});
+fs.writeFileSync(path.join(output,stockHash,'literals.bin'),Buffer.concat(literal));
 fs.writeFileSync(path.join(output,stockHash,'index.tsv'),indexOps.join('\n')+'\n');
 fs.writeFileSync(path.join(output,stockHash,'bundle.tsv'),bundleOps.join('\n')+'\n');
 fs.writeFileSync(path.join(output,stockHash,'hashes.txt'),[stockHash,sha(index),sha(bundle)].join('\n')+'\n');
 // variants.txt: <stock index hash>\t<variant dir>. Another machine running this script against
-// its own Bundles2 appends its variant; literals stay shared because every edit here is
-// revision-independent (the index only supplies file offsets, which live in the tsvs).
+// its own Bundles2 appends its variant. Literals are PER-VARIANT on purpose: the .env blobs
+// are read out of the stock index itself and differ between revisions (fog/ssf params, JSON
+// re-serialization), and every tsv L-offset points into that variant's own literals.bin.
 const variantsPath=path.join(output,'variants.txt');
 const known=fs.existsSync(variantsPath)?fs.readFileSync(variantsPath,'utf8').split('\n').filter(l=>l.trim()):[];
 const lines=known.filter(l=>!l.startsWith(stockHash+'\t'));
