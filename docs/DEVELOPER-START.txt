@@ -1,0 +1,25 @@
+Poe2Tpc 0.5.5h, source for the shared December 8 build
+
+The player ZIP this snapshot accompanies has SHA-256
+ea8db1240aa30a8bdc0c1749541b1e6d4de61ec456a2f88b703ef20310e88ec3
+
+Camera geometry, movement and the F10 menu are in src/native.
+The Windows launcher, cosmetic archive helper and area skies are in src/launcher.
+The 13 sky images (6 base skies + 7 palette variants) are in src/launcher/skies/art.
+docs/CAMERA-CHANGES.txt and docs/START HERE.txt are the documents from the player ZIP.
+
+On Windows x64, install Visual Studio C++ build tools, the x64 .NET 10 SDK and runtime, Rust with its MSVC toolchain, and Python 3. Run BUILD.cmd from an extracted copy. It compiles the native DLL and managed loader, builds the scenery helper, runs the launcher's portable tests, writes the single-file Poe2Tpc.exe, syncs install/Poe2Tpc/, writes dist/Poe2Tpc-0.5.5h-windows.zip (the release archive) and Poe2Tpc-Friends-0.5.5h.zip. The x64 MinHook library needed by the native build (src/native/build_obj/minhook.lib) is gitignored — rebuild steps are in docs/BUILDING.md. Camera DLLs and the managed DLL from the shared build are in package/bin for comparison.
+
+To edit sky artwork, replace a PNG in src/launcher/skies/art and run python tools/build_sky_panoramas.py with Pillow, NumPy and OpenCV installed. The launcher ships the recipe under src/launcher/skies/recipe. Rebuilding that recipe also requires Node.js ≥ 22 (run `cd tools && npm install` first — pathofexile-dat 16.0.1), Python 3 and the original Steam 0.5.5h Bundles2 directory. From the project directory, run the command below with your own paths.
+
+node tools/prepare_area_skies.mjs "D:/your Steam library/steamapps/common/Path of Exile 2/Bundles2" "." "path/to/node_modules/pathofexile-dat" "tools/sky-inventory/sky-weathers.json"
+
+The included recipe already contains all thirteen released panoramas as hash-keyed variants. Building the existing version does not require Node.js or a game install. Running the resulting mod requires the supported Windows Steam game.
+
+The sky recipe joins every weather attachment to the palette atlas (src/launcher/skies/area-skybox.csv: area-id → category → sky) and presets 868 of the 870 environment definitions with one of the 13 pack skies; true orphans get the synthetic poe2tpc_base weather carrying the red-vale base sky. The legacy keyword default is the SKY_FALLBACK constant in tools/prepare_area_skies.mjs ('red-vale') — change it to pick a different sky for unmatched areas.
+
+To refresh the terrain-distance index (which map archives hold an authored camera-clipping distance), run:
+
+node tools/build_terrain_index.mjs "D:/your Steam library/steamapps/common/Path of Exile 2/Bundles2" "terrain-fields-new.tsv" "package/config/terrain-fields.tsv"
+
+It scans both the plain and Streaming asset trees, keeps the shipped rows, and appends any archive whose lowest far_plane is below the 19,800 maximum. Copy the output over package/config/terrain-fields.tsv when it grows, then rebuild. The current index already covers every authored-distance archive in both trees.

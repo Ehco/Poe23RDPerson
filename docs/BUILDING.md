@@ -4,15 +4,29 @@
 
 | Component | Tool |
 |---|---|
-| Runtime (`poe2tpc_runtime.dll`) | MSVC x64 from `C:\BuildTools` (`vcvars64.bat`) |
-| `Poe2Tpc.Injector.exe` | .NET 10 SDK |
-| `Poe2Tpc.ValidateBuild.exe` | .NET 10 SDK |
+| Camera runtime (`poe2tpc_runtime.dll`) | MSVC x64 — `C:\BuildTools`, self-located by `src/native/build_dll.bat` via vswhere |
+| `Poe2Tpc.Injector.exe`, `Poe2Tpc.ValidateBuild.exe` | .NET 10 SDK |
+| `Poe2Tpc.exe` (single-file launcher) | x64 .NET Framework `csc.exe` (in-box) + a bundled .NET 10 runtime |
+| `poe2-scenery.exe` (Rust asset helper) | Rust + Cargo, MSVC toolchain |
+| Sky / terrain tools | Node ≥ 22 (`cd tools && npm install`) and Python 3 |
 
-Set up the native toolchain once:
+## One-time machine prerequisites
 
-```bat
-call C:\BuildTools\VC\Auxiliary\Build\vcvars64.bat
-```
+1. **MinHook link library.** `build_dll.bat` links `src/native/build_obj/minhook.lib`, which is
+   gitignored. Clone [TsudaKageyu/minhook](https://github.com/TsudaKageyu/minhook) (master's
+   `include/MinHook.h` matches the pinned header) and build it from the clone root:
+
+   ```bat
+   cl /c /O2 /I include /I src src\buffer.c src\hook.c src\trampoline.c src\hde\hde64.c
+   lib buffer.obj hook.obj trampoline.obj hde64.obj /out:<repo>\src\native\build_obj\minhook.lib
+   ```
+
+2. **dlltool for Cargo.** Prepend the MSYS2 mingw64 bin (`C:\msys64\mingw64\bin`) to PATH so
+   `cc` finds `dlltool.exe` whenever `windows-sys` recompiles the scenery helper. A warm
+   `src/native/build_obj/scenery` target dir does not need it.
+3. **Node tools.** `cd tools && npm install` (pathofexile-dat + ooz-wasm + schema; the
+   lockfile is committed). Python side: `uv pip install numpy opencv-python-headless Pillow`
+   into your venv for `tools/build_sky_panoramas.py`.
 
 ## Build the ValidateBuild validator
 
@@ -21,9 +35,8 @@ dotnet build src\Poe2Tpc.ValidateBuild -c Release
 src\Poe2Tpc.ValidateBuild\bin\Release\net10.0\Poe2Tpc.ValidateBuild.exe --self-test
 ```
 
-The self-test must print `PASS: self-test (...)` and exit 0.
-
-Validate an installed client offline (never touches the game process):
+The self-test must print `PASS: self-test (...)` and exit 0. Validate an installed client
+offline (never touches the game process):
 
 ```bat
 src\Poe2Tpc.ValidateBuild\bin\Release\net10.0\Poe2Tpc.ValidateBuild.exe --game-root "C:\Steam\steamapps\common\Path of Exile 2" --manifest config\supported-builds.json
@@ -33,18 +46,19 @@ src\Poe2Tpc.ValidateBuild\bin\Release\net10.0\Poe2Tpc.ValidateBuild.exe --game-r
 hashes fail closed by design — fill them from the installed client once the build has been
 validated.
 
-## Build the runtime
+## Build the camera runtime
 
-With `vcvars64.bat` active (run from the repository root):
+Run `src\native\build_dll.bat` (it self-locates Visual Studio, compiles the `src/native`
+sources with `/Brepro` for byte-identical rebuilds and links `build_obj\minhook.lib`):
 
 ```bat
-cl /nologo /std:c++20 /EHsc /O2 /W4 /utf-8 /DPOE2TPC_RUNTIME_EXPORTS /D_CRT_SECURE_NO_WARNINGS ^
-   src\native\*.cpp /Fe:package\bin\poe2tpc_runtime.dll /link /DLL
+src\native\build_dll.bat
 ```
 
-The runtime is the pure models under `src/native` plus the Win32 shell (window-subclass frame
-pump, SEH-wrapped memory access, telemetry writer). No engine code is hooked — see
-`docs/DESIGN.md`.
+Output: `src/native/build_obj/poe2tpc_runtime.dll`. The runtime is the pure models under
+`src/native` plus the Win32 shell (window-subclass frame pump, SEH-wrapped memory access,
+telemetry writer). No engine code is linked in — the camera subsystem is recompiled from
+Ghidra analysis of the pinned client (see `NOTICE.md`).
 
 ## Build the injector
 
@@ -52,16 +66,25 @@ pump, SEH-wrapped memory access, telemetry writer). No engine code is hooked —
 dotnet build src\Poe2Tpc.Injector -c Release
 ```
 
-Copy the output to `package\bin\Poe2Tpc.Injector.exe`.
+`BUILD.cmd` copies the output to `package\bin\`.
 
-## Assemble the package
+## Assemble the release
 
-1. Copy the built binaries to `package\bin\` and `config\runtime.example.ini` (the player
-   copies it to `runtime.ini`).
-2. Record every shipped file's SHA-256 in `package\bin\package-manifest.json` — the launcher
-   verifies these hashes before running anything.
-3. Releases are **immutable**: once packaged and hashed, a release is never edited in place.
-   A fix ships as a new package with a new manifest.
+`BUILD.cmd` from the repo root runs the whole chain:
+
+1. `build_dll.bat` — the camera runtime.
+2. `dotnet build` — the injector, copied into `package\bin\`.
+3. `python src/launcher/build_portable.py --stage-built --friend-zip` — stages the runtime
+   DLL into `package/bin`, re-hashes `package-manifest.json`, verifies every manifest hash,
+   runs the PortableTests suite, and writes the single-file `Poe2Tpc.exe` (repo root — it
+   embeds its .NET 10 runtime, the injector, the camera runtime, the Rust scenery helper, the
+   terrain index and the sky recipe) plus `Poe2Tpc-Friends-0.5.5h.zip`.
+4. Syncs the exe into the tracked player folder `install\Poe2Tpc\` and writes
+   `dist\Poe2Tpc-0.5.5h-windows.zip` — the release archive (the player folder zipped).
+
+The tracked `install/Poe2Tpc/` folder and the GitHub release asset must always match; refresh
+both before tagging. Releases are otherwise **immutable**: once packaged and hashed, a release
+is never edited in place — a fix ships as a new build with a new manifest.
 
 ## Test
 
@@ -71,8 +94,3 @@ src\Poe2Tpc.ValidateBuild\bin\Release\net10.0\Poe2Tpc.ValidateBuild.exe --self-t
 
 Then against a pinned, installed client as described above — the validator must print `PASS`
 for the pinned build and a plain-message failure for anything else.
-
-
-## Single-file Windows release
-
-Run `src/native/build_dll.bat` with the x64 MSVC build tools installed. Close any game session using the loose package DLL, then run `python src/launcher/build_portable.py --stage-built` from the project root. The build stages the DLL and manifests, runs discovery and preferences tests, and outputs `Poe2Tpc.exe`. Building the release uses the Windows .NET Framework x64 compiler an installed x64 .NET 10 runtime, and Rust with Cargo for the pinned scenery asset reader. The executable includes its own .NET 10 runtime for players.

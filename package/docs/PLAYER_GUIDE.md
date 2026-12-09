@@ -32,4 +32,4 @@ The starting view sits over the right shoulder at **+62**. The reticle marks whe
 
 **Presets** includes standard, close and wide views for both shoulders, centered follow, low cinematic, high exploration and tactical overhead. Applying a built-in keeps your current orbit heading and control preferences. You can also save, recall and delete your own views. The launcher stores your camera preferences and logs under `%LOCALAPPDATA%\Poe2Tpc`.
 
-The one-click launcher includes five original area skies. It prepares the outdoor sky textures from your Steam installation before launching and restores the original asset index after the game exits. Enclosed areas keep their authored atmosphere.
+The one-click launcher includes the 13-sky area palette pack: 868 of the game's 870 environment definitions are preset with one of the original panoramas. It prepares the sky textures from the recipe beside your Steam installation before launching and restores the original asset index after the game exits.

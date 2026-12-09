@@ -22,4 +22,4 @@ On first setup it enables WASD and cursor targeting and gives the mod the mouse 
 
 For the loose developer package, `Start-Poe2Tpc.ps1` starts the camera in a running game and `Stop-Poe2Tpc.ps1` restores the native camera for that session.
 
-The one-click launcher includes five original area skies. It prepares the outdoor sky textures from your Steam installation before launching and restores the original asset index after the game exits. Enclosed areas keep their authored atmosphere.
+The one-click launcher includes the 13-sky area palette pack: 868 of the game's 870 environment definitions are preset with one of the original panoramas. It prepares the sky textures from the recipe beside your Steam installation before launching and restores the original asset index after the game exits.

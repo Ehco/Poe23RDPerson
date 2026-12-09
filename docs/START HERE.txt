@@ -16,10 +16,10 @@ Left Alt       Free the game pointer (default: hold). In F10 > Controls, click A
 
 The standard camera starts over the right shoulder at +62. F10 > Presets includes close and wide views on either shoulder. Reset framing restores the starting view. Look-up is limited so the aiming ray can still reach level ground.
 
-The launcher includes five original sky panoramas for selected outdoor environments. Enclosed areas keep their authored atmosphere. Terrain and decoration distance settings are under F10 > Advanced and apply next launch.
+The launcher includes the 13-sky area palette pack: 868 of the game's 870 environment definitions are preset with one of the original panoramas. Terrain and decoration distance settings are under F10 > Advanced and apply next launch.
 
 To play with your original scenery, close the game normally, allow the restoration to finish, then launch from Steam. Open Poe2Tpc.exe again for a modded session. The camera matches the Windows Steam 0.5.5h client. Updates to the game may require a new release.
 
 Settings and logs are in %LOCALAPPDATA%\Poe2Tpc. The launcher bundles its runtime. Your first input setup is backed up alongside the game's preferences.
 
-Based on Poe2Tpc v90. Camera and launcher changes were developed with Codex. The five original sky artworks were generated with OpenAI ImageGen. Library notices are included with the installed launcher files.
+Based on Poe2Tpc v90. Camera and launcher changes were developed with Codex. The thirteen sky artworks were generated with OpenAI ImageGen. Library notices are included with the installed launcher files.

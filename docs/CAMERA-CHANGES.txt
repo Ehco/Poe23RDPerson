@@ -1,6 +1,6 @@
 Poe2Tpc camera changes for Path of Exile 2 Steam 0.5.5h
 
-43 changes since the supplied v90 project. Related implementation details count as one change.
+47 changes since the supplied v90 project. Related implementation details count as one change.
 
 Camera and movement
 01. Restored the two shoulder offsets and the preferred +62 starting view.
@@ -53,6 +53,10 @@ Terrain, skies and targeting
 
 42. Terrain distance also applies to the installed environment overrides used by the Dreadnought and the Red Vale.
 43. F10 > Controls > Alt cursor switches between Hold and Toggle. Toggle releases the pointer on the first Left Alt press and resumes mouse-look on the next. The mode is saved; Hold remains the default.
+44. Re-pinned the sky recipe to this client's stock asset index (47c172b3..., the Dec 3 revision). The December 8 pin (88cd8911...) belongs to a re-compressed index this machine does not ship, so every launch reported "Area skies unavailable on this asset index."; the recipe now regenerates per machine from its own Bundles2.
+45. Rebuilt all 13 panoramas at 4096×2048 (BC1, 13 mips) with a LANCZOS pre-upscale of the 1774×887 art — 4× the in-game texel density; Cemetery Vigil keeps its native 4K detail.
+46. Sky recipe variants keyed by the stock asset-index hash (`variants.txt` + per-hash recipe dirs): one exe now serves every client revision. The 13 panoramas ship as 4096×2048 BC1 DDS outside the exe (the exe drops to 36 MiB); the launcher self-heals leftover sky files and prunes stale per-build caches under %LOCALAPPDATA%\Poe2Tpc\releases.
+47. The sky dome became the first fullscreen render pass on every weather (AnimatedRender RenderPasses): all 256 weather attachments paint their panorama, including dense-fog and canopy areas (Grelwood, Cemetery Vigil); dense-fog weathers thin from 7 screenfog layers to 4 so the dome reads through.
 
 Test notes
 The snowy ridge is a repeatable reference for the scenery change. At the far position both trees appeared with the extended template. Restoring the original bundle made them disappear again.
