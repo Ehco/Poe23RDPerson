@@ -154,6 +154,9 @@ for(const name of environments){
 function emitSky(type,base=ns+'/'+type) {
     const key=(base+'/').padEnd(material.length-4,'s')+'.mat';
     assert.equal(key.length,material.length);
+    // Sky mechanism = the attached skybox dome (variant .ao + material-swapped .fmt).
+    // The fullscreen background pass that used to accompany it degenerates into hard
+    // screen-space cards on this client revision, so the weather's passes stay stock.
     assets.set(base+'.ao',[lit(Buffer.from('version 3\r\nextends "Metadata/FmtParent"\r\nclient\r\n{\r\n FixedMesh\r\n {\r\n  fixed_mesh = "'+base+'.fmt"\r\n }\r\n}\r\n','utf16le'))]);
     for(const ext of ['','.header']) {
         const src=source(mesh+ext);assets.set(base+'.fmt'+ext,edited(src,[change(src,material,key,ext?'utf8':'utf16le')]));
@@ -201,23 +204,13 @@ for(const [name,types] of assignments){
     let src=null;try{src=source(name);}catch(e){}
     const enc=src&&src.bytes[1]===0||src&&src.bytes[0]===255?'utf16le':'utf8';
     const string=src?src.bytes.toString(enc):'',attach='\r\n\tattached_object = "<root> '+ns+'/'+type+'.ao"\r\n';
+    // The sky attaches as the weather's FixedMesh dome; the stock AnimatedRender
+    // passes stay untouched (the fullscreen sky pass that used to be spliced here
+    // degenerates into hard screen-space cards on this client revision).
     const match=/^AttachedAnimatedObject\s*\{/mi.exec(string), before=/^client\s*\{/mi.exec(string);
     const pos=match?match.index+match[0].length:(before?before.index:string.trimEnd().length);
     const add=match?attach:'AttachedAnimatedObject\r\n{'+attach+'}\r\n\r\n';
-    // Second render pass: the dome mesh alone never shows through fog/canopy areas, so the
-    // sky material also draws as the weather's first fullscreen pass (view-direction
-    // projection via SkyboxProjection), behind the stock fog passes.
-    const keyMat=(ns+'/'+type+'/').padEnd(material.length-4,'s')+'.mat';
-    const passAt=string.indexOf('"passes": [');
     let final=string;
-    if(passAt>=0){const ins='\n\t\t\t\t\t{\n\t\t\t\t\t\t"is_main": false,\n\t\t\t\t\t\t"type": "Append",\n\t\t\t\t\t\t"filename": "'+keyMat+'"\n\t\t\t\t\t},\n\t\t\t\t';
-        final=final.slice(0,passAt+11)+ins+final.slice(passAt+11);}
-    else{
-        // Fog-only weathers carry an AnimatedRender block with no passes at all; give them
-        // one containing only the fullscreen sky pass so every area paints its panorama.
-        const arRe=/AnimatedRender\s*\{\s*cannot_be_disabled\s*=\s*true\s*\}/;
-        if(arRe.test(final))final=final.replace(arRe,'AnimatedRender\n\t{\n\t\tcannot_be_disabled = true\n\t\tRenderPasses = \n\t\t\'{\n\t\t\t"passes": [\n\t\t\t\t{\n\t\t\t\t\t"is_main": false,\n\t\t\t\t\t"type": "Append",\n\t\t\t\t\t"filename": "'+keyMat+'"\n\t\t\t\t}\n\t\t\t]\n\t\t}\'\n\t}');
-    }
     const m2=/^AttachedAnimatedObject\s*\{/mi.exec(final), b2=/^client\s*\{/mi.exec(final);
     const pos2=m2?m2.index+m2[0].length:(b2?b2.index:final.trimEnd().length);
     final=final.slice(0,pos2)+add+final.slice(pos2);
