@@ -21,7 +21,7 @@ def digest(data):
 
 def stage_built_camera():
     runtime = (ROOT / "src/native/build_obj/poe2tpc_runtime.dll").read_bytes()
-    for name in ("poe2tpc_runtime.dll", "poe2tpc_runtime_v90.dll"):
+    for name in ("poe2tpc_runtime.dll",):
         path = PKG / "bin" / name
         if not path.is_file() or path.read_bytes() != runtime:
             path.write_bytes(runtime)
@@ -34,7 +34,7 @@ def stage_built_camera():
     file = PKG / "bin/package-manifest.json"
     data = json.loads(file.read_bytes())
     data["files"] = [entry for entry in data["files"] if not any(
-        name in entry["path"] for name in ("_v80", "_v86", "_v88"))]
+        name in entry["path"] for name in ("_v80", "_v86", "_v88", "_v90"))]
     for item in data["files"]:
         item["sha256"] = digest((PKG / item["path"]).read_bytes())
     file.write_text(json.dumps(data,indent=2)+"\n",encoding="utf-8")
@@ -152,7 +152,7 @@ def main():
             with zipfile.ZipFile(staging, "w", zipfile.ZIP_DEFLATED) as share:
                 share.write(out, out.name)
                 share.write(ROOT / "docs/START HERE.txt", "START HERE.txt")
-                share.write(ROOT / "CAMERA-CHANGES.txt", "CAMERA-CHANGES.txt")
+                share.write(ROOT / "docs" / "CAMERA-CHANGES.txt", "CAMERA-CHANGES.txt")
             with zipfile.ZipFile(staging) as check:
                 if check.testzip() or digest(check.read(out.name)) != digest(out.read_bytes()):
                     raise ValueError("The sharing ZIP failed verification.")

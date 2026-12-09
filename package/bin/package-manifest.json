@@ -3,15 +3,15 @@
   "files": [
     {
       "path": "Start Poe2Tpc.cmd",
-      "sha256": "aa0f12942472a2c73eb2b561170c2c4218f9111749dfa9e1d1835bd492591adb"
+      "sha256": "34498635cdc738477fed91d5b15d7dae801cf17f86a5027349a34c67ed8850c1"
     },
     {
       "path": "Start-Poe2Tpc.ps1",
-      "sha256": "7f682fc1b979979645a1c4157612e0911961f6ab553c0ccde602e5c1cb5e8946"
+      "sha256": "3d9da700da6990a159fe900a54c834315c9eef90ba1dcaf61fd860f4bd6179ea"
     },
     {
       "path": "Stop Poe2Tpc.cmd",
-      "sha256": "c54ce9686a1e8611e808a44922a6031965ae40603e9e3bc773fc6fa92b3c57d0"
+      "sha256": "fb19b0aa9172f2e27712e7ffdce47bbda5cef5afc9d925921068eef4c80543b3"
     },
     {
       "path": "Stop-Poe2Tpc.ps1",
@@ -19,7 +19,7 @@
     },
     {
       "path": "bin/Poe2Tpc.Injector.deps.json",
-      "sha256": "789871497558224f5997858697f7b5e29909ef0fa7b4fb3c70858d3a1835084c"
+      "sha256": "1c185b5913be8b0dd8fa99243daa52eccecf6c9f2666099f60f0ddc368fcbd63"
     },
     {
       "path": "bin/Poe2Tpc.Injector.dll",
@@ -31,19 +31,15 @@
     },
     {
       "path": "bin/Poe2Tpc.Injector.runtimeconfig.json",
-      "sha256": "3e965cd7cfd553c2ff4e842d8d8019aaae2da0a21d92ff85a87573dd8d1b95c6"
+      "sha256": "518a5cf435da19531da3d0ca828451321074721c70dc1473bd427d5a3d9b9678"
     },
     {
       "path": "bin/poe2tpc_runtime.dll",
       "sha256": "8fdfc65c61db49feafb95e95910a2467d9c364e177f36a9b101278e6715bae6a"
     },
     {
-      "path": "bin/poe2tpc_runtime_v90.dll",
-      "sha256": "8fdfc65c61db49feafb95e95910a2467d9c364e177f36a9b101278e6715bae6a"
-    },
-    {
       "path": "bin/supported-builds.json",
-      "sha256": "c4fb8eef06c8447ee6a9b2fdf7b8c8ed6661bb514e33dbb8e4ac08dda1a92949"
+      "sha256": "f7d7d37b68ef2f74d44a996864d4051712084ddff718e00d0e158cbd46705f1c"
     },
     {
       "path": "config/runtime.defaults.ini",

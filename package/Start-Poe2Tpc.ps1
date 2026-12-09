@@ -82,7 +82,7 @@ $ErrorActionPreference = 'Continue'
 $code = $LASTEXITCODE
 if ($code -eq 0) {
     Write-Host ''
-    Write-Host 'Poe2Tpc is running. Load your character; third person engages automatically. F8 toggles native, F9 toggles auto-swing, F5/F6/F7 switch presets.' -ForegroundColor Green
+    Write-Host 'Poe2Tpc is running. Load your character; third person engages automatically. F8 toggles the camera, F4 swaps shoulders, F5/F6/F7 switch presets.' -ForegroundColor Green
     Write-Host 'Run "Stop Poe2Tpc" if you want the normal camera back without quitting (optional; quitting the game is safe).'
     exit 0
 }

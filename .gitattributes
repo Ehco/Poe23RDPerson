@@ -1,0 +1,23 @@
+# Line endings: deterministic on every checkout and in every zip download.
+# Text is stored LF and checked out LF, except the Windows-facing formats that
+# ship to players or are parsed by Windows tooling, which stay CRLF.
+* text=auto eol=lf
+
+*.bat   text eol=crlf
+*.cmd   text eol=crlf
+*.csv   text eol=crlf
+*.ini   text eol=crlf
+*.ps1   text eol=crlf
+*.vdf   text eol=crlf
+
+# Binaries: never renormalised, never diffed.
+*.bin     binary
+*.dds     binary
+*.dll     binary
+*.exe     binary
+*.header  binary
+*.ico     binary
+*.jpg     binary
+*.jpeg    binary
+*.png     binary
+*.zip     binary
