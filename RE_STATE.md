@@ -36,7 +36,7 @@ Working ledger. Resume here. Last updated: 2026-12-08 (repo-hygiene + publish se
    (GGG/Ghidra/MinHook/npm attributions), rewritten README + regenerated banner, docs
    consolidated under `docs/` with `INDEX.md`, hygiene pass (one tracked exe; duplicate v90
    runtime dll, hb-test fixture and vendored node_modules removed from git), repo
-   description/topics set, release v0.5.5h refreshed with the rebuilt zip.
+   description set (topics PATCH silently no-ops on this token — cosmetic), release v0.5.5h refreshed with the rebuilt zip.
 
 ## Completed & Verified
 
