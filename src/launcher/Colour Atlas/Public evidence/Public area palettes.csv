@@ -1,0 +1,409 @@
+﻿name,ids,section,palette,status
+[DNT-UNUSED] Basalt Coast,ExpeditionLogBook_Causeway,Expedition logbooks,Charcoal / soot,Name-based guess
+[DNT-UNUSED] Karui Waka Hourua,KaruiWakaHouruaShowcase,Showcases / trailers,Storm blue / slate,Name-based guess
+[DNT-UNUSED] Precursor Forge,G4_12,Act 4,Ember / copper,Name-based guess
+[DNT-Unused] Tidal Caverns,MapTidalCaverns,Other map records (not Waystones-indexed by ID),Storm blue / slate,Name-based guess
+[DNT-UNUSED] Vahi Loa,G4_6,Act 4,Reference only,Reference only
+[DNT-UNUSED] Vastiri Outpost,Delirium_VastiriOutskirts,Endgame maps,Sand / ochre,Name-based guess
+Abandoned Post,,Documented visual / no exact roster ID,Midnight blue,Measured public image
+Abandoned Prison,G4_5_1,Act 4,Midnight blue,Measured public image
+Abyssal Depths,Abyss_Depths1 | Abyss_Depths2 | Abyss_Depths3,Act 2,Moss / olive,Measured public image
+Act 1,G1_WorldMap,Technical / non-area,Reference only,Reference only
+Act 2,G2_WorldMap,Technical / non-area,Reference only,Reference only
+Act 3,G3_WorldMap,Technical / non-area,Reference only,Reference only
+Act 4,G4_WorldMap,Technical / non-area,Reference only,Reference only
+Aggorat,G3_16,Act 3,Warm earth / sepia,Measured public image
+All at Sea Hideout,HideoutBlankSea,Hideouts,Storm blue / slate,Name-based guess
+Alpine Plateau Hideout,HideoutBlankMountain,Hideouts,Ash / silver,Measured public image
+Alpine Ridge,MapAlpineRidge,Endgame maps,Moss / olive,Measured public image
+Ancestral Hideout,HideoutOlrothArena,Hideouts,Moss / olive,Name-based guess
+Ancient Cache,ExpeditionSubArea_Precursor,Expedition logbooks,Sand / ochre,Name-based guess
+Ancient Gateway,MapUniqueReactor_02,Endgame maps,Ash / silver,Name-based guess
+Apex of Divinity Hideout,HideoutDivine,Hideouts,Warm earth / sepia,Measured public image
+Apex of Filth,G3_11,Act 3,Warm earth / sepia,Measured public image
+Arastas,G4_8a | G4_8b,Act 4,Charcoal / soot,Measured public image
+Arcane Isle Hideout,HideoutArcaneIsle,Hideouts,Moss / olive,Measured public image
+Arid Plains,MapAridPlains,Endgame maps,Sand / ochre,Name-based guess
+Arroyo,MapArroyo,Other map records (not Waystones-indexed by ID),Sand / ochre,Name-based guess
+Ashen Forest,P3_1,Interlude,Warm earth / sepia,Measured public image
+Atlas,TN_WorldMap,Technical / non-area,Reference only,Reference only
+Atlas Hideout,HideoutCosmicAtlas,Hideouts,Midnight blue,Name-based guess
+Atziri's Temple,IncursionTemple,Mechanic areas,Charcoal / soot,Measured public image
+Augury,MapAugury,Endgame maps,Moss / olive,Measured public image
+Azmerian Ranges,MapAzmerianRanges,Endgame maps,Ash / silver,Name-based guess
+Azurite Cavern Hideout,HideoutAzuriteCave,Hideouts,Reference only,Reference only
+Backwash,MapBackwash,Endgame maps,Moss / olive,Measured public image
+Barren Atoll,ExpeditionLogBook_Atoll,Endgame maps,Lagoon / teal,Name-based guess
+Bastille,MapBastille,Endgame maps,Charcoal / soot,Name-based guess
+Bastion,MapBastion,Other map records (not Waystones-indexed by ID),Charcoal / soot,Name-based guess
+Bazaar,MapBazaar,Endgame maps,Warm earth / sepia,Name-based guess
+Beacon of Salvation Hideout,HideoutBeaconOfSalvation,Hideouts,Charcoal / soot,Measured public image
+Black Cathedral Hideout,HideoutArenaKulemak,Hideouts,Moss / olive,Measured public image
+Black Void Hideout,HideoutBlankBlack,Hideouts,Midnight blue,Name-based guess
+Bleached Shoals,ExpeditionLogBook_Reef,Endgame maps,Storm blue / slate,Name-based guess
+Bloodreaver Manor Hideout,HideoutVampireManor,Hideouts,Warm earth / sepia,Measured public image
+Bloodwood,MapBloodwood,Endgame maps,Warm earth / sepia,Measured public image
+Blooming Field,MapBloomingField,Endgame maps,Warm earth / sepia,Measured public image
+Bluff,MapBluff,Endgame maps,Lagoon / teal,Measured public image
+Boss Rush Area 1,BossRush_Area1,Other endgame areas,Charcoal / soot,Name-based guess
+Boss Rush Area 2,BossRush_Area2,Other endgame areas,Charcoal / soot,Name-based guess
+Boss Rush Area 3,BossRush_Area3,Other endgame areas,Charcoal / soot,Name-based guess
+Boulevard,MapBoulevard,Other map records (not Waystones-indexed by ID),Warm earth / sepia,Name-based guess
+Boundless Skies Hideout,HideoutBlankClouds,Hideouts,Ash / silver,Name-based guess
+Brinerot Cove,G4_14,Act 4,Reference only,Reference only
+Burial Bog,MapBurialBog,Endgame maps,Lagoon / teal,Measured public image
+Buried Shrines,G2_4_3,Act 2,Crimson / umber,Measured public image
+Caer Tarth,MapUberBoss_Ritual,Endgame maps,Reference only,Reference only
+Caldera,MapCaldera,Endgame maps,Storm blue / slate,Name-based guess
+Canal Hideout,MapHideoutCanal_Claimable | HideoutCanal,"Claimable hideout areas, Hideouts",Warm earth / sepia,Measured public image
+Canopy Hideout,HideoutCanopy,Hideouts,Midnight blue,Measured public image
+Canyon,MapCanyon,Endgame maps,Sand / ochre,Name-based guess
+Castaway,MapUniqueCastaway,Endgame maps,Charcoal / soot,Measured public image
+Cataclysmic Hideout,HideoutTencentApocalypse,Hideouts,Ember / copper,Name-based guess
+Celestial Nebula Hideout,HideoutSpace,Hideouts,Midnight blue,Name-based guess
+Cemetery of the Eternals,G1_7,Act 1,Midnight blue,Measured public image
+Cenotes,MapCenotes,Endgame maps,Sand / ochre,Measured public image
+Champion's Hideout,HideoutDaressoArena,Hideouts,Reference only,Reference only
+Channel,MapChannel,Endgame maps,Crimson / umber,Measured public image
+Chaos Hideout,HideoutChaos,Hideouts,Moss / olive,Measured public image
+Character Select,CharacterSelect,Technical / non-area,Reference only,Reference only
+Chasm,MapChasm,Endgame maps,Charcoal / soot,Name-based guess
+Chimeral Wetlands,G3_5,Act 3,Charcoal / soot,Measured public image
+Chiyou Hideout,HideoutChiyouSpring,Hideouts,Reference only,Reference only
+Civic Square Hideout,HideoutBlankUrban,Hideouts,Warm earth / sepia,Measured public image
+Clearfell,G1_2,Act 1,Midnight blue,Measured public image
+Clearfell Encampment,G1_town,Act 1,Crimson / umber,Measured public image
+Cliffside,MapCliffside,Endgame maps,Storm blue / slate,Name-based guess
+Confluence,MapSevenWaters,Endgame maps,Sand / ochre,Name-based guess
+Corrupted Hideout,HideoutAtziriArena,Hideouts,Violet / plum,Name-based guess
+Crag,MapCrag,Other map records (not Waystones-indexed by ID),Ash / silver,Name-based guess
+Craggy Peninsula,ExpeditionLogBook_Peninsula,Endgame maps,Storm blue / slate,Name-based guess
+Creek,MapCreek,Endgame maps,Warm earth / sepia,Measured public image
+Crimson Shores,MapCrimsonShores,Endgame maps,Crimson / umber,Measured public image
+Crucible Hideout,HideoutArenaMaven,Hideouts,Ember / copper,Name-based guess
+Crux of Nothingness,RitualLeagueBoss,Endgame maps,Midnight blue,Measured public image
+Crypt,MapCrypt,Endgame maps,Midnight blue,Measured public image
+Dark Domain,Abyss_Boss2,Other endgame areas,Midnight blue,Name-based guess
+Darkwood Hideout,HideoutDarkwood,Hideouts,Charcoal / soot,Name-based guess
+Decay,MapDecay,Endgame maps,Midnight blue,Measured public image
+Decayed Laboratory,ExpeditionSubArea_Laboratory,Expedition logbooks,Charcoal / soot,Name-based guess
+Deforestation,MapDeforestation,Endgame maps,Moss / olive,Name-based guess
+Derelict Catacombs,ExpeditionSubArea_Catacomb,Expedition logbooks,Charcoal / soot,Name-based guess
+Derelict Mansion,MapDerelictMansion,Endgame maps,Warm earth / sepia,Measured public image
+Deserted,MapDeserted,Endgame maps,Charcoal / soot,Measured public image
+Deserted Post,ExpeditionSubArea_Kalguur_Act4,Act 4,Warm earth / sepia,Name-based guess
+Deshar,G2_8 | G2_8a,Act 2,Warm earth / sepia,Measured public image
+Digsite,MapExcavation,Endgame maps,Warm earth / sepia,Name-based guess
+Doomguard Hideout,HideoutDoomguard,Hideouts,Charcoal / soot,Name-based guess
+Dreadnought,G2_12,Act 2,Reference only,Reference only
+Dreadnought Vanguard,G2_12_2,Act 2,Moss / olive,Measured public image
+Druid Trailer,DruidTrailer,Showcases / trailers,Reference only,Reference only
+Dry Passage,MapDryPassage,Other map records (not Waystones-indexed by ID),Reference only,Reference only
+Eastern Enigma Chamber,MapUberBoss_StoneCitadel_Quest,Endgame maps,Violet / plum,Name-based guess
+Eastern Gateway,MapUniqueReactor_03,Endgame maps,Ash / silver,Name-based guess
+Eclipsed Hideout,HideoutLunarisSolarisArena,Hideouts,Midnight blue,Name-based guess
+Endless Sands Hideout,HideoutBlankDesert,Hideouts,Sand / ochre,Name-based guess
+Entombed Hideout,HideoutArenaGraveyardTrio,Hideouts,Charcoal / soot,Name-based guess
+Epitaph,MapEpitaph,Endgame maps,Charcoal / soot,Name-based guess
+Etched Ravine,P3_6,Interlude,Charcoal / soot,Measured public image
+Eternal Wasteland Hideout,HideoutBlankDirt,Hideouts,Sand / ochre,Name-based guess
+Exhumed Ruins,ExpeditionLogBook_Digsite,Endgame maps,Charcoal / soot,Name-based guess
+ExileCon 2023 Hideout,HideoutExilecon23,Hideouts,Warm earth / sepia,Measured public image
+Exilecon 2026 Hideout,HideoutExilecon2026,Hideouts,Warm earth / sepia,Measured public image
+Eye of Hinekora,G4_4_1,Act 4,Charcoal / soot,Measured public image
+Famed Pond,ExpeditionSubArea_Pond,Expedition logbooks,Lagoon / teal,Name-based guess
+Farmlands Hideout,MapHideoutFarmlands_Claimable | HideoutFarmlands,"Claimable hideout areas, Hideouts",Moss / olive,Name-based guess
+Felled Hideout,MapHideoutFelled_Claimable | HideoutFelled,"Claimable hideout areas, Hideouts",Charcoal / soot,Measured public image
+Flotsam,MapFlotsam,Endgame maps,Moss / olive,Name-based guess
+Forge,MapForge,Endgame maps,Violet / plum,Measured public image
+Fortress,MapFortress,Endgame maps,Midnight blue,Measured public image
+Freight,MapUniqueFreight_,Other map records (not Waystones-indexed by ID),Charcoal / soot,Name-based guess
+Freythorn,G1_12,Act 1,Midnight blue,Measured public image
+Frigid Bluffs,ExpeditionLogBook_Tundra,Endgame maps,Glacial blue,Name-based guess
+Frozen Falls,MapFrozenFalls,Endgame maps,Glacial blue,Name-based guess
+Frozen Lake Hideout,HideoutBlankIce,Hideouts,Midnight blue,Measured public image
+Furious Hideout,HideoutKaomArena,Hideouts,Crimson / umber,Name-based guess
+Garukhan's Tomb,Delirium_Act2Reveal,Endgame maps,Charcoal / soot,Name-based guess
+Geode,MapGeode,Other map records (not Waystones-indexed by ID),Violet / plum,Name-based guess
+Ghost-lit Graveyard Hideout,HideoutDark,Hideouts,Charcoal / soot,Name-based guess
+Gilded Deposit,ExpeditionSubArea_Vein,Expedition logbooks,Ember / copper,Name-based guess
+Glacial Expanse Hideout,HideoutBlankSnow,Hideouts,Glacial blue,Name-based guess
+Glacial Tarn,P3_3,Interlude,Midnight blue,Measured public image
+Grazed Prairie,ExpeditionLogBook_Prairie,Endgame maps,Moss / olive,Name-based guess
+Greenhouse,MapGreenhouse,Endgame maps,Moss / olive,Name-based guess
+Grimhaven,MapGrimhaven,Endgame maps,Ash / silver,Name-based guess
+Grinding Hideout,HideoutGrinding,Hideouts,Charcoal / soot,Name-based guess
+Halls of the Dead,G4_4_2,Act 4,Violet / plum,Measured public image
+Headland,MapHeadland,Endgame maps,Storm blue / slate,Name-based guess
+Heart of the Tribe,G4_11_2 | KaruiShowcase,"Act 4, Showcases / trailers",Midnight blue,Measured public image
+Hidden Aquifer,ExpeditionSubArea_Siren,Expedition logbooks,Lagoon / teal,Name-based guess
+Hidden Grotto,MapHiddenGrotto,Endgame maps,Warm earth / sepia,Measured public image
+Hilda's Campsite,Map_HildaCampsite,Endgame maps,Moss / olive,Name-based guess
+Hive,MapHive,Endgame maps,Warm earth / sepia,Measured public image
+Hive Colony,ChayulaLeague_TowerBoss,Endgame maps,Violet / plum,Name-based guess
+Hive Fortress,ChayulaLeague_Tower,Endgame maps,Violet / plum,Name-based guess
+Holten,P1_4,Interlude,Warm earth / sepia,Measured public image
+Holten Estate,P1_6,Interlude,Warm earth / sepia,Measured public image
+Hourglass Hideout,HideoutHourglass,Hideouts,Charcoal / soot,Measured public image
+Howling Caves,P3_4,Interlude,Midnight blue,Measured public image
+Humanoid Pet Hideout,HideoutHumanoidPet,Hideouts,Warm earth / sepia,Name-based guess
+Hunting Grounds,G1_11,Act 1,Warm earth / sepia,Measured public image
+Ice Cave,MapIceCave,Endgame maps,Glacial blue,Name-based guess
+Indomitable Hideout,HideoutDominusArena,Hideouts,Ash / silver,Name-based guess
+Inferno,MapInferno,Endgame maps,Ember / copper,Name-based guess
+Infested Barrens,G3_2_1,Act 3,Warm earth / sepia,Measured public image
+Infinite Abyss Hideout,HideoutBlankAbyss,Hideouts,Midnight blue,Name-based guess
+Innocent Hideout,HideoutInnocenceArena,Hideouts,Ash / silver,Name-based guess
+Interlude,G6_WorldMap,Technical / non-area,Reference only,Reference only
+Isle of Decay,G4_9_,Act 4,Reference only,Reference only
+Isle of Kin,G4_1_1,Act 4,Moss / olive,Measured public image
+Jado's Campsite,MapUniqueMerchant01_Oasis,Endgame maps,Sand / ochre,Name-based guess
+Jiquani's Machinarium,G3_6_1,Act 3,Charcoal / soot,Measured public image
+Jiquani's Sanctum,G3_6_2,Act 3,Crimson / umber,Measured public image
+Journey's End,G4_2_2,Act 4,Charcoal / soot,Measured public image
+Jungle Clearing Hideout,HideoutBlankJungle,Hideouts,Moss / olive,Measured public image
+Jungle Ruins,G3_3,Act 3,Moss / olive,Measured public image
+Kalguuran Tomb,ExpeditionLeagueBoss,Expedition logbooks,Charcoal / soot,Name-based guess
+Karst,MapKarst,Other map records (not Waystones-indexed by ID),Ash / silver,Name-based guess
+Karui Boss Showcase,KaruiBossShowcase,Showcases / trailers,Reference only,Reference only
+Kedge Bay,G4_2_1,Act 4,Charcoal / soot,Measured public image
+Keth,G2_4_1,Act 2,Crimson / umber,Measured public image
+Kingsmarch,G4_town,Act 4,Warm earth / sepia,Measured public image
+Kraken's Cove Hideout,HideoutShipwreck,Hideouts,Warm earth / sepia,Measured public image
+Kriar Peaks,P3_5,Interlude,Midnight blue,Measured public image
+Kriar Village,P3_2,Interlude,Warm earth / sepia,Measured public image
+Labyrinth Hideout,HideoutMaze,Hideouts,Violet / plum,Measured public image
+Library of Kamasa,G3_15,Act 3,Charcoal / soot,Name-based guess
+Lightless Passage,Abyss_Intro,Act 2,Moss / olive,Measured public image
+Lightless Void,Abyss_Boss1,Other endgame areas,Midnight blue,Name-based guess
+Limestone Hideout,MapHideoutLimestone_Claimable | HideoutLimestone,"Claimable hideout areas, Hideouts",Moss / olive,Measured public image
+Loathsome Mire,Delirium_HungerBoss,Other endgame areas,Moss / olive,Name-based guess
+Lofty Summit,MapLoftySummit,Endgame maps,Storm blue / slate,Measured public image
+Login Scene,G_login,Technical / non-area,Reference only,Reference only
+Lost Catacombs,ExpeditionSubArea_Kalguur_Act1,Act 1,Charcoal / soot,Name-based guess
+Lost Temple,IncursionTemplePresent,Mechanic areas,Warm earth / sepia,Name-based guess
+Lost Towers,MapLostTowers,Endgame maps,Ash / silver,Name-based guess
+Lush Isle,ExpeditionLogBook_Tropical,Endgame maps,Moss / olive,Name-based guess
+Marrow,MapMarrow,Endgame maps,Warm earth / sepia,Name-based guess
+Mastodon Badlands,G2_5_1,Act 2,Charcoal / soot,Measured public image
+Mausoleum Hideout,HideoutBlankCrypt,Hideouts,Midnight blue,Measured public image
+Mausoleum of the Praetor,G1_8,Act 1,Midnight blue,Measured public image
+Mawdun Mine,G2_10_2,Act 2,Lagoon / teal,Measured public image
+Mawdun Quarry,G2_10_1,Act 2,Midnight blue,Measured public image
+Merchant's Campsite,MapUniqueMerchant01_Chimeral | MapUniqueMerchant01_Sandswept | MapUniqueMerchant02_Crimson | MapUniqueMerchant02_Farmland | MapUniqueMerchant02_Riverbank,"Endgame maps, Other map records (not Waystones-indexed by ID)",Warm earth / sepia,Name-based guess
+Mesa,MapMesa,Endgame maps,Crimson / umber,Measured public image
+Mezzanine,MapMezzanine,Other map records (not Waystones-indexed by ID),Warm earth / sepia,Name-based guess
+Mineshaft,MapMineshaft,Endgame maps,Warm earth / sepia,Measured public image
+Mire,MapMire,Endgame maps,Warm earth / sepia,Measured public image
+Molten Vault,MapVaalFoundry,Endgame maps,Ember / copper,Name-based guess
+Moment of Zen,MapUniqueMerchant03_Beach | MapUniqueMerchant03_Raft | MapUniqueMerchant03_Tropical,Endgame maps,Warm earth / sepia,Measured public image
+Monastery of the Keepers,ChayulaLeague,Endgame maps,Charcoal / soot,Name-based guess
+Monolith Hideout,HideoutMonolith,Hideouts,Warm earth / sepia,Measured public image
+Moor of Fallen Skies,ExpeditionLogBook_Heath,Endgame maps,Moss / olive,Name-based guess
+Morbid Hideout,HideoutPietyArena,Hideouts,Charcoal / soot,Name-based guess
+Mortuary,MapMortuary,Endgame maps,Charcoal / soot,Name-based guess
+Mournful Cliffside,ExpeditionSubArea_VoranaBoss,Endgame maps,Storm blue / slate,Name-based guess
+Mud Burrow,G1_3,Act 1,Warm earth / sepia,Measured public image
+Mystic Refuge,ExpeditionSubArea_Kalguur_Act3,Act 3,Violet / plum,Name-based guess
+Necropolis,MapNecropolis,Endgame maps,Lagoon / teal,Measured public image
+Ngakanu,G4_11_1a | G4_11_1b,Act 4,Warm earth / sepia,Measured public image
+NULL,NULL,Technical / non-area,Reference only,Reference only
+Oasis,MapOasis,Endgame maps,Ash / silver,Measured public image
+Obscure Island,ExpeditionSubArea_OlrothBoss,Endgame maps,Storm blue / slate,Name-based guess
+Ogham Farmlands,G1_13_1,Act 1,Warm earth / sepia,Measured public image
+Ogham Manor,G1_15,Act 1,Crimson / umber,Measured public image
+Ogham Village,G1_13_2,Act 1,Crimson / umber,Measured public image
+Orbala's Crossing,MapOrbalasCrossing,Endgame maps,Sand / ochre,Name-based guess
+Ornate Chambers,MapOrnateChambers,Endgame maps,Violet / plum,Name-based guess
+Outlands,MapOutlands,Endgame maps,Sand / ochre,Name-based guess
+Overgrown,MapOvergrown,Endgame maps,Moss / olive,Name-based guess
+Overgrown Apex Hideout,HideoutVerdant,Hideouts,Moss / olive,Measured public image
+Path of Mourning,G2_9_1,Act 2,Warm earth / sepia,Measured public image
+Penitentiary,MapPenitentiary,Endgame maps,Moss / olive,Measured public image
+Perch,MapPerch,Other map records (not Waystones-indexed by ID),Ash / silver,Name-based guess
+Pit,MapPit,Endgame maps,Charcoal / soot,Name-based guess
+Plantation,MapPlantation,Endgame maps,Warm earth / sepia,Name-based guess
+Plateau of the Gods Hideout,HideoutSummit,Hideouts,Warm earth / sepia,Measured public image
+Player Hideout,PlayerAtlasHideout | PlayerAtlasHideoutInert,Generic hideout instances,Reference only,Reference only
+Plunder's Point,G4_13,Act 4,Warm earth / sepia,Measured public image
+Polaric Hideout,HideoutArenaBlackStar_,Hideouts,Glacial blue,Name-based guess
+Pools of Khatal,P2_2,Interlude,Ash / silver,Measured public image
+Port,MapPort,Endgame maps,Storm blue / slate,Name-based guess
+Precipice,MapPrecipice,Endgame maps,Ash / silver,Name-based guess
+Precursor Tower,MapPrecursorTower | MapPrecursorTowerDesert | MapPrecursorTowerForest | MapPrecursorTowerGrass | MapPrecursorTowerMountain | MapPrecursorTowerSwamp | MapUniqueInitialTower,Endgame maps,Sand / ochre,Name-based guess
+Precursor Vault,PrecursorVault,Other endgame areas,Charcoal / soot,Name-based guess
+Prison Hideout,MapHideoutPrison_Claimable | HideoutPrison,"Claimable hideout areas, Hideouts",Charcoal / soot,Name-based guess
+Qimah,P2_6,Interlude,Charcoal / soot,Measured public image
+Qimah Reservoir,P2_7,Interlude,Warm earth / sepia,Measured public image
+Qimar,MapQimar,Other map records (not Waystones-indexed by ID),Sand / ochre,Name-based guess
+Rancid Nest,ExpeditionSubArea_Lair | ExpeditionSubArea_Shrike,Expedition logbooks,Charcoal / soot,Name-based guess
+Ravenous Hideout,HideoutKitavaArenaAct10,Hideouts,Crimson / umber,Name-based guess
+Ravine,MapRavine,Endgame maps,Lagoon / teal,Measured public image
+Razed Fields,MapRazedFields,Endgame maps,Moss / olive,Name-based guess
+Red Queen's Chambers Hideout,HideoutArenaIncursion,Hideouts,Crimson / umber,Measured public image
+Redeemer's Hideout,HideoutVeritaniaArena,Hideouts,Ash / silver,Name-based guess
+Refuge,MapRefuge,Other map records (not Waystones-indexed by ID),Warm earth / sepia,Name-based guess
+Reservoir,MapReservoir,Endgame maps,Storm blue / slate,Name-based guess
+Ritualist's Hideout,HideoutRitualLeague,Hideouts,Violet / plum,Name-based guess
+Riverhold,MapRiverhold,Endgame maps,Storm blue / slate,Name-based guess
+Riverside,MapRiverside,Endgame maps,Midnight blue,Measured public image
+Rockpools,MapRockpools,Endgame maps,Lagoon / teal,Name-based guess
+Root Hollow,G1_10,Act 1,Moss / olive,Name-based guess
+Rugosa,MapRugosa,Endgame maps,Lagoon / teal,Name-based guess
+Ruins of Kingsmarch,MapUberBoss_FallenStar,Endgame maps,Charcoal / soot,Name-based guess
+Runic Catacombs,ExpeditionSubArea_Kalguur,Expedition logbooks,Reference only,Reference only
+Rupture,MapRupture,Endgame maps,Violet / plum,Name-based guess
+Rustbowl,MapRustbowl,Endgame maps,Crimson / umber,Measured public image
+Sacred Reservoir,MapCavernCity,Endgame maps,Storm blue / slate,Name-based guess
+Sacrificial Apex Hideout,HideoutSacrifice,Hideouts,Warm earth / sepia,Measured public image
+Saints End Monastery Hideout,HideoutRemidusMonastery_,Hideouts,Moss / olive,Measured public image
+Sanctuary,MapSanctuary,Endgame maps,Ash / silver,Name-based guess
+Sandspit,MapSandspit,Endgame maps,Warm earth / sepia,Measured public image
+Sandswept Marsh,G3_1,Act 3,Charcoal / soot,Measured public image
+Savannah,MapSavanna,Endgame maps,Ember / copper,Measured public image
+Scorched Cay,ExpeditionLogBook_Wastes,Endgame maps,Ember / copper,Name-based guess
+Scorched Farmlands,P1_1,Interlude,Warm earth / sepia,Measured public image
+Sealed Vault,MapVaalVault,Endgame maps,Charcoal / soot,Name-based guess
+Searing Hideout,HideoutArenaSearingExarch,Hideouts,Ember / copper,Name-based guess
+Secluded Temple,ExpeditionSubArea_UhtredBoss,Endgame maps,Warm earth / sepia,Name-based guess
+Seepage,MapSeepage,Endgame maps,Ember / copper,Measured public image
+Seething Hideout,HideoutArenaInfiniteHunger,Hideouts,Ember / copper,Name-based guess
+Sel Khari Sanctuary,P2_3,Interlude,Warm earth / sepia,Measured public image
+Shaped Hideout,HideoutShaperArena,Hideouts,Violet / plum,Name-based guess
+Shipwreck Hideout,HideoutShipgraveyard,Hideouts,Storm blue / slate,Name-based guess
+Shoreline Hideout,MapHideoutShoreline_Claimable | HideoutShoreline,"Claimable hideout areas, Hideouts",Warm earth / sepia,Measured public image
+Shrike Island,G4_7,Act 4,Ash / silver,Measured public image
+Shrine Hideout,MapHideoutShrine_Claimable | HideoutShrine,"Claimable hideout areas, Hideouts",Crimson / umber,Measured public image
+Simulacrum of Delusion,Delirium_Act1Town | Delirium_Act1Town_Quest,Endgame maps,Violet / plum,Name-based guess
+Singing Caverns,G4_3_2,Act 4,Moss / olive,Measured public image
+Sinkhole,MapSinkhole,Endgame maps,Charcoal / soot,Name-based guess
+Sinking Spire,MapSwampTower,Endgame maps,Moss / olive,Measured public image
+Sinter Rift,MapSinterRift,Endgame maps,Violet / plum,Name-based guess
+Site of the Chosen,MapUniqueReactor_04,Endgame maps,Midnight blue,Measured public image
+Skull of the Titan,ExpeditionSubArea_Kalguur_Act2,Act 2,Ash / silver,Name-based guess
+Slash,MapSlash,Endgame maps,Moss / olive,Name-based guess
+Slick,MapSlick,Endgame maps,Charcoal / soot,Measured public image
+Sloughed Gully,ExpeditionLogBook_Gully,Endgame maps,Sand / ochre,Name-based guess
+Smuggler's Den,ExpeditionSubArea_Cavern,Expedition logbooks,Charcoal / soot,Name-based guess
+Snowfall,MapSnowfall,Endgame maps,Glacial blue,Name-based guess
+Solitary Confinement,G4_5_2,Act 4,Midnight blue,Measured public image
+Spider Jungle,MapSpiderJungle,Other map records (not Waystones-indexed by ID),Moss / olive,Name-based guess
+Spider Woods,MapSpiderWoods,Endgame maps,Charcoal / soot,Measured public image
+Sprawling Jungle,ExpeditionSubArea_MedvedBoss,Endgame maps,Moss / olive,Name-based guess
+Spring,MapSpring_,Endgame maps,Sand / ochre,Name-based guess
+Stagnant Basin,ExpeditionLogBook_Basin,Endgame maps,Moss / olive,Name-based guess
+Stale Crevice,ExpeditionSubArea_Fissure,Expedition logbooks,Charcoal / soot,Name-based guess
+Steaming Springs,MapSteamingSprings,Endgame maps,Moss / olive,Measured public image
+Steppe,MapSteppe,Endgame maps,Warm earth / sepia,Measured public image
+Stones of Serle,P1_2,Interlude,Midnight blue,Measured public image
+Stronghold,MapStronghold,Endgame maps,Charcoal / soot,Name-based guess
+Submerged Hideout,HideoutCave,Hideouts,Storm blue / slate,Name-based guess
+Sulphur Mines,ExpeditionSubArea_Volcano,Expedition logbooks,Ember / copper,Name-based guess
+Sulphuric Caverns,MapSulphuricCaverns,Endgame maps,Moss / olive,Measured public image
+Sump,MapSump,Endgame maps,Lagoon / teal,Measured public image
+Sun Temple,MapSunTemple,Endgame maps,Sand / ochre,Name-based guess
+Sunken Palace Hideout,HideoutSunkenPalace,Hideouts,Lagoon / teal,Name-based guess
+Sunken Pyramid,Delirium_Act3Town,Endgame maps,Sand / ochre,Name-based guess
+Sunspire Hideout,HideoutSunspire,Hideouts,Sand / ochre,Name-based guess
+Swarm,MapSwarm,Endgame maps,Moss / olive,Name-based guess
+Synthesis Hideout,HideoutSynthesisHub,Hideouts,Violet / plum,Name-based guess
+Tangled Hideout,HideoutArenaEaterOfWorlds,Hideouts,Moss / olive,Name-based guess
+Tavern Hideout,HideoutHasina,Hideouts,Warm earth / sepia,Name-based guess
+Temple of Kopec,G3_12,Act 3,Ember / copper,Measured public image
+Terrace,MapTerrace,Other map records (not Waystones-indexed by ID),Warm earth / sepia,Name-based guess
+Thaumaturgical Hideout,HideoutThaumaturgy,Hideouts,Violet / plum,Name-based guess
+The Ardura Caravan,G2_town,Act 2,Warm earth / sepia,Measured public image
+The Assembly,MapVaalFactory,Endgame maps,Charcoal / soot,Name-based guess
+The Azak Bog,G3_7,Act 3,Warm earth / sepia,Measured public image
+The Black Chambers,G3_17,Act 3,Midnight blue,Measured public image
+The Blackwood,P1_3,Interlude,Charcoal / soot,Measured public image
+The Bone Pits,G2_5_2,Act 2,Midnight blue,Measured public image
+The Burning Monolith,MapUberBoss_Monolith,Endgame maps,Ember / copper,Name-based guess
+The Chained Beast,EndgameDoodad_BeastGroundZero,Endgame maps,Charcoal / soot,Name-based guess
+The Copper Citadel,MapUberBoss_CopperCitadel | MapUberBoss_CopperCitadel_Quest,Endgame maps,Ember / copper,Name-based guess
+The Cuachic Vault,P3_7,Interlude,Charcoal / soot,Measured public image
+The Dreadnought,G2_12_1,Act 2,Moss / olive,Measured public image
+The Dreadnought Hideout,HideoutDreadnought,Hideouts,Warm earth / sepia,Measured public image
+The Dreadnought's Wake,G2_11,Act 2,Storm blue / slate,Name-based guess
+The Drowned City,G3_8,Act 3,Charcoal / soot,Measured public image
+The Excavation,G4_10,Act 4,Warm earth / sepia,Measured public image
+The Ezomyte Megaliths,MapUniqueMegalith,Endgame maps,Ash / silver,Name-based guess
+The Fallen Star,EndgameDoodad_MeteorCrater,Endgame maps,Ember / copper,Name-based guess
+The Fractured Lake,MapUniqueLake,Endgame maps,Storm blue / slate,Name-based guess
+The Galai Gates,P2_5,Interlude,Warm earth / sepia,Measured public image
+The Glade,P3_Town,Interlude,Warm earth / sepia,Measured public image
+The Grelwood,G1_4,Act 1,Charcoal / soot,Measured public image
+The Grim Tangle,G1_6,Act 1,Midnight blue,Measured public image
+The Halani Gates,G2_3 | G2_3a | G2_3s,Act 2,Crimson / umber,Measured public image
+The Iron Citadel,MapUberBoss_IronCitadel,Endgame maps,Ash / silver,Name-based guess
+The Jade Isles,MapUberBoss_JadeCitadel,Endgame maps,Lagoon / teal,Name-based guess
+The Khari Bazaar,P2_Town,Interlude,Ash / silver,Measured public image
+The Khari Crossing,P2_1,Interlude,Ash / silver,Measured public image
+The Lost City,G2_4_2,Act 2,Crimson / umber,Measured public image
+The Manor Ramparts,G1_14,Act 1,Charcoal / soot,Measured public image
+The Matlan Waterways,G3_2_2,Act 3,Moss / olive,Measured public image
+The Matriarch Halls,MapMothersoul_Female | MapMothersoul_Female_Quest,Endgame maps,Violet / plum,Name-based guess
+The Molten Vault,G3_9,Act 3,Warm earth / sepia,Measured public image
+The Monument,MapMonument,Endgame maps,Ash / silver,Name-based guess
+The Origin Tower,MapUberBoss_Divinity,Endgame maps,Ash / silver,Name-based guess
+The Patriarch Halls,MapMothersoul_Male | MapMothersoul_Male_Quest,Endgame maps,Violet / plum,Name-based guess
+The Realmgate,MapLeaguePortal,Other endgame areas,Violet / plum,Name-based guess
+The Red Vale,G1_5,Act 1,Warm earth / sepia,Measured public image
+The Refuge,P1_Town,Interlude,Charcoal / soot,Measured public image
+The Reliquary Vault,MapVoidReliquary,Endgame maps,Charcoal / soot,Name-based guess
+The Riverbank,G1_1,Act 1,Midnight blue,Measured public image
+The Silent Cave,MapUniqueSelenite,Endgame maps,Crimson / umber,Measured public image
+The Sovereign Hideout,HideoutShip,Hideouts,Charcoal / soot,Measured public image
+The Spires of Deshar,G2_9_2,Act 2,Warm earth / sepia,Measured public image
+The Stone Citadel,MapUberBoss_StoneCitadel,Endgame maps,Ash / silver,Name-based guess
+The Temple of Chaos,G3_10_Airlock,Act 3,Charcoal / soot,Measured public image
+The Titan Grotto,G2_7,Act 2,Crimson / umber,Measured public image
+The Trial of Chaos,G3_10,Act 3,Warm earth / sepia,Measured public image
+The Venom Crypts,G3_4,Act 3,Lagoon / teal,Measured public image
+The Viridian Wildwood,MapUniqueWildwood,Endgame maps,Lagoon / teal,Measured public image
+The Voyage,MapUniqueMerchant04_PirateShip,Other map records (not Waystones-indexed by ID),Storm blue / slate,Name-based guess
+The Well of Souls,Abyss_Hub | Abyss_Pinnacle,"Act 2, Endgame maps",Moss / olive,Measured public image
+The Withered Willow,MapUberBoss_Delirium,Endgame maps,Warm earth / sepia,Name-based guess
+The Ziggurat Refuge,G_Endgame_Town,Endgame maps,Sand / ochre,Name-based guess
+Timekeeper's Hideout,HideoutLight,Hideouts,Ember / copper,Name-based guess
+Titan Apex Hideout,HideoutColossalTitan,Hideouts,Ember / copper,Measured public image
+Tomb of the Consort,G1_9,Act 1,Warm earth / sepia,Measured public image
+Tomb of the Fallen Knight,ExpeditionSubArea_BlackKnightBoss,Expedition logbooks,Charcoal / soot,Name-based guess
+Towering Hideout,HideoutPillarsOfArun,Hideouts,Ash / silver,Name-based guess
+Traitor's Passage,G2_2,Act 2,Crimson / umber,Measured public image
+Tranquil Chamber,ExpeditionSubArea_Sanctuary,Expedition logbooks,Ash / silver,Name-based guess
+Transcendent Hideout,HideoutTranscendent,Hideouts,Midnight blue,Measured public image
+Trenches,MapTrenches,Endgame maps,Warm earth / sepia,Name-based guess
+Trial of the Ancestors,G4_4_3,Act 4,Charcoal / soot,Measured public image
+Trial of the Sekhemas,G2_13 | Sanctum_1 | Sanctum_1_Foyer_1 | Sanctum_1_Foyer_2 | Sanctum_1_Foyer_3 | Sanctum_2 | Sanctum_2_Foyer_1 | Sanctum_2_Foyer_2 | Sanctum_2_Foyer_3 | Sanctum_3 | Sanctum_3_Foyer_1 | Sanctum_3_Foyer_2 | Sanctum_3_Foyer_3 | Sanctum_4 | Sanctum_4_Foyer_1 | Sanctum_4_Foyer_2 | Sanctum_4_Foyer_3,"Act 2, Ascendancy trial interiors",Charcoal / soot,Measured public image
+Twisted Domain,BreachDomain_01,Other endgame areas,Midnight blue,Measured public image
+Twisted Hideout,HideoutTwisted,Hideouts,Midnight blue,Measured public image
+Untainted Paradise,MapUniqueUntaintedParadise,Endgame maps,Warm earth / sepia,Measured public image
+Urban Sprawl Hideout,HideoutBlankCity,Hideouts,Warm earth / sepia,Name-based guess
+Utzaal,G3_14,Act 3,Warm earth / sepia,Measured public image
+Vaal City,MapVaalCity,Endgame maps,Warm earth / sepia,Measured public image
+Vaal Outskirts,MapVaalOutskirts,Other map records (not Waystones-indexed by ID),Violet / plum,Name-based guess
+Vaal Ruins,IncursionHubEndgame | IncursionHub,"Endgame maps, Mechanic areas",Violet / plum,Name-based guess
+Vaal Village,MapVaalVillage,Endgame maps,Violet / plum,Name-based guess
+Valley of the Titans,G2_6,Act 2,Crimson / umber,Measured public image
+Vast Plains Hideout,HideoutBlankGrass,Hideouts,Moss / olive,Name-based guess
+Vastiri Outskirts,G2_1,Act 2,Crimson / umber,Measured public image
+Vastiri Plains Hideout,HideoutBlankDesert2,Hideouts,Crimson / umber,Measured public image
+Vastiri Racecourse Hideout,HideoutRacetrack,Hideouts,Warm earth / sepia,Measured public image
+Vaults of Kamasa,MapUniqueVault,Endgame maps,Crimson / umber,Measured public image
+Void Hideout,HideoutArenaElder,Hideouts,Midnight blue,Name-based guess
+Volcanic Cave Hideout,HideoutBlankVolcanicCave,Hideouts,Midnight blue,Measured public image
+Volcanic Warrens,G4_1_2,Act 4,Crimson / umber,Measured public image
+Wayward Isle,MapWaywardIsle,Endgame maps,Storm blue / slate,Name-based guess
+Western Enigma Chamber,MapUberBoss_IronCitadel_Quest,Endgame maps,Violet / plum,Name-based guess
+Western Gateway,MapUniqueReactor_01,Endgame maps,Ash / silver,Name-based guess
+Wetlands,MapWetlands,Endgame maps,Warm earth / sepia,Measured public image
+Whakapanu Island,G4_3_1,Act 4,Warm earth / sepia,Measured public image
+Wildfire Clearing Hideout,HideoutBlankFire,Hideouts,Ember / copper,Measured public image
+Willow,MapWillow,Endgame maps,Warm earth / sepia,Measured public image
+Wolvenhold,P1_5,Interlude,Warm earth / sepia,Measured public image
+Woodland,MapWoodland,Endgame maps,Ember / copper,Measured public image
+Yaochi Hideout,HideoutYaochi,Hideouts,Lagoon / teal,Name-based guess
+Your Guild Hideout,GuildHideout__,Generic hideout instances,Reference only,Reference only
+Your Hideout,PersonalHideout,Generic hideout instances,Reference only,Reference only
+Ziggurat Encampment,G3_town,Act 3,Moss / olive,Measured public image

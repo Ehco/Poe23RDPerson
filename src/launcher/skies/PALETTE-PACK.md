@@ -5,9 +5,13 @@ category from the public area atlas, so every one of the 408 catalogued areas ma
 
 ## Contents
 
-- `art/` — 4096×2048 PNGs (6 bases copied from the project/pilot, 7 variants).
-- `panoramas/` — 2048×1024 DDS + streaming headers for all 13 (built with the project's
-  `build_sky_panoramas.py`; each passed the 12 checked panorama joins).
+- `art/` — native 4096×2048 PNGs: five bases from Poly Haven CC0 HDRIs (ACES-tonemapped,
+  shadow-lifted per theme), Cemetery Vigil from the original ImageGen pilot art, and the
+  7 variants re-derived from the new bases.
+- `panoramas/` — 4096×2048 **BC7_UNORM_SRGB** DDS + 13-mip chains + streaming headers for
+  all 13 (`tools/build_sky_panoramas.py` via the vendored DirectXTex `texconv`; each verified
+  for format, mip count and wrap seam within ±1/255). BC1's 4-bit endpoints banded the smooth
+  gradients the domes are made of; BC7 keeps them clean.
 - `palette-assignments.csv` — category → sky, kind (base/variant), source base, Lab distance,
   area counts.
 - `area-skybox.csv` — all 408 area names → category → skybox file.
@@ -20,8 +24,8 @@ category from the public area atlas, so every one of the 408 catalogued areas ma
 
 | Sky | Source |
 |---|---|
-| Red Vale, Dreadnought, Alpine, Coast, Night | `build/Poe2Tpc-Source-0.5.5h-shared/src/launcher/skies/art/` |
-| Cemetery Vigil | `Area Skyboxes/Quality Pilot/cemetery_vigil.png` |
+| Red Vale, Dreadnought, Alpine, Coast, Night | Poly Haven CC0 HDRIs — `the_sky_is_on_fire`, `safari_sunset`, `horn-koppe_snow`, `kloppenheim_06_puresky`, `satara_night` — ACES-tonemapped to 4096×2048 |
+| Cemetery Vigil | original ImageGen pilot art (`cemetery_vigil.png`, native 4096×2048) |
 
 ## Category → sky
 
@@ -31,7 +35,7 @@ category from the public area atlas, so every one of the 408 catalogued areas ma
 | Sand / ochre | variant-sand-ochre | variant | Dreadnought | 20 |
 | Warm earth / sepia | variant-warm-earth-sepia | variant | Dreadnought | 76 |
 | Crimson / umber | variant-crimson-umber | variant | Dreadnought | 24 |
-| Ember / copper | variant-ember-copper | variant | Dreadnought | 20 |
+| Ember / copper | variant-ember-copper | variant | Night | 20 |
 | Charcoal / soot | cemetery-vigil | base | Cemetery Vigil | 66 |
 | Midnight blue | night | base | Night | 38 |
 | Storm blue / slate | alpine | base | Alpine | 21 |

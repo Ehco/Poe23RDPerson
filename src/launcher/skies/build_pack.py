@@ -9,13 +9,16 @@ from PIL import Image,ImageDraw,ImageFont
 import csv,json,statistics as st
 D=Path(__file__).resolve().parent
 ROOT=D.parents[1]
-BASE={'Red Vale':ROOT/'build/Poe2Tpc-Source-0.5.5h-shared/src/launcher/skies/art/red-vale.png','Dreadnought':ROOT/'build/Poe2Tpc-Source-0.5.5h-shared/src/launcher/skies/art/dreadnought.png','Alpine':ROOT/'build/Poe2Tpc-Source-0.5.5h-shared/src/launcher/skies/art/alpine.png','Coast':ROOT/'build/Poe2Tpc-Source-0.5.5h-shared/src/launcher/skies/art/coast.png','Night':ROOT/'build/Poe2Tpc-Source-0.5.5h-shared/src/launcher/skies/art/night.png','Cemetery Vigil':D.parent/'Quality Pilot/cemetery_vigil.png'}
+BASE={'Red Vale':D/'art'/'red-vale.png','Dreadnought':D/'art'/'dreadnought.png','Alpine':D/'art'/'alpine.png','Coast':D/'art'/'coast.png','Night':D/'art'/'night.png','Cemetery Vigil':D/'art'/'cemetery-vigil.png'}
 ATLAS=D.parents[0]/'Colour Atlas'/'Public evidence'
 KEY=json.loads((ATLAS/'palette-key-dump.json').read_text('utf8'))
 AREA=list(csv.DictReader((ATLAS/'Public area palettes.csv').open(encoding='utf-8-sig')))
 DIRECT_T=16.0
 # Hand-picked variant sources where the nearest-base rule would tint from the wrong family.
-SRC={'Lagoon / teal':'Coast','Ash / silver':'Red Vale','Crimson / umber':'Dreadnought'}
+SRC={'Lagoon / teal':'Coast','Ash / silver':'Red Vale','Crimson / umber':'Dreadnought',
+     'Moss / olive':'Dreadnought','Warm earth / sepia':'Dreadnought'}
+# Direct-stem pins: keep the authored pack identity when new art shifts a base ramp.
+PIN={'Midnight blue':'Night','Violet / plum':'Night'}
 def hexlab(h):
  h=h.strip('#');r,g,b=[int(h[i:i+2],16)/255 for i in (0,2,4)]
  f=lambda v:((v+.055)/1.055)**2.4 if v>.04045 else v/12.92
@@ -62,6 +65,7 @@ def main():
   if not dst.exists():dst.write_bytes(p.read_bytes())
  for cat in cats:
   a=assign[cat]
+  if cat in PIN:a['sky']=PIN[cat].lower().replace(' ','-');a['base']=PIN[cat];a['direct']=True;continue
   if a['direct'] and cat not in SRC:a['sky']=a['base'].lower().replace(' ','-');continue
   base=SRC.get(cat,a['base']);a['base']=base;a['direct']=False
   src=Image.open(D/'art'/(base.lower().replace(' ','-')+'.png')).convert('RGB')
