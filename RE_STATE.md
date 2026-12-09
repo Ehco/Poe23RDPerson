@@ -72,7 +72,8 @@ Working ledger. Resume here. Last updated: 2026-12-08 (repo-hygiene + publish se
   unit-normal gate, player inside/outside/untested/nonfinite, 0.3-vs-0.7 tolerance
   boundary, behind-camera +inf, aspect + degenerate fallback, invalid/unreadable,
   pure helpers, config defaults/parse/rejections). DLL + portable exe rebuilt
-  (exe SHA c682c54b…, staged DLL hash matches build_obj), install/ + dist/ + friend
+  (exe SHA fb57da37… after the trace-path follow-up 714fb90; staged DLL hash
+  matches build_obj), install/ + dist/ + friend
   zip refreshed; both runtime.ini copies pass `--check-config`. `test_models` shows
   the same 3 pre-existing failures under MSVC with and without the change (its
   reference compiler is g++/MinGW, absent on this host) — no regression.
