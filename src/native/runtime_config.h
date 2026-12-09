@@ -4,6 +4,7 @@
 #include "camera_memory_model.h"
 #include "mouse_look_model.h"
 #include "profile_switch_model.h"
+#include "world_witness.h"
 
 #include <array>
 #include <cstdint>
@@ -169,6 +170,24 @@ struct RuntimeConfig
     }
     std::uintptr_t culling_offset{0x40};
     float culling_distance{120.0F};
+
+    // WorldData witness (PoEformance workbench logic, 0.5.5 schema): the game's own
+    // camera block — eight frustum corners, six clipping planes and the
+    // world-to-screen matrix — lives in WorldData, which the pinned GameState chain
+    // already resolves (the rig camera hangs off the very same WorldData). Once per
+    // camera generation the runtime reads that block and runs the workbench's four
+    // invariants: unit plane normals, every corner on at least three planes, the
+    // followed point inside all six, and the corners landing on the NDC edges
+    // through the matrix. Read-only; a disagreement is the drift alarm — two
+    // descriptions of one camera no longer agreeing. Results go to the trace log
+    // and the Poe2TpcDbgCam export (out[44..49]).
+    bool witness_enabled{true};
+    std::uint32_t witness_chain_game_state_rva{0x45EF380}; // same pinned 0.5.5h global the rig uses
+    std::uintptr_t witness_worlddata_offset{0x368};        // InGameState -> WorldData
+    std::uintptr_t witness_corners_offset{0xAC};           // FrustumCorners: 8 x vec3, world units
+    std::uintptr_t witness_planes_offset{0x10C};           // FrustumPlanes: 6 x (unit inward normal + d)
+    std::uintptr_t witness_plane_stride{0x10};
+    std::uintptr_t witness_matrix_offset{0x1A0};           // W2SMatrix, column-major
     float terrain_distance{19800.0F};
     float decoration_level{5.0F}; // launcher scenery preset, 0 = game, 5 = 15 extra tiles
     std::uint32_t swap_shoulder_key{0x73}; // F4

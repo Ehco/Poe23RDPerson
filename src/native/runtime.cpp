@@ -29,6 +29,7 @@
 #include "culling_model.h"
 #include "discovery_model.h"
 #include "telemetry_queue.h"
+#include "world_witness.h"
 #include "axis_hook.h"
 #include "camera_walk_line.h"
 #include "reticle_overlay.h"
@@ -299,6 +300,10 @@ RuntimeState g_state;
 bool g_config_valid{};
 wchar_t g_error_text[512]{};
 Win32MemoryAccess g_access;
+// WorldData witness: the last result (Poe2TpcDbgCam out[44..49]); the pump
+// re-runs the witness when the camera generation moves. Declared here because
+// run_world_witness (below) fills it.
+WitnessReport g_witness_report{};
 
 namespace
 {
@@ -319,6 +324,7 @@ bool view_row_alive(Win32MemoryAccess& acc, const void* cam)
 //   module+0x45EF380 -> GameState*; [gs+0x18] -> camera list; [csl-0x10] -> inner
 //   game state; [igs+0x368] -> WorldData*; camera = WorldData + 0xA0.
 // Reads are SEH-guarded through Win32MemoryAccess; any unreadable link fails closed.
+
 std::uintptr_t read_remote_ptr(std::uintptr_t address) noexcept
 {
     std::uintptr_t value = 0;
@@ -329,25 +335,37 @@ std::uintptr_t read_remote_ptr(std::uintptr_t address) noexcept
     return value;
 }
 
+// The chain's shared half: module+gs_rva -> GameState*; [gs+0x18] -> camera list;
+// [csl-0x10] -> inner game state; [igs+wd_offset] -> WorldData*. Used by the rig
+// camera (WorldData + rig_chain_camera_offset) and by the WorldData witness, which
+// reads the game's own frustum/matrix block off the very same WorldData.
+std::uintptr_t resolve_world_data(std::uint32_t gs_rva, std::uintptr_t wd_offset) noexcept
+{
+    const std::uintptr_t base = reinterpret_cast<std::uintptr_t>(GetModuleHandleW(nullptr));
+    if (base == 0)
+    {
+        return 0;
+    }
+    const std::uintptr_t gs = read_remote_ptr(base + gs_rva);
+    if (gs == 0) { return 0; }
+    const std::uintptr_t csl = read_remote_ptr(gs + 0x18);
+    if (csl == 0) { return 0; }
+    const std::uintptr_t igs = read_remote_ptr(csl - 0x10);
+    if (igs == 0) { return 0; }
+    return read_remote_ptr(igs + wd_offset);
+}
+
 void* resolve_rig_camera() noexcept
 {
     if (!g_config.rig_enabled || !g_config.rig_use_chain)
     {
         return nullptr;
     }
-    const std::uintptr_t base = reinterpret_cast<std::uintptr_t>(GetModuleHandleW(nullptr));
-    if (base == 0)
+    const std::uintptr_t wd = resolve_world_data(g_config.rig_chain_game_state_rva, 0x368);
+    if (wd == 0)
     {
         return nullptr;
     }
-    const std::uintptr_t gs = read_remote_ptr(base + g_config.rig_chain_game_state_rva);
-    if (gs == 0) { return nullptr; }
-    const std::uintptr_t csl = read_remote_ptr(gs + 0x18);
-    if (csl == 0) { return nullptr; }
-    const std::uintptr_t igs = read_remote_ptr(csl - 0x10);
-    if (igs == 0) { return nullptr; }
-    const std::uintptr_t wd = read_remote_ptr(igs + 0x368);
-    if (wd == 0) { return nullptr; }
     return reinterpret_cast<void*>(wd + g_config.rig_chain_camera_offset);
 }
 
@@ -446,6 +464,71 @@ bool rig_player_vel(float out[2]) noexcept
     if (col == 0) { return false; }
     return g_access.read(reinterpret_cast<const void*>(col + 0x2F8), 0, out, 2 * sizeof(float)) &&
         std::isfinite(out[0]) && std::isfinite(out[1]);
+}
+
+// The followed point for the witness: the rig's follow point (+0x3D8) when it
+// reads live, else the configured look-at target fields — the same liveness rule
+// rig_follow_pos uses (finite, non-zero), so title/login screens stay out.
+bool witness_player_pos(void* camera, float out[3]) noexcept
+{
+    if (rig_follow_pos(camera, out))
+    {
+        return true;
+    }
+    float tx{}, ty{}, tz{};
+    if (!g_access.read(camera, g_config.layout.offsets[field_target_x], &tx, sizeof(tx)) ||
+        !g_access.read(camera, g_config.layout.offsets[field_target_y], &ty, sizeof(ty)) ||
+        !g_access.read(camera, g_config.layout.offsets[field_target_z], &tz, sizeof(tz)))
+    {
+        return false;
+    }
+    const float mag = std::fabs(tx) + std::fabs(ty) + std::fabs(tz);
+    if (!std::isfinite(tx) || !std::isfinite(ty) || !std::isfinite(tz) || mag <= 1.0F)
+    {
+        return false;
+    }
+    out[0] = tx;
+    out[1] = ty;
+    out[2] = tz;
+    return true;
+}
+
+// WorldData witness (PoEformance workbench logic): read the game's own camera
+// block — eight frustum corners, six clipping planes, the world-to-screen matrix,
+// all rewritten every frame — through the pinned chain and run its four
+// invariants against the followed point. One contiguous read, once per camera
+// generation. The result lands in g_witness_report (Poe2TpcDbgCam out[44..49])
+// and one trace line; a disagreement is the drift alarm: the camera's two
+// descriptions no longer agreeing, which is what a drifted offset looks like
+// before any write misbehaves. Read-only; never writes, never faults out.
+void run_world_witness(void* camera) noexcept
+{
+    WorldWitnessLayout layout;
+    layout.corners = g_config.witness_corners_offset;
+    layout.planes = g_config.witness_planes_offset;
+    layout.plane_stride = g_config.witness_plane_stride;
+    layout.matrix = g_config.witness_matrix_offset;
+
+    float player[3]{};
+    const float* player_ptr = witness_player_pos(camera, player) ? player : nullptr;
+
+    const std::uintptr_t wd =
+        resolve_world_data(g_config.witness_chain_game_state_rva, g_config.witness_worlddata_offset);
+    g_witness_report =
+        world_witness_read(g_access, reinterpret_cast<void*>(wd), layout, player_ptr);
+
+    const WitnessReport& r = g_witness_report;
+    char line[384];
+    std::snprintf(line, sizeof(line),
+        "witness: %s unit_normals=%d corners_on_planes=%d player_inside=%d (tested=%d) "
+        "corners_at_edges=%d off_edge=%.6f view=(%.6f,%.6f,%.6f) depth=%.1f aspect=%.4f "
+        "margin=%.1f player=%s",
+        witness_verdict_name(r.verdict), r.unit_normals ? 1 : 0, r.corners_on_planes ? 1 : 0,
+        r.player_inside ? 1 : 0, r.player_tested ? 1 : 0, r.corners_at_edges ? 1 : 0, r.worst_off_edge,
+        r.view_direction[0], r.view_direction[1], r.view_direction[2], static_cast<double>(r.depth),
+        static_cast<double>(r.aspect), static_cast<double>(r.player_margin),
+        player_ptr != nullptr ? "follow" : "none");
+    poe2tpc_trace(line);
 }
 }
 HMODULE g_module{};
@@ -1853,6 +1936,33 @@ void tick_pump() noexcept
     else
     {
         g_cam_dead_ticks = 0;
+    }
+
+    // WorldData witness (PoEformance workbench logic): once per camera generation,
+    // read the game's own frustum + W2S matrix block and run its four invariants
+    // against the follow point. Read-only; the result goes to the trace log and
+    // the dbg export. An unreadable block (WorldData dead between areas) retries
+    // at a bounded pace — once every 64 frames, at most 64 times — until the
+    // generation moves on.
+    if (g_config.witness_enabled)
+    {
+        static std::uint64_t witness_seen_generation = 0;
+        static std::uint64_t witness_attempts = 0;
+        static std::uint64_t witness_retry_frames = 0;
+        const bool witness_fresh = witness_seen_generation != g_camera_generation;
+        const bool witness_retry = g_witness_report.verdict == WitnessVerdict::unreadable &&
+                                   witness_attempts < 64 && ++witness_retry_frames >= 64;
+        if (witness_fresh || witness_retry)
+        {
+            if (witness_fresh)
+            {
+                witness_seen_generation = g_camera_generation;
+                witness_attempts = 0;
+                witness_retry_frames = 0;
+            }
+            ++witness_attempts;
+            run_world_witness(g_camera);
+        }
     }
 
     // Hotkeys (game-thread polling; the game's own hotkeys are untouched).
@@ -3370,5 +3480,34 @@ POE2TPC_API void __cdecl Poe2TpcDbgCam(unsigned long long* out) noexcept
                   (static_cast<unsigned long long>(upy_b) << 32);
         out[43] = static_cast<unsigned long long>(upz_b) |
                   (g_config.rig_roll_fix ? (1ULL << 32) : 0ULL);
+        // WorldData witness (PoEformance workbench invariants): out[44] = verdict |
+        // unit_normals<<8 | corners_on_planes<<9 | player_inside<<10 |
+        // corners_at_edges<<11 | player_tested<<12; out[45] = worst corner
+        // off-edge (double bits); out[46] = aspect bits | depth bits<<32;
+        // out[47] = view x | y<<32; out[48] = view z; out[49] = player margin
+        // bits. The remote buffer is 512 bytes (64 slots): this fits with room.
+        const WitnessReport& w = g_witness_report;
+        out[44] = static_cast<unsigned long long>(w.verdict) |
+                  (w.unit_normals ? 1ULL << 8 : 0ULL) |
+                  (w.corners_on_planes ? 1ULL << 9 : 0ULL) |
+                  (w.player_inside ? 1ULL << 10 : 0ULL) |
+                  (w.corners_at_edges ? 1ULL << 11 : 0ULL) |
+                  (w.player_tested ? 1ULL << 12 : 0ULL);
+        unsigned long long witness_off_bits = 0;
+        std::memcpy(&witness_off_bits, &w.worst_off_edge, sizeof(witness_off_bits));
+        out[45] = witness_off_bits;
+        unsigned int witness_aspect_bits = 0, witness_depth_bits = 0;
+        std::memcpy(&witness_aspect_bits, &w.aspect, sizeof(witness_aspect_bits));
+        std::memcpy(&witness_depth_bits, &w.depth, sizeof(witness_depth_bits));
+        out[46] = witness_aspect_bits | (static_cast<unsigned long long>(witness_depth_bits) << 32);
+        unsigned int witness_vx = 0, witness_vy = 0, witness_vz = 0;
+        std::memcpy(&witness_vx, &w.view_direction[0], sizeof(witness_vx));
+        std::memcpy(&witness_vy, &w.view_direction[1], sizeof(witness_vy));
+        std::memcpy(&witness_vz, &w.view_direction[2], sizeof(witness_vz));
+        out[47] = witness_vx | (static_cast<unsigned long long>(witness_vy) << 32);
+        out[48] = witness_vz;
+        unsigned int witness_margin_bits = 0;
+        std::memcpy(&witness_margin_bits, &w.player_margin, sizeof(witness_margin_bits));
+        out[49] = witness_margin_bits;
     }
 }

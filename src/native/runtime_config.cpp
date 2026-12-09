@@ -224,6 +224,24 @@ bool validate_runtime_config(const RuntimeConfig& config, wchar_t* error_text, s
             return false;
         }
     }
+    if (config.witness_enabled)
+    {
+        // The witness block must be reachable and ordered inside WorldData, and
+        // its chain must resolve: the same fail-closed rule the rig chain follows.
+        const WorldWitnessLayout witness_layout{
+            config.witness_corners_offset, config.witness_planes_offset,
+            config.witness_plane_stride, config.witness_matrix_offset,
+            config.layout.object_guard_max};
+        if (config.witness_chain_game_state_rva == 0 ||
+            config.witness_worlddata_offset == 0 ||
+            (config.witness_worlddata_offset & 0x3) != 0 ||
+            config.witness_worlddata_offset >= config.layout.object_guard_max ||
+            !witness_layout.valid())
+        {
+            fail(error_text, capacity, L"witness chain/block offsets invalid");
+            return false;
+        }
+    }
     if (config.mouse_look_enabled && !config.third_person_enabled)
     {
         fail(error_text, capacity, L"mouse look requires third person");
@@ -402,6 +420,16 @@ bool load_runtime_config(const wchar_t* path, RuntimeConfig& config, wchar_t* er
     if (get_u32(f, L"rig", L"offset_z", rig_z)) { parsed.rig_offset_z = rig_z; }
     if (get_u32(f, L"rig", L"chain_game_state_rva", chain_rva)) { parsed.rig_chain_game_state_rva = chain_rva; }
     if (get_u32(f, L"rig", L"chain_camera_offset", chain_off)) { parsed.rig_chain_camera_offset = chain_off; }
+    // WorldData witness (optional section; absent keys keep the workbench's 0.5.5
+    // defaults — an ini without [witness] still gets the drift alarm).
+    get_bool(f, L"witness", L"enabled", parsed.witness_enabled);
+    std::uint32_t w_rva{}, w_wd{}, w_corners{}, w_planes{}, w_stride{}, w_matrix{};
+    if (get_u32(f, L"witness", L"chain_game_state_rva", w_rva)) { parsed.witness_chain_game_state_rva = w_rva; }
+    if (get_u32(f, L"witness", L"worlddata_offset", w_wd)) { parsed.witness_worlddata_offset = w_wd; }
+    if (get_u32(f, L"witness", L"corners_offset", w_corners)) { parsed.witness_corners_offset = w_corners; }
+    if (get_u32(f, L"witness", L"planes_offset", w_planes)) { parsed.witness_planes_offset = w_planes; }
+    if (get_u32(f, L"witness", L"plane_stride", w_stride)) { parsed.witness_plane_stride = w_stride; }
+    if (get_u32(f, L"witness", L"matrix_offset", w_matrix)) { parsed.witness_matrix_offset = w_matrix; }
     if (!need_float(L"mouse", L"yaw_radians_per_pixel", parsed.mouse.yaw_radians_per_pixel) ||
         !need_float(L"mouse", L"pitch_radians_per_pixel", parsed.mouse.pitch_radians_per_pixel) ||
         !need_float(L"mouse", L"pitch_min", parsed.mouse.pitch_min) ||

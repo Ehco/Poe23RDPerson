@@ -4,7 +4,7 @@
       "client_tag": "poe2_production/tags/0.5.5h",
       "exe_sha256": "bfae877a89768e70c0c61d67b5fcb845749d5e3bdf245c106275bb5dbf3c09b4",
       "launcher_sha256": "dfc10ef7e4e4411df7418779c5467d804def225e80814be6ee88f96cbd10dcca",
-      "dll_sha256": "8fdfc65c61db49feafb95e95910a2467d9c364e177f36a9b101278e6715bae6a",
+      "dll_sha256": "3e665de9c9bc82db62ed0bffc5e43ee78569f895abe1c77ea72412c2b687c024",
       "notes": "Steam client PathOfExileSteam.exe, pinned 2026-12-07 v89 (soulslike camera: frame-rate independent exponential damping with split lambdas damp_rot/damp_xz/damp_y, velocity-driven boom kick kick_max/v0/v1, experimental zoom-channel FOV kick kick_fov off by default; plus v87 depth-buffer spring arm off by default, v88 trainer, v86 player-anchored view target/raised pivot/mouse inversion/movement axis detour). launcher_sha256 is PathOfExileSteam.exe. dll_sha256 binds the runtime to this build."
     }
   ]

@@ -7,7 +7,7 @@ this file is the operational map.
 
 | Path | Role |
 |---|---|
-| `src/native/` | C++ camera/culling/mouse-look runtime (the dll the launcher injects). Tests in `src/native/tests/`, built by `build_dll.bat`. |
+| `src/native/` | C++ camera/culling/mouse-look runtime (the dll the launcher injects). Tests in `src/native/tests/`, built by `build_dll.bat`. `world_witness.*` reads the game's own WorldData camera block (frustum corners/planes + W2S matrix) once per area — the PoEformance workbench's four invariants as a drift alarm; `[witness]` in runtime.ini. |
 | `src/launcher/` | C# launcher (Steam discovery, asset patching, trainer UI) + `build_portable.py`. |
 | `src/launcher/skies/` | The 13-sky palette pack: `art/` PNGs, `panoramas/` DDS+headers, `recipe/` generated index/bundle tsvs + hashes, `build_pack.py`, palette CSVs, `PALETTE-PACK.md`. |
 | `tools/` | Node pipelines: `prepare_area_skies.mjs` (weather→sky preset), `build_terrain_index.mjs`, `build_sky_panoramas.py`, `build_sky_textures.py`, `sky-inventory/` (870-env inventory), `node_modules/pathofexile-dat` (bundle index lib). |
@@ -70,4 +70,9 @@ python src/launcher/skies/build_pack.py
 
 - Skill `poe2-third-person` (Hermes skills dir) carries the full working notes: terrain
   distance/culling, Alt-cursor toggle test matrix, hideout pop-in findings, atlas pipeline.
+- **PoEformance2 workbench** (`F:\Download\poe2 project\PoEformance2`, github imm0r):
+  the RE authority for game memory — `schema/poe2.offsets.json` (offsets + invariants +
+  drift history), `CameraFrustum.cs`/`CameraSight.cs` (frustum/matrix logic the witness
+  ports), `SceneLight.cs` (the game's light + sky-rotation arithmetic). Read it before
+  theorising about a field.
 - `docs/PROJECT-README.md`, `CAMERA-CHANGES.txt`, `DEVELOPER-START.txt` for history.

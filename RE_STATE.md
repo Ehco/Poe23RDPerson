@@ -10,6 +10,12 @@ Working ledger. Resume here. Last updated: 2026-12-08 (repo-hygiene + publish se
 - Repo: <https://github.com/Ehco/Poe23RDPerson> (`main`). Working clones:
   `C:\Users\Administrator\Desktop\Poe23RDPerson-main` (user copy) and
   `C:\Users\Administrator\poe23rdperson-work\repo` (session clone).
+- Workbench: <https://github.com/imm0r/PoEformance2> — the RE workbench this repo's
+  camera logic is measured against; local clone `F:\Download\poe2 project\PoEformance2`.
+  `schema/poe2.offsets.json` carries the WorldData camera block (FrustumCorners +0xAC,
+  FrustumPlanes +0x10C, W2SMatrix +0x1A0) with drift history and invariants;
+  `src/PoEformance.Game/World/CameraFrustum.cs` + `Files/CameraSight.cs` are the
+  reference implementations the runtime's `world_witness.*` was ported from.
 - Game (home client): `C:\Program Files (x86)\Steam\steamapps\common\Path of Exile 2`
   (Steam app 2694490). Stock index = Dec 3 revision `47c172b3...` (116,446,613 B). The dev
   machine's Dec 8 re-compressed index `88cd8911...` (122,107,222 B) is NOT on this client;
@@ -47,6 +53,32 @@ Working ledger. Resume here. Last updated: 2026-12-08 (repo-hygiene + publish se
   (unreferenced; leaked a hermes scratch path). `tools/node_modules` untracked — all three deps
   verified on npm (pathofexile-dat 16.0.1, ooz-wasm 2.0.0, pathofexile-dat-schema 8.0.0);
   lockfile committed.
+- [witness] WorldData witness (PoEformance workbench logic ported into the runtime):
+  `src/native/world_witness.{h,cpp}` reads the game's own camera block — FrustumCorners
+  +0xAC (8×vec3 world units), FrustumPlanes +0x10C (6×16B unit INWARD normal + distance,
+  planes 4/5 the near/far pair, plane 4's normal the view direction), W2SMatrix +0x1A0
+  (column-major: clip.i = column i · (x,y,z,1)) — in ONE contiguous read per camera
+  generation, through the same pinned chain the rig resolves (`resolve_world_data()`
+  extracted from `resolve_rig_camera()`; InGameState+0x368 = WorldData). The four
+  invariants are the workbench's measured ones with its tolerances: unit normals ≤1e-3
+  (read gate), every corner on ≥3 planes within 1 world unit (the misalignment control:
+  4 bytes off, nothing fits), the followed point inside all six, and worst corner
+  off-edge < 0.5 (measured gap: honest 8.5e-6 median / 6.4e-2 worst = tearing, wrong
+  reading 52.3). Followed point = rig follow +0x3D8, else the configured target fields;
+  untested is reported, never guessed. Results: trace line + `Poe2TpcDbgCam` out[44..49]
+  + `[witness]` ini section (optional; defaults = workbench 0.5.5 schema, so existing
+  profiles get the alarm). Suite: `tests/test_world_witness.cpp` — 12 tests, all PASS
+  under MSVC (synthetic agree case, misalignment control, planes-as-matrix decoy,
+  unit-normal gate, player inside/outside/untested/nonfinite, 0.3-vs-0.7 tolerance
+  boundary, behind-camera +inf, aspect + degenerate fallback, invalid/unreadable,
+  pure helpers, config defaults/parse/rejections). DLL + portable exe rebuilt
+  (exe SHA c682c54b…, staged DLL hash matches build_obj), install/ + dist/ + friend
+  zip refreshed; both runtime.ini copies pass `--check-config`. `test_models` shows
+  the same 3 pre-existing failures under MSVC with and without the change (its
+  reference compiler is g++/MinGW, absent on this host) — no regression.
+  **UNVERIFIED IN GAME**: the witness line in trace.log on a live launch is the
+  remaining check (expected `witness: agree … view=(0.4665,0.4665,0.7515)` — the
+  workbench's fixed orientation across five launches).
 - [docs] `CAMERA-CHANGES.txt` + `DEVELOPER-START.txt` moved to `docs/`; CAMERA-CHANGES extended
   to **47** entries (44 re-pin, 45 4K panoramas, 46 recipe variants + external skies +
   pruning, 47 sky-first render pass); `docs/PROJECT-README.md` folded into the README.
