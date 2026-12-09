@@ -139,6 +139,12 @@ function siblingNative(name){const stem=name.split('/').pop().replace(/\.env$/i,
    const full=[...name.split('/').slice(0,-1),cand].join('/');if(environments.has(full)&&nativeOf(full))return nativeOf(full);}}
  return '';}
 const orphans=[];
+const audioOnly=[];
+// Every area gets one of the five skies. A unanimous keyword match wins; mixed
+// matches resolve by keyword precedence; indoor/fog/unmatched environments take
+// SKY_FALLBACK so no area keeps the game's stock sky. (The player asked for all
+// areas to receive a sky; previously only unanimous matches were attached.)
+const SKY_FALLBACK='red-vale';
 const WB='metadata/effects/weather_attachments/poe2tpc_base/weather_attachment.ao';
 for(const name of environments){
     const envBytes=source(name).bytes;
@@ -169,11 +175,6 @@ function emitSky(type,base=ns+'/'+type) {
 }
 for(const type of [...new Set([...CAT2SKY.values(),'red-vale'])]) emitSky(type);
 emitSky('red-vale',ns+'/poe2tpc_base');
-// Every area gets one of the five skies. A unanimous keyword match wins; mixed
-// matches resolve by keyword precedence; indoor/fog/unmatched environments take
-// SKY_FALLBACK so no area keeps the game's stock sky. (The player asked for all
-// areas to receive a sky; previously only unanimous matches were attached.)
-const SKY_FALLBACK='red-vale';
 // Shared weather attachments carry many areas' categories at once. The owning area (env whose
 // stem equals the weather stem) decides; otherwise majority vote; ties and empties fall through
 // to the fallback so a shared fog file never keeps the stock sky.
@@ -213,7 +214,8 @@ for(const [name,types] of assignments){
     let final=string;
     const m2=/^AttachedAnimatedObject\s*\{/mi.exec(final), b2=/^client\s*\{/mi.exec(final);
     const pos2=m2?m2.index+m2[0].length:(b2?b2.index:final.trimEnd().length);
-    final=final.slice(0,pos2)+add+final.slice(pos2);
+    // The dome carrier is the attached object for itself: never self-attach.
+    if(name.toLowerCase()!==ns+'/'+type+'.ao') final=final.slice(0,pos2)+add+final.slice(pos2);
     assets.set(name,[lit(Buffer.from(final,enc))]);
     // Dense-fog weathers (7 screenfog layers) veil the dome to a flat colour; thin the
     // fog slabs so the sky reads through. Mat name = weather dir + stem - leaves + _ao_pass0.mat.

@@ -14,7 +14,7 @@ Act 3,G3_WorldMap,Technical / non-area,Reference only,Reference only,(reference)
 Act 4,G4_WorldMap,Technical / non-area,Reference only,Reference only,(reference)
 Aggorat,G3_16,Act 3,Warm earth / sepia,Measured public image,variant-warm-earth-sepia
 All at Sea Hideout,HideoutBlankSea,Hideouts,Storm blue / slate,Name-based guess,alpine
-Alpine Plateau Hideout,HideoutBlankMountain,Hideouts,Ash / silver,Measured public image,variant-ash-silver
+Alpine Plateau Hideout,HideoutBlankMountain,Hideouts,Expansive cloudscape,User image (test),expansive-cloudscape
 Alpine Ridge,MapAlpineRidge,Endgame maps,Moss / olive,Measured public image,variant-moss-olive
 Ancestral Hideout,HideoutOlrothArena,Hideouts,Moss / olive,Name-based guess,variant-moss-olive
 Ancient Cache,ExpeditionSubArea_Precursor,Expedition logbooks,Sand / ochre,Name-based guess,variant-sand-ochre
