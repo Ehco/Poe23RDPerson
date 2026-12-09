@@ -36,7 +36,7 @@ logs live in `%LOCALAPPDATA%\Poe2Tpc`. The same folder is tracked in this repo a
 
 ![Contact sheet of all 13 sky panoramas](src/launcher/skies/palette-pack-guide.jpg)
 
-Every area environment is preset with one of 13 native 4096×2048 BC7 panoramas — five base skies from CC0 Poly Haven HDRIs (ACES-tonemapped),
+Every area environment is preset with one of 13 native 4096×2048 panoramas — five base skies from CC0 Poly Haven HDRIs (ACES-tonemapped),
 Cemetery Vigil from original ImageGen art, and seven palette variants re-derived from them — through a
 colour-atlas join (area id → colour category → sky), with owner/majority resolution for shared
 weather attachments and a red-vale base sky for orphans. Coverage: **256 weather attachments

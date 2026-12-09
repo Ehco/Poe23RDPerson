@@ -8,10 +8,10 @@ category from the public area atlas, so every one of the 408 catalogued areas ma
 - `art/` — native 4096×2048 PNGs: five bases from Poly Haven CC0 HDRIs (ACES-tonemapped,
   shadow-lifted per theme), Cemetery Vigil from the original ImageGen pilot art, and the
   7 variants re-derived from the new bases.
-- `panoramas/` — 4096×2048 **BC7_UNORM_SRGB** DDS + 13-mip chains + streaming headers for
-  all 13 (`tools/build_sky_panoramas.py` via the vendored DirectXTex `texconv`; each verified
-  for format, mip count and wrap seam within ±1/255). BC1's 4-bit endpoints banded the smooth
-  gradients the domes are made of; BC7 keeps them clean.
+- `panoramas/` — 4096×2048 **BC1/DXT1** DDS + 13-mip chains + streaming headers for all 13
+  (`tools/build_sky_panoramas.py`; every mip's format, mip count and wrap seam asserted). The
+  engine's sky path decodes 4bpp blocks — a BC7 experiment rendered as static (CAMERA-CHANGES
+  #51); ordered dither keeps the gradients clean.
 - `palette-assignments.csv` — category → sky, kind (base/variant), source base, Lab distance,
   area counts.
 - `area-skybox.csv` — all 408 area names → category → skybox file.

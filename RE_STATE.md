@@ -109,6 +109,12 @@ Working ledger. Resume here. Last updated: 2026-12-09 (both index variants shipp
   exactly. 88cd8911 recipe variant dropped from `variants.txt` (stale hashes; regenerate on the dev
   machine). Proof run: "Area skies active.", patched index e7c0bbb1... + bundle 9a92e5b0...
   hash-verified, exit-restore returns stock. Final exe 38,358,016 B sha 9ebc3cc3...
+- [2026-12-09 BC1 revert] The engine's sky path decodes 4bpp blocks: BC7 (dxgi 99) rendered the
+  dome as multicolored static (GGG's own skies are all BC1; no BC7 reference anywhere in the
+  bundle). Encoder restored to the DXT1 pass (per-mip ordered dither + seam asserts); the native
+  Poly Haven art, per-theme grading and recipe stay. 47c172b3 hashes: index ae4ac976... / bundle
+  77512811...; proof run "Area skies active." Final exe sha 43fba42b... texconv stays vendored
+  (NOTICE) for future format work.
 - [earlier, verified] Full source build passes end to end; recipe regenerated on this client
   (gate `47c172b3...` = live index); 13 panoramas 4096×2048 BC1/13-mips (5,592,572 B each,
   seam joins asserted); exe 37,795,328 B (36 MiB) with skies external; release asset matches HEAD.
