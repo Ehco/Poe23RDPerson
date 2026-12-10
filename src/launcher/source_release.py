@@ -15,6 +15,9 @@ def source_files(root):
             "src/native/build_dll.bat", "src/native/build_obj/minhook.lib", "tools/build_sky_textures.py",
             "tools/build_sky_panoramas.py", "tools/build_scene_catalog.mjs", "tools/check_scene_variants.mjs",
             "tools/test_camera.cmd", "tools/area_environments.mjs",
+            "LICENSE", "NOTICE.md", "run.bat", "HANDOFF.md", "plan.md", "PROJECT_STATUS.md",
+            "docs/INDEX.md", "docs/DEVELOPER-START.txt",
+            "tools/package.json", "tools/package-lock.json",
         )
     }
     package = root / "package"
@@ -34,6 +37,8 @@ def source_files(root):
         "src/launcher/skies/art/*.png", "src/launcher/skies/panoramas/*", "src/launcher/skies/*.fxgraph",
         "src/launcher/skies/recipe/scenes.json", "src/launcher/skies/recipe/scene-art.bin",
         "src/native/tests/test_*.cpp", "src/native/tests/win_compat*.h",
+        "docs/*.md", "docs/*.txt", "tools/*.py", "tools/*.mjs", "tools/*.cmd", "tools/*.cs",
+        "tools/*.json", "src/launcher/skies/textures/*",
     ):
         files.update(p for p in root.glob(pattern) if p.is_file())
 

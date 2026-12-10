@@ -14,9 +14,11 @@ pairs with [LocalExile2](https://github.com/Ehco/LocalExile2) — the offline lo
 
 ## Quick start — download and play
 
-1. Download **Poe2Tpc-Friends-0.5.5h.zip** from the [releases page](https://github.com/Ehco/Poe23RDPerson/releases/tag/v0.5.5h).
-2. Extract it anywhere and run **Poe2Tpc.exe**. The launcher finds your Steam library, prepares
-   the skies and camera, and starts the game. Choose **Log In**, pick your character, press **Play**.
+1. Download **Poe2Tpc.exe** from the [releases page](https://github.com/Ehco/Poe23RDPerson/releases/tag/v0.5.5h) —
+   one file with everything baked in. (Or grab **Poe2Tpc-Friends-0.5.5h.zip** for the exe plus the
+   quick start and changelog.)
+2. Run it. The launcher finds your Steam library, prepares the skies and camera, and starts the
+   game. Choose **Log In**, pick your character, press **Play**.
 3. Third person engages in the world. Exit the game normally and the original asset index is
    restored. Settings and logs live in `%LOCALAPPDATA%\Poe2Tpc`.
 
