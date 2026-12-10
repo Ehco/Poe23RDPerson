@@ -25,3 +25,18 @@ logs/
 Poe2Tpc-Friends-*.zip
 Poe2Tpc-Source-*.zip
 Poe2Tpc-v90-*.zip
+
+# dotnet build outputs
+src/Poe2Tpc.Injector/bin/
+src/Poe2Tpc.Injector/obj/
+src/Poe2Tpc.ValidateBuild/bin/
+src/Poe2Tpc.ValidateBuild/obj/
+# native test binaries + scan/debug dumps
+src/native/tests/*.exe
+src/native/*.cod
+src/native/err.txt
+src/native/out.txt
+src/native/sd.txt
+src/native/trace.txt
+src/native/stub.bin
+src/native/testbuf.bin
