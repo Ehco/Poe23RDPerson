@@ -1,0 +1,4 @@
+stub_dump.cpp
+camera_hook.cpp
+Generating Code...
+stub bytes = 424

@@ -1,0 +1,43 @@
+{
+  "area": "2 area \"G1_2\" with seed 77677163",
+  "start": {
+    "walk": [
+      -6.75,
+      1611.0
+    ],
+    "angles": [
+      -41.0,
+      16.0
+    ],
+    "radius": 1021.0,
+    "follow": [
+      8404.2,
+      4223.2,
+      0.0
+    ],
+    "player": [
+      8444.2,
+      4263.16
+    ],
+    "view": [
+      -0.67599,
+      0.73691
+    ],
+    "neutral": 0
+  },
+  "events": [
+    [
+      0.593,
+      "W",
+      1.5
+    ],
+    [
+      2.093,
+      "rest",
+      0.16
+    ]
+  ],
+  "paused": true,
+  "low_life_pause": false,
+  "min_globe_fill": 1.0
+}

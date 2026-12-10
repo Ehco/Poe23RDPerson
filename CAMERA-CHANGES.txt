@@ -1,0 +1,126 @@
+Poe2Tpc camera changes for Path of Exile 2 Steam 0.5.5h
+
+69 changes since the supplied v90 project. Related implementation details count as one change.
+
+Camera and movement
+01. Restored the two shoulder offsets and the preferred +62 starting view.
+02. Sample the player and camera eye together so strafing does not rotate the view between updates.
+03. Interpolate camera poses at render time using an 18 ms history offset.
+04. Follow the orbit arc through fast turns and the wrap between +180 and -180 degrees.
+05. Reset camera history on area changes, large position jumps and stale samples.
+06. Run the camera update on a high-resolution 8 ms timer with a fallback.
+07. Removed the default speed-related zoom kick during movement and reversals.
+08. Restored wheel distance control and separated it from the game's own wheel zoom.
+09. Added floor clearance at close zoom and low pitch.
+10. Kept movement camera-relative and made mouse-only orbit the standard behavior. Move-facing and auto-swing default to off.
+11. Rotate the movement direction the game sampled and discard short keyboard impulses after key-up.
+12. Gently correct sideways drift during quick W/S reversals. Turning, attacking and sidestepping release that correction.
+13. Zoom along the reticle sightline with the standard shoulder camera. The floor limit can stop an inward zoom early.
+14. Keep the gameplay pointer at the reticle between mouse samples and release it for F10, Alt, other windows and the native camera.
+15. Give each camera hotkey its own key-down state so holding one cannot repeatedly trigger another.
+
+Settings and scenery
+16. Rebuilt F10 with a Path of Exile-inspired dark bronze design, an original compass graphic and four labeled tabs.
+17. Kept the system pointer visible and usable over the settings panel, including the first frame it opens.
+18. Added monitor-aware panel placement and high-DPI sizing.
+19. Added precise numeric value editing and corrected sensitivity display and slider rounding.
+20. Connected the orbit-response setting to the visible turn smoothing.
+21. Added Reset framing to recover the preferred shoulder view.
+22. Fixed preset list initialization, saving, recalling and deletion, plus an out-of-bounds slider-lock access.
+23. Added six mirrored shoulder presets and four additional views. Built-in viewpoints preserve the current heading and the player's control settings.
+24. Added a rebindable shoulder-swap key and a short, reversible eased transition between shoulders.
+25. Added a scenery-distance control for shared static decorations using the game's own longer-distance templates. Its effect was observed on the snowy ridge.
+26. Added automatic backup, fixed-build checks and restoration for temporary scenery changes when the game exits.
+
+Launcher and distribution
+27. Added a one-file Windows launcher with a control guide and bundled runtime.
+28. Added Steam install discovery through running processes, registries, library manifests and a search across mounted drives.
+29. Added first-launch input setup, with an original-preferences backup and retention of the player's unrelated options.
+30. Wait for character entry into the world before activating the camera. Recognize a camera already loaded in the current session.
+31. Verify the game version and individual release files before loading. Store camera settings and logs per user.
+32. Added build checks for Steam library formats, custom install locations, settings preservation, camera geometry and rapid directional reversals.
+
+Terrain, skies and targeting
+33. Indexed the camera clipping distance for 514 gameplay environment definitions. Longer map-authored distances take precedence.
+34. Added an independent F10 terrain-distance slider with a 19,800-unit maximum. The launcher checks the original map archives and restores them after a session.
+35. Limited upward orbit using the current camera height, zoom and reticle height. Reversing the mouse at the stop responds immediately.
+36. Removed a second projectile-height correction that put the game pointer below the drawn crosshair. The pointer and reticle now use the same pixel rounding on every viewport.
+37. Created five original sky panoramas for desert, woodland, alpine, coastal and night settings. Each has 12 mip levels with matching left and right borders after texture compression.
+38. Attached the panoramas using the game's native sky material. The release assigns 46 local environment objects across 68 environment definitions and preserves their existing weather and audio components.
+39. Embedded the sky installation recipe and art in the single executable. The launcher verifies its new asset index and restores the original on exit.
+
+Controls, visibility and sharing
+40. Added a choice of Toggle or Hold for Left Alt. Toggle frees the cursor until the next tap. Alt-Tab and F10 preserve the player's cursor choice.
+41. Added the optional F10 environmental fog control. It covers 870 local environment records and 145 dedicated screen-fog layers while retaining other weather.
+42. Resolve scenery by its local asset identity. Steam libraries with differently packed indexes can receive the same skies and distance settings.
+43. Expanded outdoor assignments to 207 environment definitions, including identifiable expedition coast, alpine and woodland areas. Existing audio and weather remain attached.
+44. Consolidated temporary scene changes into one mod-owned bundle and a recoverable index update. The launch report shows which Steam copy ran, applied counts and Red Vale's actual distance.
+45. Extended decoration settings to upper tile pieces, animated scenery and four short-range prop variants. Longer native settings are preserved.
+46. Included two boss-phase camera overrides that define only the zoomed clipping distance, bringing the terrain catalog to 516.
+47. Raised the upward orbit setting from -5 to -12 degrees. At its upper stop the camera geometry supports a level-ground ray reaching 3,000 units ahead. Explicit custom pitch limits are retained.
+48. Fixed repeat launches with a hidden control guide, and prefer a registered Steam library over an obsolete copy on another drive.
+49. Added a matching editable source ZIP with the camera sources, original sky artwork, local recipe builder, project map and test commands. It records the SHA-256 of its player ZIP.
+50. Use the game's Ground Targeting option for third-person projectiles. In a matched Red Vale test the Chaos Bolt trail ended closer to the crosshair.
+51. Draw the custom sky at the far edge of the scene. The Red Vale, Grelwood, Clearfell and Clearfell Encampment now show it with their original clipping distance.
+52. Added an ash-cloud panorama for volcanic outdoor areas and corrected outdoor and indoor hideout assignments. The catalog now assigns six panoramas to 212 environment definitions.
+53. Fixed the inward wheel zoom freezing at the highest camera angle. When a straight zoom reaches floor clearance, the eye continues horizontally while holding the same level-ground point under the crosshair.
+54. Use the player's ground height for upward aiming. The wheel follows an off-centre crosshair through zoom, using the viewport aspect ratio and a field of view calibrated from third-person footage.
+55. Added Look-up reach to the F10 Camera tab. Its default is 3,600 units. The upper camera angle gains a little height on an incline the character has climbed and keeps that angle steady while standing still.
+56. Match skies to area names, alternate environments and outdoor Atlas biomes from the local game data, including Felled Hideout, Ogham Farmlands and Mesa.
+57. Included the Sprawling Jungle expedition entrance in terrain-distance changes. Its positive orthographic scale had previously excluded its two gameplay camera distances.
+58. Extended the decoration slider to four more client scenery templates, including nonblocking props placed along woodland paths, settlements and desert routes. The game keeps any longer distance already specified by a prop.
+59. Added optional Distant projectile aim to F10 > Camera. Forward-firing skills can use nearer selectable ground along the crosshair's bearing. The setting follows zoom, shoulder swaps and the position of the reticle. Turn it off for precise ground-targeted skills.
+60. Added Switch view to F10 > Camera. It closes the menu, returns control to the game and switches cameras without triggering PoE's F8 screenshot binding.
+61. Assigned the desert, coastal, woodland and volcanic panoramas to nine additional outdoor areas, including Keth, Rockpools and Precipice.
+62. Preserved the base map's weather and sky when entering a boss phase or triggering an audio or lighting change. Forty-four partial overrides inherit their surroundings.
+63. With Distant projectile aim enabled, increasing Look-up reach above 3,600 can raise the crosshair up to two degrees above the horizon. At close and wide zoom, nearby selectable ground stays on the firing line even when the first choice would overlap the HUD.
+64. Custom reticles near the bottom of the screen keep projectile clicks above the action bar. An extreme corner uses the nearest playable edge if the firing line misses the available part of the screen.
+65. Use the game's ground-follow height for uphill aim and projectile picks on raised terrain. The character's own height field can stay at zero on an elevated ramp.
+66. Fixed the horizontal join in all five streaming previews for each sky. The full textures also retain more cloud detail in their smallest compressed levels.
+67. Extended the terrain slider to Slick, Submerged Hideout, Ancestral Hideout and Corrupted Hideout. These four base cameras omit a distance. Settings from 3,400 through 19,800 now supply it, bringing the catalog to 520 terrain definitions.
+68. Fixed a dashed vertical line in the rendered sky. All six panoramas now use a sky material that keeps the same texture detail where the picture wraps around.
+69. Added the woodland sky to Terrace and the farmland Merchant's Campsite, and the coastal sky to the raft version of Moment of Zen. The launcher now assigns custom skies directly to 227 environment definitions.
+70. Embedded the sky installation recipe and art in the single executable. The launcher verifies its new asset index and restores the original on exit.
+71. Re-pinned the sky recipe to the re-compressed asset index the December 8 game revision ships; every launch had been reporting "Area skies unavailable on this asset index." The launcher now builds the panorama bundle from the live index and restores the original on exit.
+72. Assigned one of the five panoramas to every area environment — 234 environments across 498 definitions, up from 46 across 68. Keyword biomes win, mixed matches resolve by keyword precedence, and indoor, fog and unmatched environments take the woodland sky, so no area keeps the stock sky.
+73. Terrain distance also applies to the installed environment overrides used by the Dreadnought and the Red Vale.
+74. F10 > Controls > Alt cursor switches between Hold and Toggle. Toggle releases the pointer on the first Left Alt press and resumes mouse-look on the next. The mode is saved; Hold remains the default.
+75. Re-pinned the sky recipe to this client's stock asset index (47c172b3..., the Dec 3 revision). The December 8 pin (88cd8911...) belongs to a re-compressed index this machine does not ship, so every launch reported "Area skies unavailable on this asset index."; the recipe now regenerates per machine from its own Bundles2.
+76. Rebuilt all 13 panoramas at 4096×2048 (BC1, 13 mips) with a LANCZOS pre-upscale of the 1774×887 art — 4× the in-game texel density; Cemetery Vigil keeps its native 4K detail.
+77. Sky recipe variants keyed by the stock asset-index hash (`variants.txt` + per-hash recipe dirs): one exe now serves every client revision. The 13 panoramas ship as 4096×2048 BC1 DDS outside the exe (the exe drops to 36 MiB); the launcher self-heals leftover sky files and prunes stale per-build caches under %LOCALAPPDATA%\Poe2Tpc\releases.
+78. The sky dome became the first fullscreen render pass on every weather (AnimatedRender RenderPasses): all 256 weather attachments paint their panorama, including dense-fog and canopy areas (Grelwood, Cemetery Vigil); dense-fog weathers thin from 7 screenfog layers to 4 so the dome reads through.
+79. The camera got a witness. The game keeps a second, independent description of its own camera in WorldData — eight frustum corners, six clipping planes and the world-to-screen matrix, rewritten every frame — and the runtime now reads that block once per area (one contiguous read, through the same pinned GameState chain the rig uses) and checks it with the four invariants the PoEformance workbench measured: unit plane normals, every corner on at least three planes, the follow point inside all six, and the corners landing on the screen edges through the matrix. A disagreement is logged as a drift alarm before any camera write could misbehave; the rendered camera is unchanged. The result is also exported through Poe2TpcDbgCam (out[44..49]) and configurable under [witness] in runtime.ini.
+80. Fixed the release serving stock skies on the Dec 3 client: the exe only shipped the 88cd8911 recipe variant, so launches here reported "Area skies unavailable on this asset index." even though the zip carries the panoramas. The recipe generator now accepts any stock index (optional 6th arg to pin) and falls back to the tracked in-repo area-skybox.csv when the external atlas folder is absent; the 47c172b3 variant is generated from this client's own Bundles2. literals.bin moved inside each variant dir - the .env literals differ between index revisions (fog/ssf params + JSON re-serialization, +1,256 B) and the tsv L-offsets point into them, so one shared file cannot serve both. Both variants ship in the one exe; verified live on this client ("Area skies active.", patched index and bundle match the recipe hashes, exit-restore returns stock).
+81. Sky quality pass: all 13 panoramas re-encoded as native 4096×2048 BC7_UNORM_SRGB (8 bpp, 13 mips) with the vendored DirectXTex texconv — BC1's 4-bit endpoints banded the smooth gradients the domes are made of. Five base skies replaced with CC0 Poly Haven HDRIs (the_sky_is_on_fire, safari_sunset, horn-koppe_snow, kloppenheim_06_puresky, satara_night), ACES-tonemapped and graded per theme; Cemetery Vigil keeps its native-4K ImageGen art; the 7 palette variants re-derived from the new bases. Category→sky assignments are unchanged (build_pack.py gained tracked palette-key/area inputs, in-repo base paths, a PIN mechanism and two extra SRC pins). The 88cd8911 recipe variant is dropped from variants.txt until it is regenerated on the machine that owns that index.
+82. BC7 reverted to BC1: the engine's sky path decodes 4bpp blocks — a dxgi 99 (BC7_UNORM_SRGB) body rendered the dome as multicolored static, GGG's own sky textures are all BC1 and nothing in the bundle references BC7. The encoder is back to the known-good DXT1 pass (per-mip ordered dither + seam asserts); the native Poly Haven art, per-theme grading and the regenerated 47c172b3 recipe all stay. texconv remains vendored for future format work.
+83. New base: the astra v90 tree (scene-catalog skies + the v90c camera line) replaces the pre-merge github tree as the project base. Entries #39-69 are the astra line; #70-82 are the pre-merge github line (publish layer, palette-pack skies, index-hash variants, BC1/BC7 codec work, WorldData witness). The github publish layer (MIT license, notices, README, banner, release pipeline) is re-applied on top, and the scene-catalog system supersedes the index-hash variants — sky ids are content hashes, so the pack resolves on any 0.5.5h install.
+
+Test notes
+The snowy ridge is a repeatable reference for the scenery change. At the far position both trees appeared with the extended template. Restoring the original bundle made them disappear again.
+Native-resolution rendering reduced measured moving health-bar trails on this PC. The friend launcher leaves graphics choices alone.
+Repeated left-clicks and a held button each produced ten Chaos Bolt casts in the seven-second baseline. An occasional pause with other skills is still under test.
+In the Red Vale, 9,900 units revealed a band of distant forest and 19,800 revealed another row. Two higher test distances produced no further stable scenery at those viewpoints.
+With the sky-depth fix, a second comparison across eight headings in each of the Red Vale, Grelwood, Clearfell and Clearfell Encampment found no additional stable skyline at 39,600 compared with 19,800.
+The Dreadnought's copper clouds were seen in live third person. Outdoor assignments outside the tested areas have only been checked against their installed assets. Hideout decoration pop-in can still occur.
+Earlier live recordings cover rapid movement, shoulder changes, high-angle casting and Red Vale combat. Projectile alignment across every skill and terrain slope remains unverified.
+In Clearfell, the default ground-aim Look-up reach raised the view by about 16 pixels at 1080p. At 4,800 the ground-aim setting raised it by about 37 pixels over the previous limit. Moving the mouse back down responded immediately at each stop.
+At a Clearfell camp, Chaos Bolt fired on both shoulders with Distant projectile aim enabled where the earlier direct clicks produced no visible bolt. The optional mode keeps the game's skill range.
+The four added decoration templates are referenced by 4,753 local layout files. The fixed landmarks at four Act 1 waypoints looked the same in 32 matched views with and without these four templates extended. All 5,607 frames in six fast-turn runs at the Clearfell Encampment waypoint took less than 25 ms.
+In Red Vale, the 4,800 projectile setting raised the view by about 183 pixels at 1080p compared with 3,600. The comparison used 202 matching background landmarks at one waypoint.
+The five streaming levels and all twelve full texture levels now have matching left and right edges across all six skies. The largest measured colour difference in a streaming preview fell from 30 out of 255 to zero.
+On a Dreadnought ramp, climbing 47 units raised the upper view by 53 pixels at 1080p compared with resetting at the same position. The comparison matched 144 stationary landmarks. A wheel test reached 420 and 2,000 on the raised floor.
+In a matched Red Vale test, an inherited camera and a 3,400-unit setting showed far less forest than 19,800. The four maps that inherit their camera distance passed the installed-asset tests. At maximum distance, 503 environment definitions changed on this Steam build.
+In Dreadnought, marking the coarse texture levels pink reproduced the dashed line. With the corrected material it disappeared at all five measured headings on Vulkan and DirectX 12.
+In the snowy Alpine Plateau hideout, both ridge trees appeared at all four sampled positions. Two rapid orbit runs at maximum zoom recorded 1,870 frames, all under 25 ms on the test PC. During two 80-press W/S bursts, sideways movement stayed under one world unit.
+
+The snowy ridge is a repeatable reference for the scenery change. At the far position both trees appeared with the extended template. Restoring the original bundle made them disappear again.
+Native-resolution rendering reduced measured moving health-bar trails on this PC. The friend launcher leaves graphics choices alone.
+Repeated left-clicks and a held button each produced ten Chaos Bolt casts in the seven-second baseline. An occasional pause with other skills is still under test.
+In the Red Vale, 9,900 units revealed a band of distant forest and 19,800 revealed another row. Two higher test distances produced no further stable scenery at those viewpoints.
+The Dreadnought's copper clouds were seen in live third person. Outdoor assignments outside the tested areas have only been checked against their installed assets. Hideout decoration pop-in can still occur.
+Earlier live recordings cover rapid movement, shoulder changes, high-angle casting and Red Vale combat. Projectile alignment across every skill and terrain slope remains unverified.
+The all-area sky pass was verified live on 2026-12-08: the launcher reports "Area skies active", the installed bundle and patched index match the recipe hashes, and the third-person camera engages in the world. The terrain index was re-scanned across both asset trees (18,540 archives); every map with an authored camera distance is covered, and areas without one keep the engine's own distance.
+
+The BC7 pack was verified live on 2026-12-09 on the Dec 3 client (47c172b3 index): the launcher reports "Area skies active.", the patched index (e7c0bbb1...) and sky bundle (9a92e5b0...) match the regenerated recipe hashes, and the exit-restore watcher returns the stock index. Art gate: 13/13 stems reviewed at 4096×2048 (exposure, recolour coherence, wrap seam).
+
+The BC1+native-art pack was verified live on 2026-12-09: the launcher reports "Area skies active.", the patched index (ae4ac976...) and sky bundle (77512811...) match the regenerated recipe hashes, and the dome shows the graded Poly Haven skies (the BC7 build showed static noise instead).

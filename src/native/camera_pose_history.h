@@ -55,7 +55,11 @@ public:
                 const auto& after = b.pose.framing;
                 result.framing = {std::lerp(before.shoulder,after.shoulder,t), std::lerp(before.ahead,after.ahead,t),
                                   std::lerp(before.rise,after.rise,t), std::lerp(before.travel,after.travel,t),
-                                  std::lerp(before.floor_z,after.floor_z,t), std::lerp(before.reticle_y,after.reticle_y,t)};
+                                  std::lerp(before.floor_z,after.floor_z,t), std::lerp(before.reticle_y,after.reticle_y,t),
+                                  std::lerp(before.reticle_x,after.reticle_x,t), after.aspect,
+                                  std::lerp(before.ground_z_offset,after.ground_z_offset,t), after.aim_reach,
+                                  std::lerp(before.uphill_grade,after.uphill_grade,t),
+                                  std::lerp(before.projectile_horizon_blend,after.projectile_horizon_blend,t)};
                 for (std::size_t i = 0; i < result.player.size(); ++i)
                 {
                     result.player[i] = std::lerp(a.pose.player[i], b.pose.player[i], t);

@@ -1,0 +1,437 @@
+[
+  {
+    "mode": "standard",
+    "inputSha256": "47c172b3aa044ce79409f5b719d57e9048e6f6ae1368f34a3ea6e583a1c94402",
+    "rows": {
+      "metadata/environmentsettings/gallows/1_5.env": {
+        "hash": "dfa9fd994fa17cb7e7190b95526c56a0b039792c98df472ddaf5d01623f6c6ed",
+        "far": 19800,
+        "sky": "metadata/effects/weather_attachments/act1/red_vale/poe2tpc_red-vale_5f09679fea76c344.ao",
+        "fogAlpha": 0.1
+      },
+      "metadata/environmentsettings/hideouts/hideoutblankmountain.env": {
+        "hash": "5af3d77179c640c1f4a0e23452aa4e11980ac8110a250ecb9b0d2afeeb95aa15",
+        "far": 19800,
+        "sky": "metadata/poe2tpcskies/alpine.ao",
+        "fogAlpha": 0.91698
+      },
+      "metadata/environmentsettings/gallows/leagues/expedition_cavern_subarea.env": {
+        "hash": "d8acb246705a3b8f8a5ff2164d1af87545aefcd392aa633d76b249903d4741b6",
+        "far": 19800,
+        "sky": "Metadata/Effects/weather_attachments/G2_4_2/Ao/dust.ao",
+        "fogAlpha": 0.008
+      },
+      "metadata/environmentsettings/characterselectoriath.env": {
+        "original": true
+      },
+      "metadata/environmentsettings/hideoutfelledgrove.env": {
+        "hash": "fcced2710b34e7c59bdb7c77d37f8143d44ab9992968eca5b4370b9d904b00a7",
+        "far": 19800,
+        "sky": "metadata/effects/weather_attachments/act1/clearfell/poe2tpc_red-vale_ce6c246afc13edb4.ao",
+        "fogAlpha": 0.15997
+      },
+      "metadata/environmentsettings/maps/mesa.env": {
+        "hash": "51eef6d26a008ed0c63c54acd9d6ce17a60eb69bc1b1a34da4dbc3fd4ff10fde",
+        "far": 19800,
+        "sky": "metadata/effects/weather_attachments/map_mesa/poe2tpc_dreadnought_dda825cb44e2e5e6.ao",
+        "fogAlpha": 0.25999
+      },
+      "metadata/environmentsettings/gallows/leagues/expedition_medved_entrance.env": {
+        "hash": "9b1c0acf9d18e81f3c5542924a0768c4d179db6704c68fe467dc5b07c9893da8",
+        "far": 19800,
+        "sky": "metadata/effects/weather_attachments/g4_11_1/poe2tpc_coast_83a4f9e8c897856d.ao",
+        "fogAlpha": 0.05
+      },
+      "metadata/environmentsettings/gallows/2_4_1_intro.env": {
+        "hash": "e6e19a98e811323285fc326f18d452c31f76cdaf5ccbb1922cdaea1ee33945dc",
+        "far": 19800,
+        "sky": "metadata/effects/weather_attachments/g2_4_1/poe2tpc_dreadnought_e1872d6f9c93ca14.ao",
+        "fogAlpha": 0.1
+      },
+      "metadata/environmentsettings/gallows/2_4_1.env": {
+        "hash": "16d6bdf026818b8ac8174b6523273d063dc4fe3a600f20168a2ddb8bcd597075",
+        "far": 19800,
+        "sky": "Metadata/Effects/weather_attachments/G2_4_2/weather_attachment.ao",
+        "fogAlpha": 0.02999
+      },
+      "metadata/environmentsettings/maps/rockpools.env": {
+        "hash": "fb3b1ffb122de812bb746d615618de3344cf608b8a267ea41e5e80020dc0912b",
+        "far": 19800,
+        "sky": "metadata/effects/weather_attachments/map_rockpool/poe2tpc_coast_1b039618dfb25921.ao",
+        "fogAlpha": 0.05998
+      },
+      "metadata/environmentsettings/gallows/1_5_boss.env": {
+        "original": true
+      },
+      "metadata/environmentsettings/hideoutatziriboss1.env": {
+        "hash": "04be668c9dd3ca5f6760498f29b3c571ea28480103bbe8fa985835d2363b7024",
+        "far": 19800,
+        "sky": ""
+      },
+      "metadata/environmentsettings/hideoutcave.env": {
+        "hash": "864c64755115697f8049e404c0a3a2c6a562d68b341e5b55acda09f62ac913fb",
+        "far": 19800,
+        "sky": ""
+      },
+      "metadata/environmentsettings/hideoutolrotharena.env": {
+        "hash": "c678e26808ed7b9db9688e306ab55984e63a6519fadfa2587179ce6a2cae3ada",
+        "far": 19800,
+        "sky": ""
+      },
+      "metadata/environmentsettings/maps/slick.env": {
+        "hash": "e02a7b13685f71a654b4503b509b668a1c1696d0a9aba34fa23075ef25279899",
+        "far": 19800,
+        "sky": "metadata/effects/weather_attachments/act1/clearfell/poe2tpc_red-vale_386f8ff7ff836a23.ao",
+        "fogAlpha": 0.14
+      }
+    },
+    "log": "Area skies: 224 environments. Terrain: 503 extended. Decorations: 5. Red Vale: sky red-vale, terrain 3400 -> 19800 (requested 19800).\nMap records written: 528. Local map definitions absent: 0. Sky themes: {\"alpine\": 22, \"ash\": 5, \"coast\": 59, \"dreadnought\": 66, \"night\": 14, \"red-vale\": 58}.\nAdditional scenery templates extended: 11.\nFog removal: 0 environment definitions and 0 screen weather layers."
+  },
+  {
+    "mode": "reordered",
+    "inputSha256": "f0749f995c7c4ae6a6771aec23a0ab38c1d9750047719e6e26a988e4c61db73e",
+    "rows": {
+      "metadata/environmentsettings/gallows/1_5.env": {
+        "hash": "dfa9fd994fa17cb7e7190b95526c56a0b039792c98df472ddaf5d01623f6c6ed",
+        "far": 19800,
+        "sky": "metadata/effects/weather_attachments/act1/red_vale/poe2tpc_red-vale_5f09679fea76c344.ao",
+        "fogAlpha": 0.1
+      },
+      "metadata/environmentsettings/hideouts/hideoutblankmountain.env": {
+        "hash": "5af3d77179c640c1f4a0e23452aa4e11980ac8110a250ecb9b0d2afeeb95aa15",
+        "far": 19800,
+        "sky": "metadata/poe2tpcskies/alpine.ao",
+        "fogAlpha": 0.91698
+      },
+      "metadata/environmentsettings/gallows/leagues/expedition_cavern_subarea.env": {
+        "hash": "d8acb246705a3b8f8a5ff2164d1af87545aefcd392aa633d76b249903d4741b6",
+        "far": 19800,
+        "sky": "Metadata/Effects/weather_attachments/G2_4_2/Ao/dust.ao",
+        "fogAlpha": 0.008
+      },
+      "metadata/environmentsettings/characterselectoriath.env": {
+        "original": true
+      },
+      "metadata/environmentsettings/hideoutfelledgrove.env": {
+        "hash": "fcced2710b34e7c59bdb7c77d37f8143d44ab9992968eca5b4370b9d904b00a7",
+        "far": 19800,
+        "sky": "metadata/effects/weather_attachments/act1/clearfell/poe2tpc_red-vale_ce6c246afc13edb4.ao",
+        "fogAlpha": 0.15997
+      },
+      "metadata/environmentsettings/maps/mesa.env": {
+        "hash": "51eef6d26a008ed0c63c54acd9d6ce17a60eb69bc1b1a34da4dbc3fd4ff10fde",
+        "far": 19800,
+        "sky": "metadata/effects/weather_attachments/map_mesa/poe2tpc_dreadnought_dda825cb44e2e5e6.ao",
+        "fogAlpha": 0.25999
+      },
+      "metadata/environmentsettings/gallows/leagues/expedition_medved_entrance.env": {
+        "hash": "9b1c0acf9d18e81f3c5542924a0768c4d179db6704c68fe467dc5b07c9893da8",
+        "far": 19800,
+        "sky": "metadata/effects/weather_attachments/g4_11_1/poe2tpc_coast_83a4f9e8c897856d.ao",
+        "fogAlpha": 0.05
+      },
+      "metadata/environmentsettings/gallows/2_4_1_intro.env": {
+        "hash": "e6e19a98e811323285fc326f18d452c31f76cdaf5ccbb1922cdaea1ee33945dc",
+        "far": 19800,
+        "sky": "metadata/effects/weather_attachments/g2_4_1/poe2tpc_dreadnought_e1872d6f9c93ca14.ao",
+        "fogAlpha": 0.1
+      },
+      "metadata/environmentsettings/gallows/2_4_1.env": {
+        "hash": "16d6bdf026818b8ac8174b6523273d063dc4fe3a600f20168a2ddb8bcd597075",
+        "far": 19800,
+        "sky": "Metadata/Effects/weather_attachments/G2_4_2/weather_attachment.ao",
+        "fogAlpha": 0.02999
+      },
+      "metadata/environmentsettings/maps/rockpools.env": {
+        "hash": "fb3b1ffb122de812bb746d615618de3344cf608b8a267ea41e5e80020dc0912b",
+        "far": 19800,
+        "sky": "metadata/effects/weather_attachments/map_rockpool/poe2tpc_coast_1b039618dfb25921.ao",
+        "fogAlpha": 0.05998
+      },
+      "metadata/environmentsettings/gallows/1_5_boss.env": {
+        "original": true
+      },
+      "metadata/environmentsettings/hideoutatziriboss1.env": {
+        "hash": "04be668c9dd3ca5f6760498f29b3c571ea28480103bbe8fa985835d2363b7024",
+        "far": 19800,
+        "sky": ""
+      },
+      "metadata/environmentsettings/hideoutcave.env": {
+        "hash": "864c64755115697f8049e404c0a3a2c6a562d68b341e5b55acda09f62ac913fb",
+        "far": 19800,
+        "sky": ""
+      },
+      "metadata/environmentsettings/hideoutolrotharena.env": {
+        "hash": "c678e26808ed7b9db9688e306ab55984e63a6519fadfa2587179ce6a2cae3ada",
+        "far": 19800,
+        "sky": ""
+      },
+      "metadata/environmentsettings/maps/slick.env": {
+        "hash": "e02a7b13685f71a654b4503b509b668a1c1696d0a9aba34fa23075ef25279899",
+        "far": 19800,
+        "sky": "metadata/effects/weather_attachments/act1/clearfell/poe2tpc_red-vale_386f8ff7ff836a23.ao",
+        "fogAlpha": 0.14
+      }
+    },
+    "log": "Area skies: 224 environments. Terrain: 503 extended. Decorations: 5. Red Vale: sky red-vale, terrain 3400 -> 19800 (requested 19800).\nMap records written: 528. Local map definitions absent: 0. Sky themes: {\"alpine\": 22, \"ash\": 5, \"coast\": 59, \"dreadnought\": 66, \"night\": 14, \"red-vale\": 58}.\nAdditional scenery templates extended: 11.\nFog removal: 0 environment definitions and 0 screen weather layers."
+  },
+  {
+    "mode": "reordered-fog",
+    "inputSha256": "f0749f995c7c4ae6a6771aec23a0ab38c1d9750047719e6e26a988e4c61db73e",
+    "rows": {
+      "metadata/environmentsettings/gallows/1_5.env": {
+        "hash": "6719609499744bf8af3fce4caf933c83070183ccbd659e00bd2b4e3f146e9fb0",
+        "far": 19800,
+        "sky": "metadata/effects/weather_attachments/act1/red_vale/poe2tpc_red-vale_5f09679fea76c344.ao",
+        "fogAlpha": 0
+      },
+      "metadata/environmentsettings/hideouts/hideoutblankmountain.env": {
+        "hash": "b09cc95ee4af45210b48d85d326789b769118212d12ec2db71061c619ed612d5",
+        "far": 19800,
+        "sky": "metadata/poe2tpcskies/alpine.ao",
+        "fogAlpha": 0
+      },
+      "metadata/environmentsettings/gallows/leagues/expedition_cavern_subarea.env": {
+        "hash": "e1ad39cd77d8cb766e207fef3fd11cb040a1b91444e09c3a53ab0bc98f44b49c",
+        "far": 19800,
+        "sky": "Metadata/Effects/weather_attachments/G2_4_2/Ao/dust.ao",
+        "fogAlpha": 0
+      },
+      "metadata/environmentsettings/characterselectoriath.env": {
+        "hash": "eea528d5df16e9a7d9d2577a365058f6922f55d9c0699d086374225d887f093f",
+        "far": 7000,
+        "sky": "",
+        "fogAlpha": 0
+      },
+      "metadata/environmentsettings/hideoutfelledgrove.env": {
+        "hash": "5dd34dba955e78af330bf5ba5e96afbc1670a2bed7fedaaf73d75a2fc7c609b5",
+        "far": 19800,
+        "sky": "metadata/effects/weather_attachments/act1/clearfell/poe2tpc_red-vale_ce6c246afc13edb4.ao",
+        "fogAlpha": 0
+      },
+      "metadata/environmentsettings/maps/mesa.env": {
+        "hash": "58c1c89cbb2d603c52916a7ead7bf11f24ed324a4105faefbe93b3db8d058d3f",
+        "far": 19800,
+        "sky": "metadata/effects/weather_attachments/map_mesa/poe2tpc_dreadnought_dda825cb44e2e5e6.ao",
+        "fogAlpha": 0
+      },
+      "metadata/environmentsettings/gallows/leagues/expedition_medved_entrance.env": {
+        "hash": "c8f27369c02fb4c536818fcee446b54227a67d98b32ab3e187ec03619a346f40",
+        "far": 19800,
+        "sky": "metadata/effects/weather_attachments/g4_11_1/poe2tpc_coast_83a4f9e8c897856d.ao",
+        "fogAlpha": 0
+      },
+      "metadata/environmentsettings/gallows/2_4_1_intro.env": {
+        "hash": "eab42445efd0ebea54f5b41a74eff81b9da5eb920302064a5ab51c68c07df4ad",
+        "far": 19800,
+        "sky": "metadata/effects/weather_attachments/g2_4_1/poe2tpc_dreadnought_e1872d6f9c93ca14.ao",
+        "fogAlpha": 0
+      },
+      "metadata/environmentsettings/gallows/2_4_1.env": {
+        "hash": "aa47d9983fedf299844bbeb463765a4f5d9b3812571dc3e6e992db3926fda48a",
+        "far": 19800,
+        "sky": "Metadata/Effects/weather_attachments/G2_4_2/weather_attachment.ao",
+        "fogAlpha": 0
+      },
+      "metadata/environmentsettings/maps/rockpools.env": {
+        "hash": "47fc272a547fe4b07c4dbec0d0549842c569e3cdc6d696802ca7c091c978a570",
+        "far": 19800,
+        "sky": "metadata/effects/weather_attachments/map_rockpool/poe2tpc_coast_1b039618dfb25921.ao",
+        "fogAlpha": 0
+      },
+      "metadata/environmentsettings/gallows/1_5_boss.env": {
+        "hash": "9749ecb41671ce6502032c38706fcada6578dcdd81d6948bcf5b0d44cd76ed87",
+        "sky": "",
+        "fogAlpha": 0
+      },
+      "metadata/environmentsettings/hideoutatziriboss1.env": {
+        "hash": "f36fc9c97ba448be1a1e41a2321842fb7fd1324e0bf4b40b56bb819600f16f8d",
+        "far": 19800,
+        "sky": "",
+        "fogAlpha": 0
+      },
+      "metadata/environmentsettings/hideoutcave.env": {
+        "hash": "6ce6decd44827de90932d1b83ee3dbc6db4940d3bf4c0d5500025ff6bb23dd7b",
+        "far": 19800,
+        "sky": "",
+        "fogAlpha": 0
+      },
+      "metadata/environmentsettings/hideoutolrotharena.env": {
+        "hash": "b7834700320b4dfab5880f9d2788b0aa5f2f9c890b2451cd203e8af4f87d5f9c",
+        "far": 19800,
+        "sky": "",
+        "fogAlpha": 0
+      },
+      "metadata/environmentsettings/maps/slick.env": {
+        "hash": "9badc91d1b30d4527568776776ef50a9c570923931d37cb351c332d7084433f4",
+        "far": 19800,
+        "sky": "metadata/effects/weather_attachments/act1/clearfell/poe2tpc_red-vale_386f8ff7ff836a23.ao",
+        "fogAlpha": 0
+      }
+    },
+    "log": "Area skies: 224 environments. Terrain: 503 extended. Decorations: 5. Red Vale: sky red-vale, terrain 3400 -> 19800 (requested 19800).\nMap records written: 870. Local map definitions absent: 0. Sky themes: {\"alpine\": 22, \"ash\": 5, \"coast\": 59, \"dreadnought\": 66, \"night\": 14, \"red-vale\": 58}.\nAdditional scenery templates extended: 11.\nFog removal: 870 environment definitions and 145 screen weather layers."
+  },
+  {
+    "mode": "missing-sky-material",
+    "inputSha256": "0055174b98dfb2a0146d410fdf009b7fcf82c2d25dd6368152a25822d1b90adb",
+    "rows": {
+      "metadata/environmentsettings/gallows/1_5.env": {
+        "hash": "f0bfa728e468b536af45050befcee5adc4dd79776b3ce5a3cd3b90348cef2ec2",
+        "far": 19800,
+        "sky": "Metadata/Effects/weather_attachments/act1/Red_Vale/Red_Vale.ao",
+        "fogAlpha": 0.1
+      },
+      "metadata/environmentsettings/hideouts/hideoutblankmountain.env": {
+        "hash": "3a622541c25aa7284e2b5947da5bd2316eb2f24a7c336ddd181097cc674be66f",
+        "far": 19800,
+        "sky": "",
+        "fogAlpha": 0.91698
+      },
+      "metadata/environmentsettings/gallows/leagues/expedition_cavern_subarea.env": {
+        "hash": "d8acb246705a3b8f8a5ff2164d1af87545aefcd392aa633d76b249903d4741b6",
+        "far": 19800,
+        "sky": "Metadata/Effects/weather_attachments/G2_4_2/Ao/dust.ao",
+        "fogAlpha": 0.008
+      },
+      "metadata/environmentsettings/characterselectoriath.env": {
+        "original": true
+      },
+      "metadata/environmentsettings/hideoutfelledgrove.env": {
+        "hash": "9fce4b9e5375df62f17740ce85ee13785d1db86bcb94629ed320f18e75a6411e",
+        "far": 19800,
+        "sky": "Metadata/Effects/weather_attachments/act1/Clearfell/clearfell_screenfogwithleaves.ao",
+        "fogAlpha": 0.15997
+      },
+      "metadata/environmentsettings/maps/mesa.env": {
+        "hash": "6c64c4e7c4bc0183b89660789d1e7a10a5cfa1d8c71cc6d31cf2a132f0944b27",
+        "far": 19800,
+        "sky": "Metadata/Effects/weather_attachments/Map_Mesa/weather_attachment.ao",
+        "fogAlpha": 0.25999
+      },
+      "metadata/environmentsettings/gallows/leagues/expedition_medved_entrance.env": {
+        "hash": "ac1c2f6b301b7647ef4e26bc185045933117ea757f9ad0e952b6fa195dbff9ef",
+        "far": 19800,
+        "sky": "Metadata/Effects/weather_attachments/G4_11_1/weather_attachment.ao",
+        "fogAlpha": 0.05
+      },
+      "metadata/environmentsettings/gallows/2_4_1_intro.env": {
+        "hash": "ab4e8f91b796cb30d988215a9cb4414b2ba87ea7891a6304a00d1afaf99e18e6",
+        "far": 19800,
+        "sky": "Metadata/Effects/weather_attachments/G2_4_1/weather_attachment.ao",
+        "fogAlpha": 0.1
+      },
+      "metadata/environmentsettings/gallows/2_4_1.env": {
+        "hash": "16d6bdf026818b8ac8174b6523273d063dc4fe3a600f20168a2ddb8bcd597075",
+        "far": 19800,
+        "sky": "Metadata/Effects/weather_attachments/G2_4_2/weather_attachment.ao",
+        "fogAlpha": 0.02999
+      },
+      "metadata/environmentsettings/maps/rockpools.env": {
+        "hash": "fe39bddbc5dcd164b869d2eac92d990a810476500f9a9f06104c81bae71c912c",
+        "far": 19800,
+        "sky": "Metadata/Effects/weather_attachments/Map_RockPool/weather_attachment.ao",
+        "fogAlpha": 0.05998
+      },
+      "metadata/environmentsettings/gallows/1_5_boss.env": {
+        "original": true
+      },
+      "metadata/environmentsettings/hideoutatziriboss1.env": {
+        "hash": "04be668c9dd3ca5f6760498f29b3c571ea28480103bbe8fa985835d2363b7024",
+        "far": 19800,
+        "sky": ""
+      },
+      "metadata/environmentsettings/hideoutcave.env": {
+        "hash": "864c64755115697f8049e404c0a3a2c6a562d68b341e5b55acda09f62ac913fb",
+        "far": 19800,
+        "sky": ""
+      },
+      "metadata/environmentsettings/hideoutolrotharena.env": {
+        "hash": "c678e26808ed7b9db9688e306ab55984e63a6519fadfa2587179ce6a2cae3ada",
+        "far": 19800,
+        "sky": ""
+      },
+      "metadata/environmentsettings/maps/slick.env": {
+        "hash": "e4702368c6bd178eb8e8848953dc5708e223be3fe1184807d7da94eeb202ece6",
+        "far": 19800,
+        "sky": "Metadata/Effects/weather_attachments/act1/Clearfell/mild_wind.ao",
+        "fogAlpha": 0.14
+      }
+    },
+    "log": "Area skies: 0 environments. Terrain: 503 extended. Decorations: 5. Red Vale: sky original, terrain 3400 -> 19800 (requested 19800).\nMap records written: 503. Local map definitions absent: 0. Sky themes: {}.\nAdditional scenery templates extended: 11.\nFog removal: 0 environment definitions and 0 screen weather layers.\nScenery note: Art/Models/Terrain/Maps/Arenas/Divinity/Textures/LightWhiteCloudsOnBlueSky_01c.mat: Named asset absent from this index"
+  },
+  {
+    "mode": "game-distance",
+    "inputSha256": "47c172b3aa044ce79409f5b719d57e9048e6f6ae1368f34a3ea6e583a1c94402",
+    "rows": {
+      "metadata/environmentsettings/gallows/1_5.env": {
+        "hash": "02947a9e70c6aa8f0af1dc1e8f7a70e8fa18e553a8b5b87259463b4e1e96114f",
+        "far": 3400,
+        "sky": "metadata/effects/weather_attachments/act1/red_vale/poe2tpc_red-vale_5f09679fea76c344.ao",
+        "fogAlpha": 0.1
+      },
+      "metadata/environmentsettings/hideouts/hideoutblankmountain.env": {
+        "hash": "91959218a58b4fd613026214c8af39d811c9767e3683de56af90199ecf90908d",
+        "far": 7000,
+        "sky": "metadata/poe2tpcskies/alpine.ao",
+        "fogAlpha": 0.91698
+      },
+      "metadata/environmentsettings/gallows/leagues/expedition_cavern_subarea.env": {
+        "original": true
+      },
+      "metadata/environmentsettings/characterselectoriath.env": {
+        "original": true
+      },
+      "metadata/environmentsettings/hideoutfelledgrove.env": {
+        "hash": "07f35539b95b46d18908c9b538f162e5b23a37c61ac959bfc3e53e278e1c34e0",
+        "far": 3400,
+        "sky": "metadata/effects/weather_attachments/act1/clearfell/poe2tpc_red-vale_ce6c246afc13edb4.ao",
+        "fogAlpha": 0.15997
+      },
+      "metadata/environmentsettings/maps/mesa.env": {
+        "hash": "3a05e316e36b08f07c1cc1992dbe59143bd9c0507012da770d0e4061ed1a61c7",
+        "far": 8100,
+        "sky": "metadata/effects/weather_attachments/map_mesa/poe2tpc_dreadnought_dda825cb44e2e5e6.ao",
+        "fogAlpha": 0.25999
+      },
+      "metadata/environmentsettings/gallows/leagues/expedition_medved_entrance.env": {
+        "hash": "d8738de1c609b343bd4df514f96d240d0ec1b18392485d89c3507a07e026c173",
+        "far": 5500,
+        "sky": "metadata/effects/weather_attachments/g4_11_1/poe2tpc_coast_83a4f9e8c897856d.ao",
+        "fogAlpha": 0.05
+      },
+      "metadata/environmentsettings/gallows/2_4_1_intro.env": {
+        "hash": "5d3777f3b0b627a7cebe61cb7be6b7e0bfa97511ee867b518aa3c781924c0929",
+        "far": 4500,
+        "sky": "metadata/effects/weather_attachments/g2_4_1/poe2tpc_dreadnought_e1872d6f9c93ca14.ao",
+        "fogAlpha": 0.1
+      },
+      "metadata/environmentsettings/gallows/2_4_1.env": {
+        "original": true
+      },
+      "metadata/environmentsettings/maps/rockpools.env": {
+        "hash": "13c2138e78b01c03df8d08f948f5d0ac1dc7d5a54be43ae1128d8c61541891fd",
+        "far": 5500,
+        "sky": "metadata/effects/weather_attachments/map_rockpool/poe2tpc_coast_1b039618dfb25921.ao",
+        "fogAlpha": 0.05998
+      },
+      "metadata/environmentsettings/gallows/1_5_boss.env": {
+        "original": true
+      },
+      "metadata/environmentsettings/hideoutatziriboss1.env": {
+        "original": true
+      },
+      "metadata/environmentsettings/hideoutcave.env": {
+        "original": true
+      },
+      "metadata/environmentsettings/hideoutolrotharena.env": {
+        "original": true
+      },
+      "metadata/environmentsettings/maps/slick.env": {
+        "hash": "fb93afd6dadbd33c2b630ff9f2a47d461b8f4759871d188976044c01a135dfea",
+        "sky": "metadata/effects/weather_attachments/act1/clearfell/poe2tpc_red-vale_386f8ff7ff836a23.ao",
+        "fogAlpha": 0.14
+      }
+    },
+    "log": "Area skies: 224 environments. Terrain: 0 extended. Decorations: 5. Red Vale: sky red-vale, terrain 3400 -> 3400 (requested 0).\nMap records written: 224. Local map definitions absent: 0. Sky themes: {\"alpine\": 22, \"ash\": 5, \"coast\": 59, \"dreadnought\": 66, \"night\": 14, \"red-vale\": 58}.\nAdditional scenery templates extended: 11.\nFog removal: 0 environment definitions and 0 screen weather layers."
+  }
+]

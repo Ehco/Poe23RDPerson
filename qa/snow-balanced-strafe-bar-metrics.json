@@ -1,0 +1,14 @@
+{
+  "clip": "snow-balanced-strafe",
+  "idle": {
+    "frames": 85,
+    "width_median_px": 0.56,
+    "width_p95_px": 0.62
+  },
+  "moving": {
+    "frames": 366,
+    "width_median_px": 1.46,
+    "width_p95_px": 3.52
+  },
+  "measured": "15-85% horizontal chroma edge of the blue strip in the overhead player health/mana bar"
+}

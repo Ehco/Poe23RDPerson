@@ -1,0 +1,40 @@
+{
+  "initial": [
+    1,
+    1,
+    960,
+    540
+  ],
+  "tap_free": [
+    3840,
+    1085,
+    960,
+    540
+  ],
+  "unlatched_position": [
+    3840,
+    1085,
+    1305,
+    594
+  ],
+  "tap_capture": [
+    1,
+    1,
+    960,
+    540
+  ],
+  "default": "Left Alt cursor: Toggle",
+  "hold_label": "Left Alt cursor: Hold",
+  "hold_down": [
+    3840,
+    1085,
+    960,
+    540
+  ],
+  "hold_up": [
+    1,
+    1,
+    960,
+    540
+  ]
+}

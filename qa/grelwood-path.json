@@ -1,0 +1,11 @@
+{
+  "inputs": [
+    "walkcast:W,2.6",
+    "clicks:7",
+    "turn:20,0,12",
+    "walkcast:W,2",
+    "cast:1"
+  ],
+  "captured_frames": 445,
+  "seconds": 7.44
+}

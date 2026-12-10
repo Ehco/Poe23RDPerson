@@ -1,0 +1,36 @@
+{
+  "pose": {
+    "walk": [
+      -1.8,
+      25.1
+    ],
+    "angles": [
+      0.0,
+      9.0
+    ],
+    "radius": 1021.0,
+    "follow": [
+      7942.4,
+      5852.7,
+      0.0
+    ],
+    "player": [
+      7982.37,
+      5892.72
+    ],
+    "view": [
+      -0.99394,
+      0.10995
+    ],
+    "neutral": 0
+  },
+  "last_area": " 65 area \"HideoutDreadnought\" with seed 1",
+  "captures": [
+    -135,
+    -90,
+    -45,
+    0,
+    90,
+    135
+  ]
+}

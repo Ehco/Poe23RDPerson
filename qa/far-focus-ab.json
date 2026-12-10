@@ -1,0 +1,87 @@
+[
+  {
+    "label": "focus-out",
+    "character_follow": [
+      3686.2,
+      4200.0,
+      -250.0
+    ],
+    "radius": 1021.0,
+    "native_zoom": "+0x260 dist in =   200.00   +0x254 dist out =    2.667",
+    "trees": {
+      "rock_inliers": 35,
+      "treetop_edges": [
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "label": "target-neutral",
+    "character_follow": [
+      3686.2,
+      4200.0,
+      -250.0
+    ],
+    "radius": 1021.0,
+    "native_zoom": "+0x260 dist in =   200.00   +0x254 dist out =    2.667",
+    "trees": {
+      "rock_inliers": 32,
+      "treetop_edges": [
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "label": "target-forward",
+    "character_follow": [
+      3686.2,
+      4200.0,
+      -250.0
+    ],
+    "radius": 1021.0,
+    "native_zoom": "+0x260 dist in =   200.00   +0x254 dist out =    2.667",
+    "trees": {
+      "rock_inliers": 36,
+      "treetop_edges": [
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "label": "target-far",
+    "character_follow": [
+      3686.2,
+      4200.0,
+      -250.0
+    ],
+    "radius": 1021.0,
+    "native_zoom": "+0x260 dist in =   200.00   +0x254 dist out =    2.667",
+    "trees": {
+      "rock_inliers": 27,
+      "treetop_edges": [
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "label": "target-base",
+    "character_follow": [
+      3686.2,
+      4200.0,
+      -250.0
+    ],
+    "radius": 1021.0,
+    "native_zoom": "+0x260 dist in =   200.00   +0x254 dist out =    2.667",
+    "trees": {
+      "rock_inliers": 33,
+      "treetop_edges": [
+        0,
+        0
+      ]
+    }
+  }
+]

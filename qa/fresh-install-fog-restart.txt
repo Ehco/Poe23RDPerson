@@ -1,0 +1,2 @@
+Scenery settings: terrain 19800, decoration 5, remove fog True
+Fog removal: 870 environment definitions and 145 screen weather layers.

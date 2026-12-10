@@ -1,0 +1,14 @@
+{
+  "clip": "snow-native-resolution-strafe",
+  "idle": {
+    "frames": 91,
+    "width_median_px": 0.6,
+    "width_p95_px": 0.65
+  },
+  "moving": {
+    "frames": 370,
+    "width_median_px": 1.47,
+    "width_p95_px": 3.02
+  },
+  "measured": "15-85% horizontal chroma edge of the blue strip in the overhead player health/mana bar"
+}

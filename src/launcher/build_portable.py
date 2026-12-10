@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import tempfile
 import zipfile
+from source_release import write_source_zip
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
@@ -21,7 +22,7 @@ def digest(data):
 
 def stage_built_camera():
     runtime = (ROOT / "src/native/build_obj/poe2tpc_runtime.dll").read_bytes()
-    for name in ("poe2tpc_runtime.dll",):
+    for name in ("poe2tpc_runtime.dll", "poe2tpc_runtime_v90.dll"):
         path = PKG / "bin" / name
         if not path.is_file() or path.read_bytes() != runtime:
             path.write_bytes(runtime)
@@ -34,7 +35,7 @@ def stage_built_camera():
     file = PKG / "bin/package-manifest.json"
     data = json.loads(file.read_bytes())
     data["files"] = [entry for entry in data["files"] if not any(
-        name in entry["path"] for name in ("_v80", "_v86", "_v88", "_v90"))]
+        name in entry["path"] for name in ("_v80", "_v86", "_v88"))]
     for item in data["files"]:
         item["sha256"] = digest((PKG / item["path"]).read_bytes())
     file.write_text(json.dumps(data,indent=2)+"\n",encoding="utf-8")
@@ -68,14 +69,8 @@ def package_inputs():
     for name, data in inputs.items():
         if manifest_hashes.get(name) != digest(data):
             raise ValueError("Player package verification failed for " + name)
-    recipe = HERE / "skies/recipe"
-    inputs["skies/variants.txt"] = (recipe / "variants.txt").read_bytes()
-    for line in (recipe / "variants.txt").read_text(encoding="utf-8").splitlines():
-        if not line.strip():
-            continue
-        variant = recipe / line.split("\t")[1]
-        for name in ("hashes.txt", "index.tsv", "bundle.tsv", "literals.bin"):
-            inputs["skies/" + variant.name + "/" + name] = (variant / name).read_bytes()
+    for name in ("scenes.json", "scene-art.bin"):
+        inputs["skies/" + name] = (HERE / "skies/recipe" / name).read_bytes()
     for file in [sdk / "dotnet.exe", sdk / "LICENSE.txt", sdk / "ThirdPartyNotices.txt",
                  *fxr.glob("*"), *framework.rglob("*")]:
         if file.is_file():
@@ -99,13 +94,13 @@ def package_inputs():
     return inputs
 
 
-def loose_archive():
+def loose_archive(output):
     metadata = "bin/package-manifest.json"
     manifest = json.loads((PKG / metadata).read_bytes())
     paths = [item["path"] for item in manifest["files"]]
     paths += [metadata, "config/supported-builds.json", "README.md", "docs/PLAYER_GUIDE.md"]
-    final = ROOT / "Poe2Tpc-v90-smooth.zip"
-    with tempfile.TemporaryDirectory(dir=HERE) as scratch:
+    final = output / "Poe2Tpc-v90-smooth.zip"
+    with tempfile.TemporaryDirectory(dir=output) as scratch:
         temp = Path(scratch) / final.name
         with zipfile.ZipFile(temp, "w", zipfile.ZIP_DEFLATED) as archive:
             for path in paths:
@@ -117,11 +112,15 @@ def main():
     options = argparse.ArgumentParser(description=__doc__)
     options.add_argument("--stage-built", action="store_true", help="refresh the package with the DLL built by build_dll.bat")
     options.add_argument("--friend-zip", action="store_true", help="make the single-launcher sharing archive")
+    options.add_argument("--source-zip", action="store_true", help="write a matching editable source ZIP alongside the player ZIP")
+    options.add_argument("--output-dir", type=Path, default=ROOT, help="directory for the launcher and ZIPs")
     args = options.parse_args()
+    output = args.output_dir.resolve()
+    output.mkdir(parents=True, exist_ok=True)
     if args.stage_built:
         stage_built_camera()
     inputs = package_inputs()
-    with tempfile.TemporaryDirectory(dir=HERE, prefix="build-") as local, tempfile.TemporaryDirectory() as other:
+    with tempfile.TemporaryDirectory(dir=output, prefix="build-") as local, tempfile.TemporaryDirectory() as other:
         work = Path(local)
         common = [str(CSC), "/nologo", "/platform:x64", "/optimize+", "/utf8output", "/codepage:65001"]
         shared = [str(PKG / "SteamLibrary.cs"), str(HERE / "CameraPreferences.cs")]
@@ -141,21 +140,39 @@ def main():
             "/reference:System.IO.Compression.dll", "/resource:"+str(payload)+",camera.zip", "/resource:"+str(index)+",camera.index",
             *shared, str(HERE / "ReleaseFiles.cs"), str(HERE / "AreaSkyFiles.cs"), str(HERE / "SceneryFiles.cs"), str(HERE / "TerrainFiles.cs"),
             str(HERE / "LaunchCamera.cs"), str(HERE / "Program.cs")],check=True)
-        out = ROOT / "Poe2Tpc.exe"
+        out = output / "Poe2Tpc.exe"
         os.replace(staged, out)
-        loose_archive()
+        loose_archive(output)
         print(f"{out} | {out.stat().st_size/1024**2:.1f} MiB | SHA-256 {digest(out.read_bytes())}")
-        if args.friend_zip:
-            final = ROOT / "Poe2Tpc-Friends-0.5.5h.zip"
+        if args.friend_zip or args.source_zip:
+            final = output / "Poe2Tpc-Friends-0.5.5h.zip"
             staging = work / final.name
             with zipfile.ZipFile(staging, "w", zipfile.ZIP_DEFLATED) as share:
                 share.write(out, out.name)
                 share.write(ROOT / "docs/START HERE.txt", "START HERE.txt")
-                share.write(ROOT / "docs" / "CAMERA-CHANGES.txt", "CAMERA-CHANGES.txt")
+                share.write(ROOT / "CAMERA-CHANGES.txt", "CAMERA-CHANGES.txt")
             with zipfile.ZipFile(staging) as check:
                 if check.testzip() or digest(check.read(out.name)) != digest(out.read_bytes()):
                     raise ValueError("The sharing ZIP failed verification.")
-            os.replace(staging, final)
+            if args.source_zip:
+                source = output / "Poe2Tpc-Source-0.5.5h.zip"
+                source_stage = work / source.name
+                write_source_zip(ROOT, source_stage, staging)
+                previous_source = work / "previous-source.zip"
+                if source.exists():
+                    shutil.copyfile(source, previous_source)
+                os.replace(source_stage, source)
+                try:
+                    os.replace(staging, final)
+                except OSError:
+                    if previous_source.exists():
+                        os.replace(previous_source, source)
+                    else:
+                        source.unlink()
+                    raise
+                print(f"{source} | {source.stat().st_size/1024**2:.1f} MiB | SHA-256 {digest(source.read_bytes())}")
+            else:
+                os.replace(staging, final)
             print(f"{final} | {final.stat().st_size/1024**2:.1f} MiB | SHA-256 {digest(final.read_bytes())}")
 
 

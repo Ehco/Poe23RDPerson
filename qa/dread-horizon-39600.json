@@ -1,0 +1,74 @@
+[
+  {
+    "place": "deck",
+    "xy": [
+      6396.74,
+      5668.48
+    ],
+    "yaw": -180,
+    "image": "dread-horizon-39600-deck--180"
+  },
+  {
+    "place": "deck",
+    "xy": [
+      6396.74,
+      5668.48
+    ],
+    "yaw": -135,
+    "image": "dread-horizon-39600-deck--135"
+  },
+  {
+    "place": "deck",
+    "xy": [
+      6396.74,
+      5668.48
+    ],
+    "yaw": -90,
+    "image": "dread-horizon-39600-deck--90"
+  },
+  {
+    "place": "deck",
+    "xy": [
+      6396.74,
+      5668.48
+    ],
+    "yaw": -45,
+    "image": "dread-horizon-39600-deck--45"
+  },
+  {
+    "place": "deck",
+    "xy": [
+      6396.74,
+      5668.48
+    ],
+    "yaw": 0,
+    "image": "dread-horizon-39600-deck-0"
+  },
+  {
+    "place": "deck",
+    "xy": [
+      6396.74,
+      5668.48
+    ],
+    "yaw": 45,
+    "image": "dread-horizon-39600-deck-45"
+  },
+  {
+    "place": "deck",
+    "xy": [
+      6396.74,
+      5668.48
+    ],
+    "yaw": 90,
+    "image": "dread-horizon-39600-deck-90"
+  },
+  {
+    "place": "deck",
+    "xy": [
+      6396.74,
+      5668.48
+    ],
+    "yaw": 135,
+    "image": "dread-horizon-39600-deck-135"
+  }
+]

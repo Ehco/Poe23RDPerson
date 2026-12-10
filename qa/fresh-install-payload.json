@@ -1,0 +1,17 @@
+{
+  "Release": "13b3425f57ec59840795",
+  "FilesComparedWithPublishedManifest": 336,
+  "SHA256": "1FF8F61691F82A2DA11E0424C011D66183F16D77B09C42C4A2D60F7922505B17",
+  "FreshDrawDistanceAndSky": [
+    "Poe2Tpc • 2026-12-08T14:17:51",
+    "PASS: settings are valid: C:\\Users\\ashma\\AppData\\Local\\Poe2Tpc\\settings\\runtime.ini",
+    "Steam installation: d:\\steam\\steamapps\\common\\Path of Exile 2",
+    "Scenery settings: terrain 19800, decoration 5, remove fog False",
+    "Installed asset index SHA-256: 47c172b3aa044ce79409f5b719d57e9048e6f6ae1368f34a3ea6e583a1c94402",
+    "Area skies: 227 environments. Terrain: 503 extended. Decorations: 5. Red Vale: sky red-vale, terrain 3400 -> 19800 (requested 19800).",
+    "Map records written: 528. Local map definitions absent: 0. Sky themes: {\"alpine\": 22, \"ash\": 5, \"coast\": 60, \"dreadnought\": 66, \"night\": 14, \"red-vale\": 60}.",
+    "Additional scenery templates extended: 11.",
+    "Fog removal: 0 environment definitions and 0 screen weather layers.",
+    "Installed scenery index SHA-256: 8c77d1c294403d61ff32bc169898e4517403c1f77632cbea93c8d00d876b51fc"
+  ]
+}

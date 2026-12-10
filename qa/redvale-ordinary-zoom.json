@@ -1,0 +1,26 @@
+[
+  {
+    "yaw": -115,
+    "matched": 10,
+    "landmark_shift_median": 24.43,
+    "landmark_shift_p95": 32.34,
+    "roi_mean_difference": 14.13,
+    "changed": 21221
+  },
+  {
+    "yaw": -45,
+    "matched": 33,
+    "landmark_shift_median": 56.3,
+    "landmark_shift_p95": 59.33,
+    "roi_mean_difference": 11.82,
+    "changed": 12392
+  },
+  {
+    "yaw": 35,
+    "matched": 50,
+    "landmark_shift_median": 30.56,
+    "landmark_shift_p95": 52.97,
+    "roi_mean_difference": 12.54,
+    "changed": 9802
+  }
+]

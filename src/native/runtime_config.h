@@ -4,7 +4,6 @@
 #include "camera_memory_model.h"
 #include "mouse_look_model.h"
 #include "profile_switch_model.h"
-#include "world_witness.h"
 
 #include <array>
 #include <cstdint>
@@ -23,7 +22,6 @@ struct RuntimeConfig
     ThirdPersonProfile third_person{};
     float shoulder_offset{0.8F}; // perpendicular offset magnitude for the shoulder cycle
     MouseLookSettings mouse{};
-    bool alt_cursor_toggle{false}; // optional preference; existing profiles keep hold-to-release
     CollisionSettings collision{};
 
     // Virtual zoom: the engine's own distance drives targeting reach, so we hold a fixed
@@ -92,7 +90,9 @@ struct RuntimeConfig
     float rig_radius{1074.0F};              // world units, camera distance from follow point
     float rig_elevation_deg{22.0F};         // v89 gimbal pitch: + = camera above pivot (view down), - = below (view up)
     float rig_yaw_deg{-45.0F};              // initial orbit azimuth (world XY)
-    float rig_elevation_min_deg{-55.0F};    // v89: soulslike pitch floor (look up)
+    float rig_elevation_min_deg{-12.0F};    // Upward orbit stop in degrees.
+    float rig_ground_aim_reach{3600.0F};
+    bool rig_projectile_aim{false};
     float rig_elevation_max_deg{48.0F};     // v89: soulslike pitch ceiling (look down, never top-down)
     float rig_lookup_floor{120.0F};         // v89: eye may descend this far below the follow plane (look-up dip)
     bool rig_mouse_orbit{true};
@@ -127,6 +127,7 @@ struct RuntimeConfig
     bool rig_reticle_lock{false};            // v88.2: pin the aim point to the ground plane (off: felt wrong)
     bool rig_hold_unfocused{true};           // v88.3: keep third person while the game is unfocused
     bool rig_reticle_follow{false};          // v88.4: reticle/cursor locked next to the player (off: felt wrong)
+    bool alt_cursor_toggle{true};
     bool rig_reticle_warp_cursor{true};      // v88.5: warp the OS cursor to the locked reticle
     bool rig_follow_player{true};            // v88.7: anchor the rig follow point to the player (anti-strafe-jitter)
     float rig_strafe_smooth{1.0F};           // v90: velocity dead-reckoning on the player anchor (1 = on, 0 = raw)
@@ -170,24 +171,7 @@ struct RuntimeConfig
     }
     std::uintptr_t culling_offset{0x40};
     float culling_distance{120.0F};
-
-    // WorldData witness (PoEformance workbench logic, 0.5.5 schema): the game's own
-    // camera block — eight frustum corners, six clipping planes and the
-    // world-to-screen matrix — lives in WorldData, which the pinned GameState chain
-    // already resolves (the rig camera hangs off the very same WorldData). Once per
-    // camera generation the runtime reads that block and runs the workbench's four
-    // invariants: unit plane normals, every corner on at least three planes, the
-    // followed point inside all six, and the corners landing on the NDC edges
-    // through the matrix. Read-only; a disagreement is the drift alarm — two
-    // descriptions of one camera no longer agreeing. Results go to the trace log
-    // and the Poe2TpcDbgCam export (out[44..49]).
-    bool witness_enabled{true};
-    std::uint32_t witness_chain_game_state_rva{0x45EF380}; // same pinned 0.5.5h global the rig uses
-    std::uintptr_t witness_worlddata_offset{0x368};        // InGameState -> WorldData
-    std::uintptr_t witness_corners_offset{0xAC};           // FrustumCorners: 8 x vec3, world units
-    std::uintptr_t witness_planes_offset{0x10C};           // FrustumPlanes: 6 x (unit inward normal + d)
-    std::uintptr_t witness_plane_stride{0x10};
-    std::uintptr_t witness_matrix_offset{0x1A0};           // W2SMatrix, column-major
+    bool remove_fog{false};
     float terrain_distance{19800.0F};
     float decoration_level{5.0F}; // launcher scenery preset, 0 = game, 5 = 15 extra tiles
     std::uint32_t swap_shoulder_key{0x73}; // F4

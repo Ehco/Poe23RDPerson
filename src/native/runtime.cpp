@@ -29,7 +29,6 @@
 #include "culling_model.h"
 #include "discovery_model.h"
 #include "telemetry_queue.h"
-#include "world_witness.h"
 #include "axis_hook.h"
 #include "camera_walk_line.h"
 #include "reticle_overlay.h"
@@ -300,10 +299,6 @@ RuntimeState g_state;
 bool g_config_valid{};
 wchar_t g_error_text[512]{};
 Win32MemoryAccess g_access;
-// WorldData witness: the last result (Poe2TpcDbgCam out[44..49]); the pump
-// re-runs the witness when the camera generation moves. Declared here because
-// run_world_witness (below) fills it.
-WitnessReport g_witness_report{};
 
 namespace
 {
@@ -324,7 +319,6 @@ bool view_row_alive(Win32MemoryAccess& acc, const void* cam)
 //   module+0x45EF380 -> GameState*; [gs+0x18] -> camera list; [csl-0x10] -> inner
 //   game state; [igs+0x368] -> WorldData*; camera = WorldData + 0xA0.
 // Reads are SEH-guarded through Win32MemoryAccess; any unreadable link fails closed.
-
 std::uintptr_t read_remote_ptr(std::uintptr_t address) noexcept
 {
     std::uintptr_t value = 0;
@@ -335,37 +329,25 @@ std::uintptr_t read_remote_ptr(std::uintptr_t address) noexcept
     return value;
 }
 
-// The chain's shared half: module+gs_rva -> GameState*; [gs+0x18] -> camera list;
-// [csl-0x10] -> inner game state; [igs+wd_offset] -> WorldData*. Used by the rig
-// camera (WorldData + rig_chain_camera_offset) and by the WorldData witness, which
-// reads the game's own frustum/matrix block off the very same WorldData.
-std::uintptr_t resolve_world_data(std::uint32_t gs_rva, std::uintptr_t wd_offset) noexcept
-{
-    const std::uintptr_t base = reinterpret_cast<std::uintptr_t>(GetModuleHandleW(nullptr));
-    if (base == 0)
-    {
-        return 0;
-    }
-    const std::uintptr_t gs = read_remote_ptr(base + gs_rva);
-    if (gs == 0) { return 0; }
-    const std::uintptr_t csl = read_remote_ptr(gs + 0x18);
-    if (csl == 0) { return 0; }
-    const std::uintptr_t igs = read_remote_ptr(csl - 0x10);
-    if (igs == 0) { return 0; }
-    return read_remote_ptr(igs + wd_offset);
-}
-
 void* resolve_rig_camera() noexcept
 {
     if (!g_config.rig_enabled || !g_config.rig_use_chain)
     {
         return nullptr;
     }
-    const std::uintptr_t wd = resolve_world_data(g_config.rig_chain_game_state_rva, 0x368);
-    if (wd == 0)
+    const std::uintptr_t base = reinterpret_cast<std::uintptr_t>(GetModuleHandleW(nullptr));
+    if (base == 0)
     {
         return nullptr;
     }
+    const std::uintptr_t gs = read_remote_ptr(base + g_config.rig_chain_game_state_rva);
+    if (gs == 0) { return nullptr; }
+    const std::uintptr_t csl = read_remote_ptr(gs + 0x18);
+    if (csl == 0) { return nullptr; }
+    const std::uintptr_t igs = read_remote_ptr(csl - 0x10);
+    if (igs == 0) { return nullptr; }
+    const std::uintptr_t wd = read_remote_ptr(igs + 0x368);
+    if (wd == 0) { return nullptr; }
     return reinterpret_cast<void*>(wd + g_config.rig_chain_camera_offset);
 }
 
@@ -464,71 +446,6 @@ bool rig_player_vel(float out[2]) noexcept
     if (col == 0) { return false; }
     return g_access.read(reinterpret_cast<const void*>(col + 0x2F8), 0, out, 2 * sizeof(float)) &&
         std::isfinite(out[0]) && std::isfinite(out[1]);
-}
-
-// The followed point for the witness: the rig's follow point (+0x3D8) when it
-// reads live, else the configured look-at target fields — the same liveness rule
-// rig_follow_pos uses (finite, non-zero), so title/login screens stay out.
-bool witness_player_pos(void* camera, float out[3]) noexcept
-{
-    if (rig_follow_pos(camera, out))
-    {
-        return true;
-    }
-    float tx{}, ty{}, tz{};
-    if (!g_access.read(camera, g_config.layout.offsets[field_target_x], &tx, sizeof(tx)) ||
-        !g_access.read(camera, g_config.layout.offsets[field_target_y], &ty, sizeof(ty)) ||
-        !g_access.read(camera, g_config.layout.offsets[field_target_z], &tz, sizeof(tz)))
-    {
-        return false;
-    }
-    const float mag = std::fabs(tx) + std::fabs(ty) + std::fabs(tz);
-    if (!std::isfinite(tx) || !std::isfinite(ty) || !std::isfinite(tz) || mag <= 1.0F)
-    {
-        return false;
-    }
-    out[0] = tx;
-    out[1] = ty;
-    out[2] = tz;
-    return true;
-}
-
-// WorldData witness (PoEformance workbench logic): read the game's own camera
-// block — eight frustum corners, six clipping planes, the world-to-screen matrix,
-// all rewritten every frame — through the pinned chain and run its four
-// invariants against the followed point. One contiguous read, once per camera
-// generation. The result lands in g_witness_report (Poe2TpcDbgCam out[44..49])
-// and one trace line; a disagreement is the drift alarm: the camera's two
-// descriptions no longer agreeing, which is what a drifted offset looks like
-// before any write misbehaves. Read-only; never writes, never faults out.
-void run_world_witness(void* camera) noexcept
-{
-    WorldWitnessLayout layout;
-    layout.corners = g_config.witness_corners_offset;
-    layout.planes = g_config.witness_planes_offset;
-    layout.plane_stride = g_config.witness_plane_stride;
-    layout.matrix = g_config.witness_matrix_offset;
-
-    float player[3]{};
-    const float* player_ptr = witness_player_pos(camera, player) ? player : nullptr;
-
-    const std::uintptr_t wd =
-        resolve_world_data(g_config.witness_chain_game_state_rva, g_config.witness_worlddata_offset);
-    g_witness_report =
-        world_witness_read(g_access, reinterpret_cast<void*>(wd), layout, player_ptr);
-
-    const WitnessReport& r = g_witness_report;
-    char line[384];
-    std::snprintf(line, sizeof(line),
-        "witness: %s unit_normals=%d corners_on_planes=%d player_inside=%d (tested=%d) "
-        "corners_at_edges=%d off_edge=%.6f view=(%.6f,%.6f,%.6f) depth=%.1f aspect=%.4f "
-        "margin=%.1f player=%s",
-        witness_verdict_name(r.verdict), r.unit_normals ? 1 : 0, r.corners_on_planes ? 1 : 0,
-        r.player_inside ? 1 : 0, r.player_tested ? 1 : 0, r.corners_at_edges ? 1 : 0, r.worst_off_edge,
-        r.view_direction[0], r.view_direction[1], r.view_direction[2], static_cast<double>(r.depth),
-        static_cast<double>(r.aspect), static_cast<double>(r.player_margin),
-        player_ptr != nullptr ? "follow" : "none");
-    poe2tpc_trace(line);
 }
 }
 HMODULE g_module{};
@@ -1114,8 +1031,7 @@ static bool project_world(float wx, float wy, float wz, float& fx, float& fy,
     const float vy = view[1] * wx + view[5] * wy + view[9] * wz + view[13];
     const float vz = view[2] * wx + view[6] * wy + view[10] * wz + view[14];
     if (!(vz > 1.0F)) { return false; }
-    const float kFov = 0.7853981634F; // engine projection fov (pi/4, refs=1 const)
-    const float f = 1.0F / std::tan(kFov * 0.5F);
+    const float f = 1.0F / gameplay_tan_half_fov;
     const float aspect = static_cast<float>(client_w) / static_cast<float>(client_h);
     const float ndc_x = (vx / vz) * f / aspect;
     const float ndc_y = (vy / vz) * f;
@@ -1188,7 +1104,8 @@ void tick_pump() noexcept
     // v44: hotkey edges are consumed once per tick. hotkey_pressed() keeps a
     // static previous-state per vk, so querying the same key twice in one tick
     // (hook branch + profile frame) starved the second reader of the edge.
-    const bool hot_toggle = hotkey_pressed(g_config.toggle_key);
+    const bool button_toggle = trainer_ui::take_view_switch();
+    const bool hot_toggle = hotkey_pressed(g_config.toggle_key) || button_toggle;
     if (hot_toggle) { g_dbg_last_toggle_edge = 1; }
     // v57: while the camera is unvalidated the tick returns before the profile
     // step, so a hotkey edge here would be dropped. Hold it as pending intent and
@@ -1513,7 +1430,8 @@ void tick_pump() noexcept
                     (g_game_window != nullptr && GetAncestor(fg37, GA_ROOTOWNER) == g_game_window);
                 mi.alt_held = (GetAsyncKeyState(VK_LMENU) & 0x8000) != 0;
                 mi.alt_toggle = g_config.alt_cursor_toggle;
-                mi.settings_open = trainer_ui::open() || cursor_over_trainer();
+                mi.alt_tab = (GetAsyncKeyState(VK_TAB) & 0x8000) != 0;
+                mi.panel_open = trainer_ui::open() || cursor_over_trainer();
                 const MouseLookDecision dec37 = g_mouse->step(mi);
                 if (void* const reg39 = camera_hook_slot_base(); reg39 != nullptr)
                 {
@@ -1938,33 +1856,6 @@ void tick_pump() noexcept
         g_cam_dead_ticks = 0;
     }
 
-    // WorldData witness (PoEformance workbench logic): once per camera generation,
-    // read the game's own frustum + W2S matrix block and run its four invariants
-    // against the follow point. Read-only; the result goes to the trace log and
-    // the dbg export. An unreadable block (WorldData dead between areas) retries
-    // at a bounded pace — once every 64 frames, at most 64 times — until the
-    // generation moves on.
-    if (g_config.witness_enabled)
-    {
-        static std::uint64_t witness_seen_generation = 0;
-        static std::uint64_t witness_attempts = 0;
-        static std::uint64_t witness_retry_frames = 0;
-        const bool witness_fresh = witness_seen_generation != g_camera_generation;
-        const bool witness_retry = g_witness_report.verdict == WitnessVerdict::unreadable &&
-                                   witness_attempts < 64 && ++witness_retry_frames >= 64;
-        if (witness_fresh || witness_retry)
-        {
-            if (witness_fresh)
-            {
-                witness_seen_generation = g_camera_generation;
-                witness_attempts = 0;
-                witness_retry_frames = 0;
-            }
-            ++witness_attempts;
-            run_world_witness(g_camera);
-        }
-    }
-
     // Hotkeys (game-thread polling; the game's own hotkeys are untouched).
     const bool toggle_down = hot_toggle;
     if (hot_shoulder)
@@ -1990,9 +1881,8 @@ void tick_pump() noexcept
     mouse_input.foreground = ours;
     mouse_input.alt_held = (GetAsyncKeyState(VK_LMENU) & 0x8000) != 0;
     mouse_input.alt_toggle = g_config.alt_cursor_toggle;
-    mouse_input.settings_open = trainer_ui::open() || cursor_over_trainer();
-    // panel_open stays false: no validated panel-flag field exists for this client build.
-    // The cursor-release affordance therefore relies on Left Alt. (Documented limit.)
+    mouse_input.alt_tab = (GetAsyncKeyState(VK_TAB) & 0x8000) != 0;
+    mouse_input.panel_open = trainer_ui::open() || cursor_over_trainer();
     if (mouse_input.control_enabled)
     {
         float yaw = 0.0F;
@@ -2051,13 +1941,7 @@ void tick_pump() noexcept
         project_player_screen(reticle_x, reticle_y, static_cast<float>(g_config.rig_reticle_off_x),
                               static_cast<float>(g_config.rig_reticle_off_y), width, height);
     }
-    POINT aim_cursor{decision.warp_screen_x, decision.warp_screen_y};
-    if (g_config.rig_enabled && client.right > 0 && client.bottom > 0)
-    {
-        // The game's Cursor Targeting option compensates for projectile height.
-        POINT point{reticle_pixel(reticle_x,client.right),reticle_pixel(reticle_y,client.bottom)};
-        if (ClientToScreen(g_game_window, &point)) { aim_cursor = point; }
-    }
+    AimPixelFraction ground_cursor{reticle_x, reticle_y};
     if (decision.arbitration == MouseLookArbitration::captured)
     {
         if (g_config.third_person.write_fields)
@@ -2080,23 +1964,6 @@ void tick_pump() noexcept
                     ++g_state.control_write_count;
                 }
                 g_state.game_state_writes_enabled = 1;
-            }
-        }
-        if (decision.warp_applied && mouse_input.control_enabled)
-        {
-            POINT current{};
-            if (GetCursorPos(&current))
-            {
-                // A first click can arrive at any point between pump ticks. Keep its
-                // hardware pick on the visible reticle even during a strafe or reversal.
-                cursor_vis_hook_set_pin(true, aim_cursor.x, aim_cursor.y);
-                if ((current.x != aim_cursor.x || current.y != aim_cursor.y) &&
-                    SetCursorPos(aim_cursor.x, aim_cursor.y) && !g_raw_mouse)
-                {
-                    // Absolute-position fallback resumes from the cursor's actual destination.
-                    g_last_mouse_pt = aim_cursor;
-                    g_have_mouse_pt = true;
-                }
             }
         }
     }
@@ -2159,6 +2026,7 @@ void tick_pump() noexcept
     float reference_eye[3]{};
     CameraFraming framing{};
     static ShoulderSpring shoulder_spring;
+    static GroundGrade ground_grade;
     bool publish_player = false;
     float aim_ahead = g_config.rig_target_ahead;
     float pivot_height = g_config.rig_orbit_height;
@@ -2689,8 +2557,27 @@ void tick_pump() noexcept
                     framing.rise = g_config.rig_target_up-pivot_height+g_rig_pitch_rise;
                     framing.floor_z = limit_z;
                     framing.reticle_y = reticle_y;
+                    framing.reticle_x = reticle_x;
+                    if (client.right > 0 && client.bottom > 0)
+                        framing.aspect = static_cast<float>(client.right)/static_cast<float>(client.bottom);
+                    // The native follow height tracks the floor. The actor's Z
+                    // can remain zero while its feet climb a raised platform.
+                    const float ground_height = follow_eng[2];
+                    framing.ground_z_offset = ground_height-smooth_player[2];
+                    framing.aim_reach = g_config.rig_ground_aim_reach;
+                    if (g_config.rig_projectile_aim && publish_player)
+                        framing.projectile_horizon_blend = std::clamp(
+                            (framing.aim_reach-default_ground_aim)/(longest_ground_aim-default_ground_aim),0.0F,1.0F);
+                    if (g_raw_valid)
+                    {
+                        ground_grade.sample(g_raw_px,g_raw_py,ground_height,reset_pose || new_camera);
+                        framing.uphill_grade = ground_grade.uphill(-std::cos(g_rig_yaw),-std::sin(g_rig_yaw));
+                    }
+                    else ground_grade = {};
                     float look_point[3]{};
                     g_upward_stop = frame_shoulder_view(smooth_eye,smooth_player,framing,look_point);
+                    if (g_config.rig_projectile_aim && publish_player)
+                        ground_cursor = projectile_ground_pick(smooth_eye,look_point,smooth_player,framing);
                     if (g_upward_stop && g_rig_elevation_target < g_rig_elevation)
                         g_rig_elevation_target = g_rig_elevation;
                     a[0] = smooth_eye[0] - follow_eng[0];
@@ -2793,11 +2680,31 @@ void tick_pump() noexcept
     reticle_set_style(static_cast<int>(g_config.rig_reticle_style), static_cast<int>(g_config.rig_reticle_colour));
     const bool panel_open = trainer_ui::open();
     const bool captured = decision.arbitration == MouseLookArbitration::captured;
+    POINT aim_cursor{decision.warp_screen_x, decision.warp_screen_y};
+    if (g_config.rig_enabled && client.right > 0 && client.bottom > 0)
+    {
+        POINT point{reticle_pixel(ground_cursor.x,client.right),reticle_pixel(ground_cursor.y,client.bottom)};
+        if (ClientToScreen(g_game_window, &point)) aim_cursor = point;
+    }
+    if (captured && decision.warp_applied && mouse_input.control_enabled)
+    {
+        POINT current{};
+        if (GetCursorPos(&current))
+        {
+            cursor_vis_hook_set_pin(true, aim_cursor.x, aim_cursor.y);
+            if ((current.x != aim_cursor.x || current.y != aim_cursor.y) &&
+                SetCursorPos(aim_cursor.x, aim_cursor.y) && !g_raw_mouse)
+            {
+                g_last_mouse_pt = aim_cursor;
+                g_have_mouse_pt = true;
+            }
+        }
+    }
     const bool hide_cursor = third_person && g_config.rig_enabled && ours && captured && !panel_open;
     cursor_frame.captured = hide_cursor && g_raw_mouse && g_config.rig_reticle_warp_cursor &&
         decision.warp_applied && GetForegroundWindow() == g_game_window;
     // Raw mouse deltas still drive orbit. Constrain the OS hit point continuously
-    // so clicks between two pump samples also use the pixel marked by the reticle.
+    // so clicks between pump samples use the current ground pick.
     if (cursor_frame.captured) confine_reticle_cursor(aim_cursor);
     else release_reticle_clip();
     cursor_vis_hook_set_mode(hide_cursor ? 1 : (panel_open || (ours && third_person) ? 2 : 0));
@@ -2805,7 +2712,7 @@ void tick_pump() noexcept
     cursor_vis_hook_set_pin(hide_cursor && decision.warp_applied, aim_cursor.x, aim_cursor.y);
     update_cursor_hidden(hide_cursor);
     set_engine_cursor_visible(!hide_cursor);
-    trainer_ui::tick(g_rig_yaw, g_rig_elevation, third_person);
+    trainer_ui::tick(g_rig_yaw,g_rig_elevation,third_person,framing.uphill_grade,framing.ground_z_offset);
     // v82 framing hook: shift the view-builder target forwards/up while third person owns the
     // camera. The eye is unchanged, so the character sits lower in frame exactly like the
     // reference third-person capture; the aim axis stays the reticle/cursor axis.
@@ -3480,34 +3387,5 @@ POE2TPC_API void __cdecl Poe2TpcDbgCam(unsigned long long* out) noexcept
                   (static_cast<unsigned long long>(upy_b) << 32);
         out[43] = static_cast<unsigned long long>(upz_b) |
                   (g_config.rig_roll_fix ? (1ULL << 32) : 0ULL);
-        // WorldData witness (PoEformance workbench invariants): out[44] = verdict |
-        // unit_normals<<8 | corners_on_planes<<9 | player_inside<<10 |
-        // corners_at_edges<<11 | player_tested<<12; out[45] = worst corner
-        // off-edge (double bits); out[46] = aspect bits | depth bits<<32;
-        // out[47] = view x | y<<32; out[48] = view z; out[49] = player margin
-        // bits. The remote buffer is 512 bytes (64 slots): this fits with room.
-        const WitnessReport& w = g_witness_report;
-        out[44] = static_cast<unsigned long long>(w.verdict) |
-                  (w.unit_normals ? 1ULL << 8 : 0ULL) |
-                  (w.corners_on_planes ? 1ULL << 9 : 0ULL) |
-                  (w.player_inside ? 1ULL << 10 : 0ULL) |
-                  (w.corners_at_edges ? 1ULL << 11 : 0ULL) |
-                  (w.player_tested ? 1ULL << 12 : 0ULL);
-        unsigned long long witness_off_bits = 0;
-        std::memcpy(&witness_off_bits, &w.worst_off_edge, sizeof(witness_off_bits));
-        out[45] = witness_off_bits;
-        unsigned int witness_aspect_bits = 0, witness_depth_bits = 0;
-        std::memcpy(&witness_aspect_bits, &w.aspect, sizeof(witness_aspect_bits));
-        std::memcpy(&witness_depth_bits, &w.depth, sizeof(witness_depth_bits));
-        out[46] = witness_aspect_bits | (static_cast<unsigned long long>(witness_depth_bits) << 32);
-        unsigned int witness_vx = 0, witness_vy = 0, witness_vz = 0;
-        std::memcpy(&witness_vx, &w.view_direction[0], sizeof(witness_vx));
-        std::memcpy(&witness_vy, &w.view_direction[1], sizeof(witness_vy));
-        std::memcpy(&witness_vz, &w.view_direction[2], sizeof(witness_vz));
-        out[47] = witness_vx | (static_cast<unsigned long long>(witness_vy) << 32);
-        out[48] = witness_vz;
-        unsigned int witness_margin_bits = 0;
-        std::memcpy(&witness_margin_bits, &w.player_margin, sizeof(witness_margin_bits));
-        out[49] = witness_margin_bits;
     }
 }

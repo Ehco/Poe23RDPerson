@@ -1,0 +1,59 @@
+{
+  "factory_views": [
+    [
+      "Right shoulder - standard",
+      "62.0",
+      "1021"
+    ],
+    [
+      "Left shoulder - standard",
+      "-62.0",
+      "1021"
+    ],
+    [
+      "Right shoulder - close",
+      "62.0",
+      "790"
+    ],
+    [
+      "Left shoulder - close",
+      "-62.0",
+      "790"
+    ],
+    [
+      "Right shoulder - wide",
+      "76.0",
+      "1430"
+    ],
+    [
+      "Left shoulder - wide",
+      "-76.0",
+      "1430"
+    ],
+    [
+      "Centered follow",
+      "0.0",
+      "1090"
+    ],
+    [
+      "Low cinematic",
+      "44.0",
+      "1250"
+    ],
+    [
+      "High exploration",
+      "38.0",
+      "1610"
+    ],
+    [
+      "Tactical overhead",
+      "0.0",
+      "1780"
+    ]
+  ],
+  "scenery_label": "+15 tiles",
+  "bind_before": "Swap shoulder key   F4",
+  "bind_after": "Swap shoulder key   F11",
+  "after_held_swap": "-62.0",
+  "after_second_swap": "62.0"
+}

@@ -1,0 +1,4372 @@
+[
+  {
+    "id": "HideoutCave",
+    "area": "Submerged Hideout",
+    "file": "metadata/environmentsettings/hideoutcave.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/1_1_4_1_The_Tidal_Passage.ogg",
+    "audio": "/Environment/EndGameWaterfallCave.env",
+    "cube": "Art/2DArt/Cubemaps/Dungeon_diffuse.dds"
+  },
+  {
+    "id": "HideoutShipgraveyard",
+    "area": "Shipwreck Hideout",
+    "file": "metadata/environmentsettings/hideoutcaveshipwreck.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/1_1_4_1_The_Tidal_Passage.ogg",
+    "audio": "/Environment/1_1_11_1.env",
+    "cube": "Art/2DArt/Cubemaps/Cave_diffuse.dds"
+  },
+  {
+    "id": "HideoutSpace",
+    "area": "Celestial Nebula Hideout",
+    "file": "metadata/environmentsettings/hideoutspace.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/ShapersRealm.ogg",
+    "audio": "/Environment/ShapersRealm.env",
+    "cube": "Art/2DArt/Cubemaps/TwilightStrand2_diffuse.dds"
+  },
+  {
+    "id": "HideoutArenaGraveyardTrio",
+    "area": "Entombed Hideout",
+    "file": "metadata/environmentsettings/hideoutarenagraveyardtrio.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/1_2_15_Felshire Ruins.ogg",
+    "audio": "/Environment/1_1_town.env",
+    "cube": "Art/2DArt/Cubemaps/1_1_1_diffuse.dds"
+  },
+  {
+    "id": "HideoutPillarsOfArun",
+    "area": "Towering Hideout",
+    "file": "metadata/environmentsettings/hideoutpillars.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/1_4_1.ogg",
+    "audio": "/Environment/EndGameTerraces.env",
+    "cube": "Art/2DArt/Cubemaps/TheStrand_diffuse.dds"
+  },
+  {
+    "id": "HideoutAtziriArena",
+    "area": "Corrupted Hideout",
+    "file": "metadata/environmentsettings/hideoutatziriboss1.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/Sacrifice_Ambient.ogg",
+    "audio": "/Environment/AtziriBoss3.env",
+    "cube": "Art/2DArt/Cubemaps/Dungeon_diffuse.dds"
+  },
+  {
+    "id": "HideoutInnocenceArena",
+    "area": "Innocent Hideout",
+    "file": "metadata/environmentsettings/hideoutinnocencearena.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/1-5-5-ChamberOfInnocence.ogg",
+    "audio": "/Environment/1_5_5.env",
+    "cube": "Art/2DArt/Cubemaps/vault_interior_diffuse.dds"
+  },
+  {
+    "id": "HideoutShaperArena",
+    "area": "Shaped Hideout",
+    "file": "metadata/environmentsettings/hideoutshaperarena.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/ShapersRealm.ogg",
+    "audio": "/Environment/ShapersRealm.env",
+    "cube": "Art/2DArt/Cubemaps/Edited_Battlefront_diffuse.dds"
+  },
+  {
+    "id": "HideoutKaomArena",
+    "area": "Furious Hideout",
+    "file": "metadata/environmentsettings/hideoutkaomarena1.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/1_4_4_1.ogg",
+    "audio": "/Environment/1_4_4_3_boss.env",
+    "cube": "Art/2DArt/Cubemaps/Edited_SunsetYellow_diffuse.dds"
+  },
+  {
+    "id": "HideoutDaressoArena",
+    "area": "Champion's Hideout",
+    "file": "metadata/environmentsettings/hideoutdaressoarena1.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/Resolve_Ambient.ogg",
+    "audio": "/Environment/1_4_5_2_bossarena.env",
+    "cube": "Art/2DArt/Cubemaps/Edited_SunsetYellow_diffuse.dds"
+  },
+  {
+    "id": "HideoutDominusArena",
+    "area": "Indomitable Hideout",
+    "file": "metadata/environmentsettings/hideoutdominusarena.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/Scepter_Top.ogg",
+    "audio": "/Environment/1_3_18_3.env",
+    "cube": "Art/2DArt/Cubemaps/Edited_Battlefront_diffuse.dds"
+  },
+  {
+    "id": "HideoutPietyArena",
+    "area": "Morbid Hideout",
+    "file": "metadata/environmentsettings/hideoutpietyarena.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/1-3-14-3.ogg",
+    "audio": "/Environment/1_3_14_1.env",
+    "cube": "Art/2DArt/Cubemaps/Oriath_NightLit_diffuse.dds"
+  },
+  {
+    "id": "HideoutLunarisSolarisArena",
+    "area": "Eclipsed Hideout",
+    "file": "metadata/environmentsettings/hideoutlunarissolarisarena.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/2-8-13.ogg",
+    "audio": "/Environment/1_3_5.env",
+    "cube": "Art/2DArt/Cubemaps/Edited_SunRiseDarkClouds_diffuse.dds"
+  },
+  {
+    "id": "HideoutKitavaArenaAct10",
+    "area": "Ravenous Hideout",
+    "file": "metadata/environmentsettings/hideoutkitavaarenaact10.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/1-5-3b-RuinedSquare.ogg",
+    "audio": "/Environment/SideTemple1.env",
+    "cube": "Art/2DArt/Cubemaps/Dungeon_diffuse.dds"
+  },
+  {
+    "id": "HideoutDoomguard",
+    "area": "Doomguard Hideout",
+    "file": "metadata/environmentsettings/hideoutdoomguard.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/1-5-8-CathedralRooftop.ogg",
+    "audio": "/Environment/1_4_4_1.env",
+    "cube": "Art/2DArt/Cubemaps/CathedralRoof_diffuse.dds"
+  },
+  {
+    "id": "HideoutSunspire",
+    "area": "Sunspire Hideout",
+    "file": "metadata/environmentsettings/hideoutsunspire.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/1-4-7-TheOriathPortal.ogg",
+    "audio": "/Environment/EndGameGrandmasters.env",
+    "cube": "Art/2DArt/Cubemaps/Beach_356_diffuse.dds"
+  },
+  {
+    "id": "HideoutDarkwood",
+    "area": "Darkwood Hideout",
+    "file": "metadata/environmentsettings/hideoutdarkwood.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/1_2_14_2_Waterfall_Cave_Level_2.ogg",
+    "audio": "/Environment/1_2_14_2.env",
+    "cube": "Art/2DArt/Cubemaps/ToxicCon_diffuse.dds"
+  },
+  {
+    "id": "HideoutArenaElder",
+    "area": "Void Hideout",
+    "file": "metadata/environmentsettings/hideoutarenaelder.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/p2-1-15.ogg",
+    "audio": "/Environment/anim_test.env",
+    "cube": "Art/2DArt/Cubemaps/Yugul_diffuse.dds"
+  },
+  {
+    "id": "HideoutChiyouSpring",
+    "area": "Chiyou Hideout",
+    "file": "metadata/environmentsettings/hideoutchiyou.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/1-4-7-TheOriathPortal.ogg",
+    "audio": "/Environment/EndGameGrandmasters.env",
+    "cube": "Art/2DArt/Cubemaps/Beach_356_diffuse.dds"
+  },
+  {
+    "id": "HideoutBlankAbyss",
+    "area": "Infinite Abyss Hideout",
+    "file": "metadata/environmentsettings/hideoutblankabyss.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/1-5-4b-TorchedCourts.ogg",
+    "audio": "/Environment/EndGameChurchFire.env",
+    "cube": "Art/2DArt/Cubemaps/Oriath_NightLit_diffuse.dds"
+  },
+  {
+    "id": "HideoutBlankCity",
+    "area": "Urban Sprawl Hideout",
+    "file": "metadata/environmentsettings/hideoutblankcity.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/1-5-4-TemplarCourts.ogg",
+    "audio": "/Environment/1_5_3.env",
+    "cube": "Art/2DArt/Cubemaps/Prison_diffuse.dds"
+  },
+  {
+    "id": "HideoutBlankClouds",
+    "area": "Boundless Skies Hideout",
+    "file": "metadata/environmentsettings/hideoutblankclouds.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/1-4-7-TheOriathPortal.ogg",
+    "audio": "/Environment/EndGameGrandmasters.env",
+    "cube": "Art/2DArt/Cubemaps/Beach_356_diffuse.dds"
+  },
+  {
+    "id": "HideoutBlankDesert",
+    "area": "Endless Sands Hideout",
+    "file": "metadata/environmentsettings/hideoutblankdesert.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/1_4_1.ogg",
+    "audio": "/Environment/EndGameTerraces.env",
+    "cube": "Art/2DArt/Cubemaps/BrightSkyboxTestSand_diffuse.dds"
+  },
+  {
+    "id": "HideoutBlankDirt",
+    "area": "Eternal Wasteland Hideout",
+    "file": "metadata/environmentsettings/hideoutblankdirt.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/1_2_2 _Old_Fields.ogg",
+    "audio": "/Environment/1_1_1.env",
+    "cube": "Art/2DArt/Cubemaps/Edited_CloudsWhitePretty2_diffuse.dds"
+  },
+  {
+    "id": "HideoutBlankGrass",
+    "area": "Vast Plains Hideout",
+    "file": "metadata/environmentsettings/hideoutblankgrass.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/1_2_1_The_Forest.ogg",
+    "audio": "/Environment/1_2_1.env",
+    "cube": "Art/2DArt/Cubemaps/monks_forest_1k_diffuse.dds"
+  },
+  {
+    "id": "HideoutBlankSea",
+    "area": "All at Sea Hideout",
+    "file": "metadata/environmentsettings/hideoutblanksea.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/p2-2-10.ogg",
+    "audio": "/Environment/1_3_5.env",
+    "cube": "Art/2DArt/Cubemaps/TheStrand_diffuse.dds"
+  },
+  {
+    "id": "HideoutBlankSnow",
+    "area": "Glacial Expanse Hideout",
+    "file": "metadata/environmentsettings/hideoutblanksnow.env",
+    "sky": "alpine",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/1_1_4_1_The_Tidal_Passage.ogg",
+    "audio": "/Environment/1_1_1.env",
+    "cube": "Art/2DArt/Cubemaps/Edited_SunRiseDarkClouds_diffuse.dds"
+  },
+  {
+    "id": "HideoutThaumaturgy",
+    "area": "Thaumaturgical Hideout",
+    "file": "metadata/environmentsettings/hideoutthaumatugy.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/ThaumaturgyHideout.ogg",
+    "audio": "/Environment/ThaumaturgyHideout.env",
+    "cube": "Art/2DArt/Cubemaps/Reliquary_diffuse.dds"
+  },
+  {
+    "id": "HideoutYaochi",
+    "area": "Yaochi Hideout",
+    "file": "metadata/environmentsettings/hideoutyaochi.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/1_2_14_2_Waterfall_Cave_Level_2.ogg",
+    "audio": "/Environment/1_2_14_2.env",
+    "cube": "Art/2DArt/Cubemaps/ToxicCon_diffuse.dds"
+  },
+  {
+    "id": "HideoutHumanoidPet",
+    "area": "Humanoid Pet Hideout",
+    "file": "metadata/environmentsettings/hideouthumanoidpet.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/1-4-7-TheOriathPortal.ogg",
+    "audio": "/Environment/EndGameGrandmasters.env",
+    "cube": "Art/2DArt/Cubemaps/Beach_356_diffuse.dds"
+  },
+  {
+    "id": "HideoutRitualLeague",
+    "area": "Ritualist's Hideout",
+    "file": "metadata/environmentsettings/hideoutritual.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/1_2_1_The_Forest.ogg",
+    "audio": "/Environment/1_3_5.env",
+    "cube": "Art/2DArt/Cubemaps/TomocoStudio_diffuse.dds"
+  },
+  {
+    "id": "HideoutArenaMaven",
+    "area": "Crucible Hideout",
+    "file": "metadata/environmentsettings/hideoutarenamaven.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/ColdRiver.ogg",
+    "audio": "/Environment/ColdRiver.env",
+    "cube": "Art/2DArt/Cubemaps/TomocoOrange_diffuse.dds"
+  },
+  {
+    "id": "HideoutHasina",
+    "area": "Tavern Hideout",
+    "file": "metadata/environmentsettings/hideouthasina.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/1_1_6_The_Rocky_Climb.ogg",
+    "audio": "/Environment/EndGameRockyClimb.env",
+    "cube": "Art/2DArt/Cubemaps/001BlueCave2_diffuse.dds"
+  },
+  {
+    "id": "HideoutAzuriteCave",
+    "area": "Azurite Cavern Hideout",
+    "file": "metadata/environmentsettings/hideoutazuritecave.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/DelveMine.ogg",
+    "audio": "/Environment/Delve.env",
+    "cube": "Art/2DArt/Cubemaps/hikers_cave_1k_diffuse.dds"
+  },
+  {
+    "id": "HideoutSynthesisHub",
+    "area": "Synthesis Hideout",
+    "file": "metadata/environmentsettings/hideoutsynthesishub.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/SynthesisNexus.ogg",
+    "audio": "/Environment/SynthesisNexus.env",
+    "cube": "Art/2DArt/Cubemaps/synthesis_diffuse.dds"
+  },
+  {
+    "id": "HideoutVeritaniaArena",
+    "area": "Redeemer's Hideout",
+    "file": "metadata/environmentsettings/hideoutveritaniaarena.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/VeritaniaArena.ogg",
+    "audio": "/Environment/EyrieArena.env",
+    "cube": "Art/2DArt/Cubemaps/Edited_HighCloudsSmall_diffuse.dds"
+  },
+  {
+    "id": "HideoutBlankBlack",
+    "area": "Black Void Hideout",
+    "file": "metadata/environmentsettings/hideoutblankblack.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/1-5-4-TemplarCourts.ogg",
+    "audio": "/Environment/1_5_3.env",
+    "cube": "Art/2DArt/Cubemaps/black_cube.dds"
+  },
+  {
+    "id": "HideoutTencentApocalypse",
+    "area": "Cataclysmic Hideout",
+    "file": "metadata/environmentsettings/hideoutmine.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/1_4_3.ogg",
+    "audio": "/Environment/1_4_3_1.env",
+    "cube": "Art/2DArt/Cubemaps/Prison_diffuse.dds"
+  },
+  {
+    "id": "HideoutOlrothArena",
+    "area": "Ancestral Hideout",
+    "file": "metadata/environmentsettings/hideoutolrotharena.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/ExpeditionLeague/OlrothBossArena.ogg",
+    "audio": "/Environment/OlrothBossArena.env",
+    "cube": "Art/2DArt/Cubemaps/SnowyMountain_diffuse.dds"
+  },
+  {
+    "id": "HideoutLight",
+    "area": "Timekeeper's Hideout",
+    "file": "metadata/environmentsettings/hideoutlight.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/Hideout/HideoutLightThemed/HideoutLight.ogg",
+    "audio": "/Environment/HideoutLightThemed.env",
+    "cube": "Art/2DArt/Cubemaps/Sunset_361_diffuse.dds"
+  },
+  {
+    "id": "HideoutDark",
+    "area": "Ghost-lit Graveyard Hideout",
+    "file": "metadata/environmentsettings/hideoutdark.env",
+    "sky": "night",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/BrambleFall.ogg",
+    "audio": "Audio/Sound Effects/Ambient/BrambleFall.ogg",
+    "cube": "Art/2DArt/Cubemaps/TomocoStudio_diffuse.dds"
+  },
+  {
+    "id": "HideoutArenaBlackStar_",
+    "area": "Polaric Hideout",
+    "file": "metadata/environmentsettings/hideoutarenablackstar.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/Microtransactions/PolaricHideoutMTX.ogg",
+    "audio": "event:/Environment/TheBlackStarArena.env",
+    "cube": "Art/2DArt/Cubemaps/PrimordialBoss2_Arena_diffuse.dds"
+  },
+  {
+    "id": "HideoutArenaInfiniteHunger",
+    "area": "Seething Hideout",
+    "file": "metadata/environmentsettings/hideoutarenainfinitehunger.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/ScarsOfTheAtlas/DoomBossArena.ogg",
+    "audio": "/Environment/DoomBossArena.env",
+    "cube": "Art/2DArt/Cubemaps/PrimordialBoss1_Arena_diffuse.dds"
+  },
+  {
+    "id": "HideoutCosmicAtlas",
+    "area": "Atlas Hideout",
+    "file": "metadata/environmentsettings/hideoutcosmicatlas.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/Microtransactions/PolaricHideoutMTX.ogg",
+    "audio": "event:/Environment/TheBlackStarArena.env",
+    "cube": "Art/2DArt/Cubemaps/studio_small_06_G5_singlelight charcoal_diffuse.dds"
+  },
+  {
+    "id": "HideoutArenaEaterOfWorlds",
+    "area": "Tangled Hideout",
+    "file": "metadata/environmentsettings/hideoutarenaeaterofworlds.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/ScarsOfTheAtlas/TheTangleArena.ogg",
+    "audio": "/Environment/TheTangleArena.env",
+    "cube": "Art/2DArt/Cubemaps/TomocoStudio_diffuse.dds"
+  },
+  {
+    "id": "HideoutArenaSearingExarch",
+    "area": "Searing Hideout",
+    "file": "metadata/environmentsettings/hideoutarenasearingexarch.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/ScarsOfTheAtlas/CleansingFireArena.ogg",
+    "audio": "/Environment/CleansingFireArena.env",
+    "cube": "Art/2DArt/Cubemaps/TomocoOrange_diffuse.dds"
+  },
+  {
+    "id": "HideoutExilecon23",
+    "area": "ExileCon 2023 Hideout",
+    "file": "metadata/environmentsettings/hideoutexilecon23_level2.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Woodland/MapWoodland",
+    "audio": "/Environment/Endgame/Maps/Woodland/Map_Woodland.env",
+    "cube": "Art/2DArt/Cubemaps/Sunny_forest_diffuse.dds"
+  },
+  {
+    "id": "HideoutBeaconOfSalvation",
+    "area": "Beacon of Salvation Hideout",
+    "file": "metadata/environmentsettings/hideoutbeaconofsalvation.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Hideouts/BeaconOfSalvation/Hideout_BeaconOfSalvation",
+    "audio": "/Environment/Hideouts/Hideout_BeaconOfSalvation.env",
+    "cube": "Art/2DArt/Cubemaps/Beaconv4_diffuse.dds"
+  },
+  {
+    "id": "HideoutCanopy",
+    "area": "Canopy Hideout",
+    "file": "metadata/environmentsettings/hideouts/hideoutcanopy.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Hideouts/Canopy/Hideout_Canopy",
+    "audio": "/Environment/Hideouts/Hideout_Canopy.env",
+    "cube": "Art/2DArt/Cubemaps/mpumalanga_veld_sunless_lowEV_diffuse.dds"
+  },
+  {
+    "id": "HideoutDreadnought",
+    "area": "The Dreadnought Hideout",
+    "file": "metadata/environmentsettings/hideouts/hideoutdreadnought.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Hideouts/TheDreadnought/Hideout_TheDreadnought",
+    "audio": "/Environment/Hideouts/Hideout_TheDreadnought.env",
+    "cube": "Art/2DArt/Cubemaps/G2-town_v4_diffuse.dds"
+  },
+  {
+    "id": "HideoutFelled",
+    "area": "Felled Hideout",
+    "file": "metadata/environmentsettings/hideoutfelledgrove.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act1/G1_4_Old_Forest",
+    "audio": "/Environment/4.0/Part1/Act1/G1_4_Old_Forest.env",
+    "cube": "Art/2DArt/Cubemaps/G1-4v4_diffuse.dds"
+  },
+  {
+    "id": "HideoutShrine",
+    "area": "Shrine Hideout",
+    "file": "metadata/environmentsettings/hideouts/hideoutshrine.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act2/G2_4_2_Keth",
+    "audio": "/Environment/4.0/Part1/Act2/G2_4_3_The_Keth_Sanctum.env",
+    "cube": "Art/2DArt/Cubemaps/studio_small_06_G2_singlelight_keth3_diffuse.dds"
+  },
+  {
+    "id": "HideoutLimestone",
+    "area": "Limestone Hideout",
+    "file": "metadata/environmentsettings/hideouts/hideoutlimestone.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act4/G4_3_2_Singing_Caverns",
+    "audio": "/Environment/4.0/Part1/Act4/G4_3_2_Singing_Caverns.env",
+    "cube": "Art/2DArt/Cubemaps/G4-3-2v4c_diffuse.dds"
+  },
+  {
+    "id": "HideoutCanal",
+    "area": "Canal Hideout",
+    "file": "metadata/environmentsettings/hideouts/hideoutcanal.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act3/G3_14_Sunken_Ruins_Past",
+    "audio": "/Environment/4.0/Part1/Act3/G3_14_Sunken_Ruins_Past.env",
+    "cube": "Art/2DArt/Cubemaps/G3-14v2_diffuse.dds"
+  },
+  {
+    "id": "HideoutMonolith",
+    "area": "Monolith Hideout",
+    "file": "metadata/environmentsettings/hideouts/monolith.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Hideouts/Monolith/Hideout_Monolith",
+    "audio": "/Environment/Hideouts/Hideout_Monolith.env",
+    "cube": "Art/2DArt/Cubemaps/G3-3v2_diffuse.dds"
+  },
+  {
+    "id": "HideoutTwisted",
+    "area": "Twisted Hideout",
+    "file": "metadata/environmentsettings/hideouts/hideouttwisted.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Hideouts/Twisted/Hideout_Twisted",
+    "audio": "/Environment/Hideouts/Hideout_Twisted.env",
+    "cube": "Art/2DArt/Cubemaps/Breachv2_diffuse.dds"
+  },
+  {
+    "id": "HideoutTranscendent",
+    "area": "Transcendent Hideout",
+    "file": "metadata/environmentsettings/hideouts/hideouttranscendent.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Hideouts/Transcendent/Hideout_Transcendent",
+    "audio": "/Environment/Hideouts/Hideout_Transcendent.env",
+    "cube": "Art/2DArt/Cubemaps/G3-17v5_diffuse.dds"
+  },
+  {
+    "id": "HideoutHourglass",
+    "area": "Hourglass Hideout",
+    "file": "metadata/environmentsettings/hideouts/hideouthourglass.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Hideouts/Hourglass/Hideout_Hourglass",
+    "audio": "/Environment/Hideouts/Hideout_Hourglass.env",
+    "cube": "Art/2DArt/Cubemaps/G2-13-4v1_diffuse.dds"
+  },
+  {
+    "id": "HideoutChaos",
+    "area": "Chaos Hideout",
+    "file": "metadata/environmentsettings/hideouts/hideoutchaos.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Hideouts/Chaos/Hideout_Chaos",
+    "audio": "/Environment/Hideouts/Hideout_Chaos.env",
+    "cube": "Art/2DArt/Cubemaps/G3-3v2_diffuse.dds"
+  },
+  {
+    "id": "HideoutSummit",
+    "area": "Plateau of the Gods Hideout",
+    "file": "metadata/environmentsettings/hideouts/hideoutsummit.env",
+    "sky": "alpine",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Hideouts/MtOlympus/Hideout_MtOlympus",
+    "audio": "/Environment/Hideouts/Hideout_MtOlympus.env",
+    "cube": "Art/2DArt/Cubemaps/G1-13-1v3_diffuse.dds"
+  },
+  {
+    "id": "HideoutRacetrack",
+    "area": "Vastiri Racecourse Hideout",
+    "file": "metadata/environmentsettings/hideoutracetrack.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Hideouts/VastiriRacecourse/Hideout_VastiriRacecourse",
+    "audio": "/Environment/Hideouts/Hideout_VastiriRacecourse.env",
+    "cube": "Art/2DArt/Cubemaps/sunflowers_1k_diffuse.dds"
+  },
+  {
+    "id": "HideoutShipwreck",
+    "area": "Kraken's Cove Hideout",
+    "file": "metadata/environmentsettings/hideouts/hideoutshipwreck.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Hideouts/Shipwreck/Hideout_Shipwreck",
+    "audio": "/Environment/Hideouts/Hideout_Shipwreck.env",
+    "cube": "Art/2DArt/Cubemaps/G3-3v2_diffuse.dds"
+  },
+  {
+    "id": "HideoutFarmlands",
+    "area": "Farmlands Hideout",
+    "file": "metadata/environmentsettings/gallows/1_11.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act1/G1_11_Hunting_Grounds",
+    "audio": "/Environment/4.0/Part1/Act1/G1_11_Hunting_Grounds.env",
+    "cube": "Art/2DArt/Cubemaps/G1-11v1_diffuse.dds"
+  },
+  {
+    "id": "HideoutPrison",
+    "area": "Prison Hideout",
+    "file": "metadata/environmentsettings/hideouts/hideoutprison.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Hideouts/Prison/Hideout_Prison",
+    "audio": "/Environment/Hideouts/Hideout_Prison.env",
+    "cube": "Art/2DArt/Cubemaps/G4-5-1v3a_diffuse.dds"
+  },
+  {
+    "id": "HideoutShoreline",
+    "area": "Shoreline Hideout",
+    "file": "metadata/environmentsettings/hideouts/hideoutshoreline.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Hideouts/Shoreline/Hideout_Shoreline",
+    "audio": "/Environment/Hideouts/Hideout_Shoreline.env",
+    "cube": "Art/2DArt/Cubemaps/G4-3-1v5_diffuse.dds"
+  },
+  {
+    "id": "HideoutArenaKulemak",
+    "area": "Black Cathedral Hideout",
+    "file": "metadata/environmentsettings/hideouts/hideoutarenakulemak.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Hideouts/BlackCathedral/Hideout_BlackCathedral",
+    "audio": "/Environment/Hideouts/Hideout_BlackCathedral.env",
+    "cube": "Art/2DArt/Cubemaps/abyssv8_diffuse.dds"
+  },
+  {
+    "id": "HideoutGrinding",
+    "area": "Grinding Hideout",
+    "file": "metadata/environmentsettings/hideouts/hideoutgrinding.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act5/G5_Town_Western_Watchtower",
+    "audio": "Audio/Environment/4.0/Part1/Act5/G5_Town_Western_Watchtower.env",
+    "cube": "Art/2DArt/Cubemaps/studio_small_06_G5_singlelight_water_desat2_diffuse.dds"
+  },
+  {
+    "id": "HideoutArcaneIsle",
+    "area": "Arcane Isle Hideout",
+    "file": "metadata/environmentsettings/hideouts/hideoutarcaneisle.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Hideouts/ArcaneIsle/Hideout_ArcaneIsle",
+    "audio": "/Environment/Hideouts/Hideout_ArcaneIsle.env",
+    "cube": "Art/2DArt/Cubemaps/G3-3v2_diffuse.dds"
+  },
+  {
+    "id": "HideoutSacrifice",
+    "area": "Sacrificial Apex Hideout",
+    "file": "metadata/environmentsettings/hideouts/hideoutsacrifice.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Hideouts/Sacrifice/Hideout_Sacrifice",
+    "audio": "Environment/Hideouts/Hideout_Sacrifice.env",
+    "cube": "Art/2DArt/Cubemaps/G3-14v2_diffuse.dds"
+  },
+  {
+    "id": "HideoutVerdant",
+    "area": "Overgrown Apex Hideout",
+    "file": "metadata/environmentsettings/hideouts/hideoutverdant.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Hideouts/Verdant/Hideout_Verdant",
+    "audio": "Environment/Hideouts/Hideout_Verdant.env",
+    "cube": "Art/2DArt/Cubemaps/G3-3v2_diffuse.dds"
+  },
+  {
+    "id": "HideoutBlankUrban",
+    "area": "Civic Square Hideout",
+    "file": "metadata/environmentsettings/hideouts/hideoutblankurban.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Hideouts/PlainHideouts/PlainUrban/Hideout_PlainUrban",
+    "audio": "/Environment/Hideouts/PlainHideouts/Hideout_PlainUrban.env",
+    "cube": "Art/2DArt/Cubemaps/G5-1v1_diffuse.dds"
+  },
+  {
+    "id": "HideoutBlankMountain",
+    "area": "Alpine Plateau Hideout",
+    "file": "metadata/environmentsettings/hideouts/hideoutblankmountain.env",
+    "sky": "alpine",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Hideouts/PlainHideouts/PlainSnow/Hideout_PlainSnow",
+    "audio": "/Environment/Hideouts/PlainHideouts/Hideout_PlainSnow.env",
+    "cube": "Art/2DArt/Cubemaps/summitv3_diffuse.dds"
+  },
+  {
+    "id": "HideoutBlankDesert2",
+    "area": "Vastiri Plains Hideout",
+    "file": "metadata/environmentsettings/hideouts/hideoutblankdesert2.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Hideouts/PlainHideouts/PlainDesert/Hideout_PlainDesert",
+    "audio": "/Environment/Hideouts/PlainHideouts/Hideout_PlainDesert.env",
+    "cube": "Art/2DArt/Cubemaps/G2-1v1_diffuse.dds"
+  },
+  {
+    "id": "HideoutBlankCrypt",
+    "area": "Mausoleum Hideout",
+    "file": "metadata/environmentsettings/hideouts/hideoutblankcrypt.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Hideouts/PlainHideouts/PlainCrypt/Hideout_PlainCrypt",
+    "audio": "/Environment/Hideouts/PlainHideouts/Hideout_PlainCrypt.env",
+    "cube": "Art/2DArt/Cubemaps/studio_small_06_G5_singlelight charcoalG1_10_diffuse.dds"
+  },
+  {
+    "id": "HideoutArenaIncursion",
+    "area": "Red Queen's Chambers Hideout",
+    "file": "metadata/environmentsettings/hideouts/hideoutarenaincursion.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Hideouts/AtziriArena/Hideout_AtziriArena",
+    "audio": "event:/Environment/Hideouts/Hideout_AtziriArena.env",
+    "cube": "Art/2DArt/Cubemaps/studio_small_06_G5_singlelight_diffuse.dds"
+  },
+  {
+    "id": "HideoutSunkenPalace",
+    "area": "Sunken Palace Hideout",
+    "file": "metadata/environmentsettings/hideouts/hideoutsunkenpalace.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act2/G2_2_Traitors_Passage",
+    "audio": "/Environment/4.0/Part1/Act2/G2_2_Traitors_Passage.env",
+    "cube": "Art/2DArt/Cubemaps/studio_small_06_G5_singlelight charcoal_diffuse.dds"
+  },
+  {
+    "id": "HideoutColossalTitan",
+    "area": "Titan Apex Hideout",
+    "file": "metadata/environmentsettings/hideouts/hideoutcolossaltitan.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Hideouts/ColossalTitan/Hideout_ColossalTitan",
+    "audio": "event:/Environment/Hideouts/Hideout_ColossalTitan.env",
+    "cube": "Art/2DArt/Cubemaps/rustbowlv1_diffuse.dds"
+  },
+  {
+    "id": "HideoutBlankJungle",
+    "area": "Jungle Clearing Hideout",
+    "file": "metadata/environmentsettings/hideouts/hideoutblankjungle.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Hideouts/PlainHideouts/PlainJungle/Hideout_PlainJungle",
+    "audio": "event:/Environment/Hideouts/PlainHideouts/Hideout_PlainJungle.env",
+    "cube": "Art/2DArt/Cubemaps/G3-3v2_diffuse.dds"
+  },
+  {
+    "id": "HideoutBlankVolcanicCave",
+    "area": "Volcanic Cave Hideout",
+    "file": "metadata/environmentsettings/hideouts/hideoutblankvolcaniccave.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Hideouts/PlainHideouts/PlainVolcano/Hideout_PlainVolcano",
+    "audio": "event:/Environment/Hideouts/PlainHideouts/Hideout_PlainVolcanicCave.env",
+    "cube": "Art/2DArt/Cubemaps/studio_small_06_G5_singlelight charcoal_diffuse.dds"
+  },
+  {
+    "id": "HideoutVampireManor",
+    "area": "Bloodreaver Manor Hideout",
+    "file": "metadata/environmentsettings/hideouts/hideoutvampiremanor.env",
+    "sky": "night",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Hideouts/VampireInterlude/Hideout_VampireInterlude",
+    "audio": "event:/Environment/Hideouts/Hideout_VampireInterlude_Outside.env",
+    "cube": "Art/2DArt/Cubemaps/studio_country_hall_1k_diffuse.dds"
+  },
+  {
+    "id": "HideoutRemidusMonastery_",
+    "area": "Saints End Monastery Hideout",
+    "file": "metadata/environmentsettings/hideouts/hideoutremidusmonastery.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Hideouts/Remidus/Hideout_Remidus",
+    "audio": "event:/Environment/Hideouts/Hideout_Remidus.env",
+    "cube": "Art/2DArt/Cubemaps/hideoutremidusv2_diffuse.dds"
+  },
+  {
+    "id": "HideoutBlankIce",
+    "area": "Frozen Lake Hideout",
+    "file": "metadata/environmentsettings/hideouts/hideoutblankice.env",
+    "sky": "alpine",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Hideouts/PlainHideouts/PlainIce/Hideout_PlainIce",
+    "audio": "/Environment/Hideouts/PlainHideouts/Hideout_PlainIce.env",
+    "cube": "Art/2DArt/Cubemaps/glacierv1_diffuse.dds"
+  },
+  {
+    "id": "HideoutBlankFire",
+    "area": "Wildfire Clearing Hideout",
+    "file": "metadata/environmentsettings/hideouts/hideoutblankfire.env",
+    "sky": "ash",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Hideouts/PlainHideouts/PlainFire/Hideout_PlainFire",
+    "audio": "/Environment/Hideouts/PlainHideouts/Hideout_PlainFire.env",
+    "cube": "Art/2DArt/Cubemaps/G1-13-1v4_diffuse.dds"
+  },
+  {
+    "id": "HideoutShip",
+    "area": "The Sovereign Hideout",
+    "file": "metadata/environmentsettings/hideouts/hideoutship.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Hideouts/Ship/Hideout_Ship",
+    "audio": "/Environment/Hideouts/Hideout_Ship.env",
+    "cube": "Art/2DArt/Cubemaps/G3-3v2_diffuse.dds"
+  },
+  {
+    "id": "HideoutMaze",
+    "area": "Labyrinth Hideout",
+    "file": "metadata/environmentsettings/hideouts/hideoutmaze.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Hideouts/Maze/Hideout_Maze",
+    "audio": "/Environment/Hideouts/Hideout_Maze.env",
+    "cube": "Art/2DArt/Cubemaps/Pinnaclev4_diffuse.dds"
+  },
+  {
+    "id": "HideoutDivine",
+    "area": "Apex of Divinity Hideout",
+    "file": "metadata/environmentsettings/hideouts/hideoutdivine.env",
+    "sky": "alpine",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Hideouts/Divinity/Hideout_Divinity",
+    "audio": "/Environment/Hideouts/HideoutDivinity.env",
+    "cube": "Art/2DArt/Cubemaps/G3-3v2_diffuse.dds"
+  },
+  {
+    "id": "HideoutExilecon2026",
+    "area": "Exilecon 2026 Hideout",
+    "file": "metadata/environmentsettings/hideouts/hideoutexilecon26_level1.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Hideouts/Exilecon2026/Level1/Hideout_Exilecon2026_Level1",
+    "audio": "/Environment/Hideouts/Exilecon2026/Hideout_Exilecon2026_Level1.env",
+    "cube": "Art/2DArt/Cubemaps/ehingen_hillside_02_1k copy_diffuse.dds"
+  },
+  {
+    "id": "MapHideoutFarmlands_Claimable",
+    "area": "Farmlands Hideout",
+    "file": "metadata/environmentsettings/gallows/1_11.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act1/G1_11_Hunting_Grounds",
+    "audio": "/Environment/4.0/Part1/Act1/G1_11_Hunting_Grounds.env",
+    "cube": "Art/2DArt/Cubemaps/G1-11v1_diffuse.dds"
+  },
+  {
+    "id": "MapHideoutPrison_Claimable",
+    "area": "Prison Hideout",
+    "file": "metadata/environmentsettings/hideouts/hideoutprison.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Hideouts/Prison/Hideout_Prison",
+    "audio": "/Environment/Hideouts/Hideout_Prison.env",
+    "cube": "Art/2DArt/Cubemaps/G4-5-1v3a_diffuse.dds"
+  },
+  {
+    "id": "MapHideoutShoreline_Claimable",
+    "area": "Shoreline Hideout",
+    "file": "metadata/environmentsettings/hideouts/hideoutshoreline.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Hideouts/Shoreline/Hideout_Shoreline",
+    "audio": "/Environment/Hideouts/Hideout_Shoreline.env",
+    "cube": "Art/2DArt/Cubemaps/G4-3-1v5_diffuse.dds"
+  },
+  {
+    "id": "MapHideoutFelled_Claimable",
+    "area": "Felled Hideout",
+    "file": "metadata/environmentsettings/hideoutfelledgrove.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act1/G1_4_Old_Forest",
+    "audio": "/Environment/4.0/Part1/Act1/G1_4_Old_Forest.env",
+    "cube": "Art/2DArt/Cubemaps/G1-4v4_diffuse.dds"
+  },
+  {
+    "id": "MapHideoutLimestone_Claimable",
+    "area": "Limestone Hideout",
+    "file": "metadata/environmentsettings/hideouts/hideoutlimestone.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act4/G4_3_2_Singing_Caverns",
+    "audio": "/Environment/4.0/Part1/Act4/G4_3_2_Singing_Caverns.env",
+    "cube": "Art/2DArt/Cubemaps/G4-3-2v4c_diffuse.dds"
+  },
+  {
+    "id": "MapHideoutShrine_Claimable",
+    "area": "Shrine Hideout",
+    "file": "metadata/environmentsettings/hideouts/hideoutshrine.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act2/G2_4_2_Keth",
+    "audio": "/Environment/4.0/Part1/Act2/G2_4_3_The_Keth_Sanctum.env",
+    "cube": "Art/2DArt/Cubemaps/studio_small_06_G2_singlelight_keth3_diffuse.dds"
+  },
+  {
+    "id": "MapHideoutCanal_Claimable",
+    "area": "Canal Hideout",
+    "file": "metadata/environmentsettings/hideouts/hideoutcanal.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act3/G3_14_Sunken_Ruins_Past",
+    "audio": "/Environment/4.0/Part1/Act3/G3_14_Sunken_Ruins_Past.env",
+    "cube": "Art/2DArt/Cubemaps/G3-14v2_diffuse.dds"
+  },
+  {
+    "id": "Design",
+    "area": "Gone Fishing",
+    "file": "metadata/environmentsettings/gallows/warzone_test.env",
+    "sky": "",
+    "terrain": false,
+    "amb": "",
+    "audio": "/Environment/4.0/Part1/Act1/G1_13_Ogham_Village.env",
+    "cube": "Art/2DArt/Cubemaps/g1_13_diffuse.dds"
+  },
+  {
+    "id": "Design_Lite",
+    "area": "Design (Lite)",
+    "file": "metadata/environmentsettings/designertest.env",
+    "sky": "",
+    "terrain": false,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act1/G1_2_Clearfell",
+    "audio": "/Environment/4.0/Part1/Act1/G1_2_Clearfell.env",
+    "cube": "Art/2DArt/Cubemaps/001SandMidday_diffuse.dds"
+  },
+  {
+    "id": "BlackTest",
+    "area": "All Black",
+    "file": "metadata/environmentsettings/allblack_test.env",
+    "sky": "",
+    "terrain": false,
+    "amb": "",
+    "audio": "",
+    "cube": "Art/2DArt/Cubemaps/G3-3v2_diffuse.dds"
+  },
+  {
+    "id": "Programming",
+    "area": "Programming World",
+    "file": "metadata/environmentsettings/designertest.env",
+    "sky": "",
+    "terrain": false,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act1/G1_2_Clearfell",
+    "audio": "/Environment/4.0/Part1/Act1/G1_2_Clearfell.env",
+    "cube": "Art/2DArt/Cubemaps/001SandMidday_diffuse.dds"
+  },
+  {
+    "id": "Programming_Lite",
+    "area": "Programming World (Lite)",
+    "file": "metadata/environmentsettings/designertest.env",
+    "sky": "",
+    "terrain": false,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act1/G1_2_Clearfell",
+    "audio": "/Environment/4.0/Part1/Act1/G1_2_Clearfell.env",
+    "cube": "Art/2DArt/Cubemaps/001SandMidday_diffuse.dds"
+  },
+  {
+    "id": "G_login",
+    "area": "Login Scene",
+    "file": "metadata/environmentsettings/gallows/1_0_login.env",
+    "sky": "",
+    "terrain": false,
+    "amb": "Audio/Sound Effects/Ambient/4.0/General/MainMenu/MenuAmbience",
+    "audio": "/Environment/4.0/Part1/Login.env",
+    "cube": "Art/2DArt/Cubemaps/loginv1_diffuse.dds"
+  },
+  {
+    "id": "G1_WorldMap",
+    "area": "Act 1",
+    "file": "metadata/environmentsettings/gallows/1_town_worldmap.env",
+    "sky": "",
+    "terrain": false,
+    "amb": "",
+    "audio": "event:/Environment/4.0/Part1/Waypoint.env",
+    "cube": "Art/2DArt/Cubemaps/ehingen_hillside_02_1k copy_diffuse.dds"
+  },
+  {
+    "id": "G2_WorldMap",
+    "area": "Act 2",
+    "file": "metadata/environmentsettings/gallows/2_town_worldmap.env",
+    "sky": "",
+    "terrain": false,
+    "amb": "",
+    "audio": "event:/Environment/4.0/Part1/Waypoint.env",
+    "cube": "Art/2DArt/Cubemaps/ehingen_hillside_02_1k copy_diffuse.dds"
+  },
+  {
+    "id": "G3_WorldMap",
+    "area": "Act 3",
+    "file": "metadata/environmentsettings/gallows/3_town_worldmap.env",
+    "sky": "",
+    "terrain": false,
+    "amb": "",
+    "audio": "event:/Environment/4.0/Part1/Waypoint.env",
+    "cube": "Art/2DArt/Cubemaps/G4-7v4a_diffuse.dds"
+  },
+  {
+    "id": "G4_WorldMap",
+    "area": "Act 4",
+    "file": "metadata/environmentsettings/gallows/4_town_worldmap.env",
+    "sky": "",
+    "terrain": false,
+    "amb": "",
+    "audio": "event:/Environment/4.0/Part1/Waypoint.env",
+    "cube": "Art/2DArt/Cubemaps/G4-7v4a_diffuse.dds"
+  },
+  {
+    "id": "G6_WorldMap",
+    "area": "Interlude",
+    "file": "metadata/environmentsettings/gallows/6_town_worldmap.env",
+    "sky": "",
+    "terrain": false,
+    "amb": "",
+    "audio": "event:/Environment/4.0/Part1/Waypoint.env",
+    "cube": "Art/2DArt/Cubemaps/G4-townv1_diffuse.dds"
+  },
+  {
+    "id": "TN_WorldMap",
+    "area": "Atlas",
+    "file": "metadata/environmentsettings/gallows/endgame_worldmap.env",
+    "sky": "",
+    "terrain": false,
+    "amb": "",
+    "audio": "/Environment/4.0/Part1/EndgameMap.env",
+    "cube": "Art/2DArt/Cubemaps/G4-7v4a_diffuse.dds"
+  },
+  {
+    "id": "G1_town",
+    "area": "Clearfell Encampment",
+    "file": "metadata/environmentsettings/gallows/1_town.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act1/G1_Town_Clearfell_Encampment",
+    "audio": "/Environment/4.0/Part1/Act1/G1_Town_Clearfell_Encampment.env",
+    "cube": "Art/2DArt/Cubemaps/G1-1v5_diffuse.dds"
+  },
+  {
+    "id": "G1_1",
+    "area": "The Riverbank",
+    "file": "metadata/environmentsettings/gallows/1_1.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act1/G1_1_Riverbank",
+    "audio": "/Environment/4.0/Part1/Act1/G1_1_Riverbank.env",
+    "cube": "Art/2DArt/Cubemaps/G1-1v5_diffuse.dds"
+  },
+  {
+    "id": "G1_2",
+    "area": "Clearfell",
+    "file": "metadata/environmentsettings/gallows/1_2.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act1/G1_2_Clearfell",
+    "audio": "/Environment/4.0/Part1/Act1/G1_2_Clearfell.env",
+    "cube": "Art/2DArt/Cubemaps/G1-2v2_diffuse.dds"
+  },
+  {
+    "id": "G1_3",
+    "area": "Mud Burrow",
+    "file": "metadata/environmentsettings/gallows/1_3.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act1/G1_3_Mud_Burrow",
+    "audio": "/Environment/4.0/Part1/Act1/G1_3_Mud_Burrow.env",
+    "cube": "Art/2DArt/Cubemaps/G1-3v6_diffuse.dds"
+  },
+  {
+    "id": "G1_4",
+    "area": "The Grelwood",
+    "file": "metadata/environmentsettings/gallows/1_4_linear.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act1/G1_4_Old_Forest",
+    "audio": "/Environment/4.0/Part1/Act1/G1_4_Old_Forest.env",
+    "cube": "Art/2DArt/Cubemaps/G1-4v4_diffuse.dds"
+  },
+  {
+    "id": "G1_5",
+    "area": "The Red Vale",
+    "file": "metadata/environmentsettings/gallows/1_5.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act1/G1_5_Red_Vale",
+    "audio": "/Environment/4.0/Part1/Act1/G1_5_Red_Vale_Before.env",
+    "cube": "Art/2DArt/Cubemaps/G1-5v5a_diffuse.dds"
+  },
+  {
+    "id": "G1_6",
+    "area": "The Grim Tangle",
+    "file": "metadata/environmentsettings/gallows/1_6.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act1/G1_6_Grim_Tangle",
+    "audio": "/Environment/4.0/Part1/Act1/G1_6_Grim_Tangle.env",
+    "cube": "Art/2DArt/Cubemaps/G1-6v2_diffuse.dds"
+  },
+  {
+    "id": "G1_7",
+    "area": "Cemetery of the Eternals",
+    "file": "metadata/environmentsettings/gallows/1_7.env",
+    "sky": "night",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act1/G1_7_1_Graveyard",
+    "audio": "/Environment/4.0/Part1/Act1/G1_7_1_Graveyard.env",
+    "cube": "Art/2DArt/Cubemaps/G1-7v2_diffuse.dds"
+  },
+  {
+    "id": "G1_8",
+    "area": "Mausoleum of the Praetor",
+    "file": "metadata/environmentsettings/gallows/1_8.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act1/G1_8_The_Mausoleum",
+    "audio": "/Environment/4.0/Part1/Act1/G1_8_The_Mausoleum.env",
+    "cube": "Art/2DArt/Cubemaps/studio_small_06_G5_singlelight charcoal_diffuse.dds"
+  },
+  {
+    "id": "G1_9",
+    "area": "Tomb of the Consort",
+    "file": "metadata/environmentsettings/gallows/1_9.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act1/G1_9_The_Tomb",
+    "audio": "/Environment/4.0/Part1/Act1/G1_9_The_Tomb.env",
+    "cube": "Art/2DArt/Cubemaps/studio_small_06_G5_singlelight charcoal_diffuse.dds"
+  },
+  {
+    "id": "G1_10",
+    "area": "Root Hollow",
+    "file": "metadata/environmentsettings/gallows/1_4a.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act1/G1_6_Grim_Tangle",
+    "audio": "/Environment/4.0/Part1/Act1/G1_6_Grim_Tangle.env",
+    "cube": "Art/2DArt/Cubemaps/G1-6v2_diffuse.dds"
+  },
+  {
+    "id": "G1_11",
+    "area": "Hunting Grounds",
+    "file": "metadata/environmentsettings/gallows/1_11.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act1/G1_11_Hunting_Grounds",
+    "audio": "/Environment/4.0/Part1/Act1/G1_11_Hunting_Grounds.env",
+    "cube": "Art/2DArt/Cubemaps/G1-11v1_diffuse.dds"
+  },
+  {
+    "id": "G1_12",
+    "area": "Freythorn",
+    "file": "metadata/environmentsettings/gallows/1_12.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act1/G1_12_The_Canopy",
+    "audio": "/Environment/4.0/Part1/Act1/G1_12_The_Canopy.env",
+    "cube": "Art/2DArt/Cubemaps/G3-3v3_diffuse.dds"
+  },
+  {
+    "id": "G1_13_1",
+    "area": "Ogham Farmlands",
+    "file": "metadata/environmentsettings/gallows/1_13_1.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act1/G1_13_1_The_Village_Road",
+    "audio": "/Environment/4.0/Part1/Act1/G1_13_1_The_Village_Road.env",
+    "cube": "Art/2DArt/Cubemaps/G1-13-1v3_diffuse.dds"
+  },
+  {
+    "id": "G1_13_2",
+    "area": "Ogham Village",
+    "file": "metadata/environmentsettings/gallows/1_13.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act1/G1_13_Ogham_Village",
+    "audio": "/Environment/4.0/Part1/Act1/G1_13_Ogham_Village.env",
+    "cube": "Art/2DArt/Cubemaps/G1-13-1v2_diffuse.dds"
+  },
+  {
+    "id": "G1_14",
+    "area": "The Manor Ramparts",
+    "file": "metadata/environmentsettings/gallows/1_14.env",
+    "sky": "night",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act1/G1_14_Courtyard",
+    "audio": "/Environment/4.0/Part1/Act1/G1_14_Courtyard.env",
+    "cube": "Art/2DArt/Cubemaps/G1-14v1_diffuse.dds"
+  },
+  {
+    "id": "G1_15",
+    "area": "Ogham Manor",
+    "file": "metadata/environmentsettings/gallows/1_15.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act1/G1_15_The_Iron_Manor",
+    "audio": "/Environment/4.0/Part1/Act1/G1_15_The_Iron_Manor.env",
+    "cube": "Art/2DArt/Cubemaps/G1-15v1_diffuse.dds"
+  },
+  {
+    "id": "G2_town",
+    "area": "The Ardura Caravan",
+    "file": "metadata/environmentsettings/gallows/2_town.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act2/G2_Town_The_Ardura_Caravan",
+    "audio": "/Environment/4.0/Part1/Act2/G2_Town_The_Ardura_Caravan.env",
+    "cube": "Art/2DArt/Cubemaps/G2-town_v6a_diffuse.dds"
+  },
+  {
+    "id": "G2_1",
+    "area": "Vastiri Outskirts",
+    "file": "metadata/environmentsettings/gallows/2_1.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act2/G2_1_Vastiri_Outskirts",
+    "audio": "/Environment/4.0/Part1/Act2/G2_1_Vastiri_Outskirts.env",
+    "cube": "Art/2DArt/Cubemaps/G2-1v1_diffuse.dds"
+  },
+  {
+    "id": "G2_2",
+    "area": "Traitor's Passage",
+    "file": "metadata/environmentsettings/gallows/2_2.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act2/G2_2_Traitors_Passage",
+    "audio": "/Environment/4.0/Part1/Act2/G2_2_Traitors_Passage.env",
+    "cube": "Art/2DArt/Cubemaps/studio_small_06_G5_singlelight charcoal_diffuse.dds"
+  },
+  {
+    "id": "G2_3",
+    "area": "The Halani Gates",
+    "file": "metadata/environmentsettings/gallows/2_3_ew.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act2/G2_3_The_Ancient_Gates_Upper",
+    "audio": "/Environment/4.0/Part1/Act2/G2_3_The_Ancient_Gates_Upper.env",
+    "cube": "Art/2DArt/Cubemaps/G2-3v2_diffuse.dds"
+  },
+  {
+    "id": "G2_3a",
+    "area": "The Halani Gates",
+    "file": "metadata/environmentsettings/gallows/2_3a.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act2/G2_3_The_Ancient_Gates_Upper",
+    "audio": "/Environment/4.0/Part1/Act2/G2_3_The_Ancient_Gates_Upper.env",
+    "cube": "Art/2DArt/Cubemaps/G2-3v2_diffuse.dds"
+  },
+  {
+    "id": "G2_3s",
+    "area": "The Halani Gates",
+    "file": "metadata/environmentsettings/gallows/2_3a.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act2/G2_3_The_Ancient_Gates_Upper",
+    "audio": "/Environment/4.0/Part1/Act2/G2_3_The_Ancient_Gates_Upper.env",
+    "cube": "Art/2DArt/Cubemaps/G2-3v2_diffuse.dds"
+  },
+  {
+    "id": "G2_4_1",
+    "area": "Keth",
+    "file": "metadata/environmentsettings/gallows/2_4_1_intro.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act2/G2_4_1_The_Lost_City_Of_Keth",
+    "audio": "/Environment/4.0/Part1/Act2/G2_4_1_The_Lost_City_Of_Keth.env",
+    "cube": "Art/2DArt/Cubemaps/G2-4v1_diffuse.dds"
+  },
+  {
+    "id": "G2_4_2",
+    "area": "The Lost City",
+    "file": "metadata/environmentsettings/gallows/2_4_1.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act2/G2_4_2_Keth",
+    "audio": "Audio/Environment/4.0/Part1/Act2/G2_4_2_Keth.env",
+    "cube": "Art/2DArt/Cubemaps/studio_small_06_G2_singlelight_keth3_diffuse.dds"
+  },
+  {
+    "id": "G2_4_3",
+    "area": "Buried Shrines",
+    "file": "metadata/environmentsettings/gallows/2_4_2.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act2/G2_4_2_Keth",
+    "audio": "/Environment/4.0/Part1/Act2/G2_4_3_The_Keth_Sanctum.env",
+    "cube": "Art/2DArt/Cubemaps/studio_small_06_G2_singlelight_keth3_diffuse.dds"
+  },
+  {
+    "id": "G2_5_1",
+    "area": "Mastodon Badlands",
+    "file": "metadata/environmentsettings/gallows/2_5.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act2/G2_5_1_The_Mastodon_Badlands",
+    "audio": "/Environment/4.0/Part1/Act2/G2_5_1_The_Mastodon_Badlands.env",
+    "cube": "Art/2DArt/Cubemaps/sunflowers_1k_G2_5_diffuse.dds"
+  },
+  {
+    "id": "G2_5_2",
+    "area": "The Bone Pits",
+    "file": "metadata/environmentsettings/gallows/2_5_2.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act2/G2_5_2_The_Bone_Pits",
+    "audio": "/Environment/4.0/Part1/Act2/G2_5_2_The_Bone_Pits.env",
+    "cube": "Art/2DArt/Cubemaps/mpumalanga_veld_sunless_diffuse.dds"
+  },
+  {
+    "id": "G2_6",
+    "area": "Valley of the Titans",
+    "file": "metadata/environmentsettings/gallows/2_6.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act2/G2_6_The_Valley_Of_Titans",
+    "audio": "/Environment/4.0/Part1/Act2/G2_6_The_Valley_Of_Titans.env",
+    "cube": "Art/2DArt/Cubemaps/ehingen_hillside_02_sunless_G2_6_diffuse.dds"
+  },
+  {
+    "id": "G2_7",
+    "area": "The Titan Grotto",
+    "file": "metadata/environmentsettings/gallows/2_7.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act2/G2_7_The_Titan_Grotto",
+    "audio": "/Environment/4.0/Part1/Act2/G2_7_The_Titan_Grotto.env",
+    "cube": "Art/2DArt/Cubemaps/G2-13-4v1_diffuse.dds"
+  },
+  {
+    "id": "G2_8",
+    "area": "Deshar",
+    "file": "metadata/environmentsettings/gallows/2_8.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act2/G2_8_The_Burial_Towers",
+    "audio": "/Environment/4.0/Part1/Act2/G2_8_The_Burial_Towers.env",
+    "cube": "Art/2DArt/Cubemaps/G2-8v1_diffuse.dds"
+  },
+  {
+    "id": "G2_9_1",
+    "area": "Path of Mourning",
+    "file": "metadata/environmentsettings/gallows/2_9_1.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act2/G2_9_1_Mourners_Path",
+    "audio": "/Environment/4.0/Part1/Act2/G2_9_1_Mourners_Path",
+    "cube": "Art/2DArt/Cubemaps/G2-9-1v5_diffuse.dds"
+  },
+  {
+    "id": "G2_9_2",
+    "area": "The Spires of Deshar",
+    "file": "metadata/environmentsettings/gallows/2_9_2.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act2/G2_9_2_The_Sacred_Spires",
+    "audio": "/Environment/4.0/Part1/Act2/G2_9_2_The_Sacred_Spires.env",
+    "cube": "Art/2DArt/Cubemaps/G2-9-1v5_diffuse.dds"
+  },
+  {
+    "id": "G2_10_1",
+    "area": "Mawdun Quarry",
+    "file": "metadata/environmentsettings/gallows/2_10_1.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act2/G2_10_1_The_Quarry",
+    "audio": "/Environment/4.0/Part1/Act2/G2_10_1_The_Quarry.env",
+    "cube": "Art/2DArt/Cubemaps/studio_small_06_G5_singlelight charcoal_diffuse.dds"
+  },
+  {
+    "id": "G2_10_2",
+    "area": "Mawdun Mine",
+    "file": "metadata/environmentsettings/gallows/2_10_2.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act2/G2_10_2_The_Foundry",
+    "audio": "/Environment/4.0/Part1/Act2/G2_10_2_The_Foundry.env",
+    "cube": "Art/2DArt/Cubemaps/studio_small_06_G5_singlelight charcoal_diffuse.dds"
+  },
+  {
+    "id": "G2_11",
+    "area": "The Dreadnought's Wake",
+    "file": "metadata/environmentsettings/gallows/2_11.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Oasis/MapOasis",
+    "audio": "/Environment/Endgame/Maps/Oasis/Map_Oasis.env",
+    "cube": "Art/2DArt/Cubemaps/G2-11v1_diffuse.dds"
+  },
+  {
+    "id": "G2_12",
+    "area": "Dreadnought",
+    "file": "metadata/environmentsettings/gallows/2_12_2.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act2/G2_12_1_The_Dreadnought",
+    "audio": "/Environment/4.0/Part1/Act2/G2_12_1_The_Dreadnought.env",
+    "cube": "Art/2DArt/Cubemaps/G2-town_v4_diffuse.dds"
+  },
+  {
+    "id": "G2_13",
+    "area": "Trial of the Sekhemas",
+    "file": "metadata/environmentsettings/gallows/2_13.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act2/G2_13_Trial_of_the_Sekhemas",
+    "audio": "/Environment/4.0/Part1/Act2/G2_13_Trial_of_the_Sekhemas.env",
+    "cube": "Art/2DArt/Cubemaps/G2-13-4v1_diffuse.dds"
+  },
+  {
+    "id": "Sanctum_1",
+    "area": "Trial of the Sekhemas",
+    "file": "metadata/environmentsettings/gallows/leagues/sanctum_floor1.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act2/Scatterers/G2_13_Trial_of_the_SekhemasSG",
+    "audio": "/Environment/4.0/Part1/Act2/G2_13_Trial_of_the_Sekhemas.env",
+    "cube": "Art/2DArt/Cubemaps/G2-13-4v1_diffuse.dds"
+  },
+  {
+    "id": "Sanctum_1_Foyer_1",
+    "area": "Trial of the Sekhemas",
+    "file": "metadata/environmentsettings/gallows/leagues/sanctum_floor1.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act2/Scatterers/G2_13_Trial_of_the_SekhemasSG",
+    "audio": "/Environment/4.0/Part1/Act2/G2_13_Trial_of_the_Sekhemas.env",
+    "cube": "Art/2DArt/Cubemaps/G2-13-4v1_diffuse.dds"
+  },
+  {
+    "id": "Sanctum_1_Foyer_2",
+    "area": "Trial of the Sekhemas",
+    "file": "metadata/environmentsettings/gallows/leagues/sanctum_floor1.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act2/Scatterers/G2_13_Trial_of_the_SekhemasSG",
+    "audio": "/Environment/4.0/Part1/Act2/G2_13_Trial_of_the_Sekhemas.env",
+    "cube": "Art/2DArt/Cubemaps/G2-13-4v1_diffuse.dds"
+  },
+  {
+    "id": "Sanctum_1_Foyer_3",
+    "area": "Trial of the Sekhemas",
+    "file": "metadata/environmentsettings/gallows/leagues/sanctum_floor1.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act2/Scatterers/G2_13_Trial_of_the_SekhemasSG",
+    "audio": "/Environment/4.0/Part1/Act2/G2_13_Trial_of_the_Sekhemas.env",
+    "cube": "Art/2DArt/Cubemaps/G2-13-4v1_diffuse.dds"
+  },
+  {
+    "id": "Sanctum_2",
+    "area": "Trial of the Sekhemas",
+    "file": "metadata/environmentsettings/gallows/leagues/sanctum_floor2.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act2/Scatterers/G2_13_Trial_of_the_SekhemasSG",
+    "audio": "/Environment/4.0/Part1/Act2/G2_13_Trial_of_the_Sekhemas.env",
+    "cube": "Art/2DArt/Cubemaps/G2-13-4v1_diffuse.dds"
+  },
+  {
+    "id": "Sanctum_2_Foyer_1",
+    "area": "Trial of the Sekhemas",
+    "file": "metadata/environmentsettings/gallows/leagues/sanctum_floor2.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act2/Scatterers/G2_13_Trial_of_the_SekhemasSG",
+    "audio": "/Environment/4.0/Part1/Act2/G2_13_Trial_of_the_Sekhemas.env",
+    "cube": "Art/2DArt/Cubemaps/G2-13-4v1_diffuse.dds"
+  },
+  {
+    "id": "Sanctum_2_Foyer_2",
+    "area": "Trial of the Sekhemas",
+    "file": "metadata/environmentsettings/gallows/leagues/sanctum_floor2.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act2/Scatterers/G2_13_Trial_of_the_SekhemasSG",
+    "audio": "/Environment/4.0/Part1/Act2/G2_13_Trial_of_the_Sekhemas.env",
+    "cube": "Art/2DArt/Cubemaps/G2-13-4v1_diffuse.dds"
+  },
+  {
+    "id": "Sanctum_2_Foyer_3",
+    "area": "Trial of the Sekhemas",
+    "file": "metadata/environmentsettings/gallows/leagues/sanctum_floor2.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act2/Scatterers/G2_13_Trial_of_the_SekhemasSG",
+    "audio": "/Environment/4.0/Part1/Act2/G2_13_Trial_of_the_Sekhemas.env",
+    "cube": "Art/2DArt/Cubemaps/G2-13-4v1_diffuse.dds"
+  },
+  {
+    "id": "Sanctum_3",
+    "area": "Trial of the Sekhemas",
+    "file": "metadata/environmentsettings/gallows/leagues/sanctum_floor3.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act2/Scatterers/G2_13_Trial_of_the_SekhemasSG",
+    "audio": "/Environment/4.0/Part1/Act2/G2_13_Trial_of_the_Sekhemas.env",
+    "cube": "Art/2DArt/Cubemaps/G2-13-4v1_diffuse.dds"
+  },
+  {
+    "id": "Sanctum_3_Foyer_1",
+    "area": "Trial of the Sekhemas",
+    "file": "metadata/environmentsettings/gallows/leagues/sanctum_floor3.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act2/Scatterers/G2_13_Trial_of_the_SekhemasSG",
+    "audio": "/Environment/4.0/Part1/Act2/G2_13_Trial_of_the_Sekhemas.env",
+    "cube": "Art/2DArt/Cubemaps/G2-13-4v1_diffuse.dds"
+  },
+  {
+    "id": "Sanctum_3_Foyer_2",
+    "area": "Trial of the Sekhemas",
+    "file": "metadata/environmentsettings/gallows/leagues/sanctum_floor3.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act2/Scatterers/G2_13_Trial_of_the_SekhemasSG",
+    "audio": "/Environment/4.0/Part1/Act2/G2_13_Trial_of_the_Sekhemas.env",
+    "cube": "Art/2DArt/Cubemaps/G2-13-4v1_diffuse.dds"
+  },
+  {
+    "id": "Sanctum_3_Foyer_3",
+    "area": "Trial of the Sekhemas",
+    "file": "metadata/environmentsettings/gallows/leagues/sanctum_floor3.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act2/Scatterers/G2_13_Trial_of_the_SekhemasSG",
+    "audio": "/Environment/4.0/Part1/Act2/G2_13_Trial_of_the_Sekhemas.env",
+    "cube": "Art/2DArt/Cubemaps/G2-13-4v1_diffuse.dds"
+  },
+  {
+    "id": "Sanctum_4",
+    "area": "Trial of the Sekhemas",
+    "file": "metadata/environmentsettings/gallows/leagues/sanctum_floor4.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Part1/Act2/G2_13_Trial_of_the_Sekhemas",
+    "audio": "/Environment/4.0/Part1/Act2/G2_13_Trial_of_the_Sekhemas.env",
+    "cube": "Art/2DArt/Cubemaps/G2-13-4v1_diffuse.dds"
+  },
+  {
+    "id": "Sanctum_4_Foyer_1",
+    "area": "Trial of the Sekhemas",
+    "file": "metadata/environmentsettings/gallows/leagues/sanctum_floor4.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Part1/Act2/G2_13_Trial_of_the_Sekhemas",
+    "audio": "/Environment/4.0/Part1/Act2/G2_13_Trial_of_the_Sekhemas.env",
+    "cube": "Art/2DArt/Cubemaps/G2-13-4v1_diffuse.dds"
+  },
+  {
+    "id": "Sanctum_4_Foyer_2",
+    "area": "Trial of the Sekhemas",
+    "file": "metadata/environmentsettings/gallows/leagues/sanctum_floor4.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Part1/Act2/G2_13_Trial_of_the_Sekhemas",
+    "audio": "/Environment/4.0/Part1/Act2/G2_13_Trial_of_the_Sekhemas.env",
+    "cube": "Art/2DArt/Cubemaps/G2-13-4v1_diffuse.dds"
+  },
+  {
+    "id": "Sanctum_4_Foyer_3",
+    "area": "Trial of the Sekhemas",
+    "file": "metadata/environmentsettings/gallows/leagues/sanctum_floor4.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Part1/Act2/G2_13_Trial_of_the_Sekhemas",
+    "audio": "/Environment/4.0/Part1/Act2/G2_13_Trial_of_the_Sekhemas.env",
+    "cube": "Art/2DArt/Cubemaps/G2-13-4v1_diffuse.dds"
+  },
+  {
+    "id": "G3_town",
+    "area": "Ziggurat Encampment",
+    "file": "metadata/environmentsettings/gallows/3_town.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act3/G3_Town_The_Ziggurat_Encampment",
+    "audio": "Audio/Environment/4.0/Part1/Act3/G3_Town_The_Ziggurat_Encampment.env",
+    "cube": "Art/2DArt/Cubemaps/G3-3v2_diffuse.dds"
+  },
+  {
+    "id": "G3_1",
+    "area": "Sandswept Marsh",
+    "file": "metadata/environmentsettings/gallows/3_1.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act3/G3_1_Sandswept_Marsh",
+    "audio": "/Environment/4.0/Part1/Act3/G3_1_Sandswept_Marsh.env",
+    "cube": "Art/2DArt/Cubemaps/G3-1v3a_diffuse.dds"
+  },
+  {
+    "id": "G3_2_1",
+    "area": "Infested Barrens",
+    "file": "metadata/environmentsettings/gallows/3_2_1.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act3/G3_2_1_Jungle_Outskirts",
+    "audio": "Audio/Environment/4.0/Part1/Act3/G3_2_1_Jungle_Outskirts.env",
+    "cube": "Art/2DArt/Cubemaps/G3-2-1v2_diffuse.dds"
+  },
+  {
+    "id": "G3_2_2",
+    "area": "The Matlan Waterways",
+    "file": "metadata/environmentsettings/gallows/3_2_2.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act3/G3_2_2_The_Waterways",
+    "audio": "Audio/Environment/4.0/Part1/Act3/G3_2_2_The_Waterways.env",
+    "cube": "Art/2DArt/Cubemaps/G3-2-2v2_diffuse.dds"
+  },
+  {
+    "id": "G3_3",
+    "area": "Jungle Ruins",
+    "file": "metadata/environmentsettings/gallows/3_3.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act3/G3_3_Jungle_Depths",
+    "audio": "Audio/Environment/4.0/Part1/Act3/G3_3_Jungle_Depths.env",
+    "cube": "Art/2DArt/Cubemaps/G3-3v2_diffuse.dds"
+  },
+  {
+    "id": "G3_4",
+    "area": "The Venom Crypts",
+    "file": "metadata/environmentsettings/gallows/3_4.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act3/G3_4_Snake_Pit",
+    "audio": "Audio/Environment/4.0/Part1/Act3/G3_4_Snake_Pit.env",
+    "cube": "Art/2DArt/Cubemaps/G3-4v1_diffuse.dds"
+  },
+  {
+    "id": "G3_5",
+    "area": "Chimeral Wetlands",
+    "file": "metadata/environmentsettings/gallows/3_5.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act3/G3_5_Chimeral_Wetlands",
+    "audio": "Audio/Environment/4.0/Part1/Act3/G3_5_Chimeral_Wetlands.env",
+    "cube": "Art/2DArt/Cubemaps/G3-5v4_diffuse.dds"
+  },
+  {
+    "id": "G3_6_1",
+    "area": "Jiquani's Machinarium",
+    "file": "metadata/environmentsettings/gallows/3_6_1.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act3/G3_6_1_The_Upper_Machinarium",
+    "audio": "Audio/Environment/4.0/Part1/Act3/G3_6_1_The_Upper_Machinarium.env",
+    "cube": "Art/2DArt/Cubemaps/G3-6-1v3_diffuse.dds"
+  },
+  {
+    "id": "G3_6_2",
+    "area": "Jiquani's Sanctum",
+    "file": "metadata/environmentsettings/gallows/3_6_2.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act3/G3_6_2_The_Lower_Machinarium",
+    "audio": "Audio/Environment/4.0/Part1/Act3/G3_6_2_The_Lower_Machinarium.env",
+    "cube": "Art/2DArt/Cubemaps/G3-6-1v3_diffuse.dds"
+  },
+  {
+    "id": "G3_7",
+    "area": "The Azak Bog",
+    "file": "metadata/environmentsettings/gallows/3_7.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act3/G3_7_Carvers_Bog",
+    "audio": "Audio/Environment/4.0/Part1/Act3/G3_7_Carvers_Bog.env",
+    "cube": "Art/2DArt/Cubemaps/G3-7v4_diffuse.dds"
+  },
+  {
+    "id": "G3_8",
+    "area": "The Drowned City",
+    "file": "metadata/environmentsettings/gallows/3_8.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act3/G3_8_Sunken_Ruins",
+    "audio": "Audio/Environment/4.0/Part1/Act3/G3_8_Sunken_Ruins.env",
+    "cube": "Art/2DArt/Cubemaps/G3-8v1_diffuse.dds"
+  },
+  {
+    "id": "G3_9",
+    "area": "The Molten Vault",
+    "file": "metadata/environmentsettings/gallows/3_9.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act3/G3_9_Treasure_Vault",
+    "audio": "Audio/Environment/4.0/Part1/Act3/G3_9_Treasure_Vault.env",
+    "cube": "Art/2DArt/Cubemaps/G3-9v1_diffuse.dds"
+  },
+  {
+    "id": "G3_10",
+    "area": "The Trial of Chaos",
+    "file": "metadata/environmentsettings/gallows/3_10.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act3/G3_10_Temple_Of_The_Chaos_God",
+    "audio": "/Environment/4.0/Part1/Act3/G3_10_Temple_Of_The_Chaos_God_Outside.env",
+    "cube": "Art/2DArt/Cubemaps/G3-3v2_diffuse.dds"
+  },
+  {
+    "id": "G3_10_Airlock",
+    "area": "The Temple of Chaos",
+    "file": "metadata/environmentsettings/gallows/3_10.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act3/G3_10_Temple_Of_The_Chaos_God",
+    "audio": "/Environment/4.0/Part1/Act3/G3_10_Temple_Of_The_Chaos_God_Outside.env",
+    "cube": "Art/2DArt/Cubemaps/G3-3v2_diffuse.dds"
+  },
+  {
+    "id": "G3_11",
+    "area": "Apex of Filth",
+    "file": "metadata/environmentsettings/gallows/3_11.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act3/G3_11_Aggorat",
+    "audio": "Audio/Environment/4.0/Part1/Act3/G3_11_Aggorat.env",
+    "cube": "Art/2DArt/Cubemaps/G3-11v1_diffuse.dds"
+  },
+  {
+    "id": "G3_12",
+    "area": "Temple of Kopec",
+    "file": "metadata/environmentsettings/gallows/3_12.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act3/G3_12_The_Ziggurat",
+    "audio": "Audio/Environment/4.0/Part1/Act3/G3_12_The_Ziggurat.env",
+    "cube": "Art/2DArt/Cubemaps/G3_12v3_diffuse.dds"
+  },
+  {
+    "id": "G3_14",
+    "area": "Utzaal",
+    "file": "metadata/environmentsettings/gallows/3_14.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act3/G3_14_Sunken_Ruins_Past",
+    "audio": "/Environment/4.0/Part1/Act3/G3_14_Sunken_Ruins_Past.env",
+    "cube": "Art/2DArt/Cubemaps/G3-14v2_diffuse.dds"
+  },
+  {
+    "id": "G3_15",
+    "area": "Library of Kamasa",
+    "file": "metadata/environmentsettings/gallows/3_15.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act3/G3_15_Treasure_Vault_Past",
+    "audio": "Audio/Environment/4.0/Part1/Act3/G3_15_Treasure_Vault_Past.env",
+    "cube": "Art/2DArt/Cubemaps/G3-15v2_diffuse.dds"
+  },
+  {
+    "id": "G3_16",
+    "area": "Aggorat",
+    "file": "metadata/environmentsettings/gallows/3_16.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act3/G3_16_Aggorat_Past",
+    "audio": "Audio/Environment/4.0/Part1/Act3/G3_16_Aggorat_Past.env",
+    "cube": "Art/2DArt/Cubemaps/G3-14v2_diffuse.dds"
+  },
+  {
+    "id": "G3_17",
+    "area": "The Black Chambers",
+    "file": "metadata/environmentsettings/gallows/3_17.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act3/G3_17_Doryani's_Sanctium",
+    "audio": "Audio/Environment/4.0/Part1/Act3/G3_17_Doryani's_Sanctum.env",
+    "cube": "Art/2DArt/Cubemaps/G3-17v5_diffuse.dds"
+  },
+  {
+    "id": "G4_town",
+    "area": "Kingsmarch",
+    "file": "metadata/environmentsettings/gallows/4_town.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act4/G4_Town_Kingsmarch",
+    "audio": "Audio/Environment/4.0/Part1/Act4/G4_Town_Kingsmarch.env",
+    "cube": "Art/2DArt/Cubemaps/G3-3v2_diffuse.dds"
+  },
+  {
+    "id": "G4_ship",
+    "area": "[DNT] Ship",
+    "file": "metadata/environmentsettings/gallows/4_town.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act4/G4_Town_Kingsmarch",
+    "audio": "Audio/Environment/4.0/Part1/Act4/G4_Town_Kingsmarch.env",
+    "cube": "Art/2DArt/Cubemaps/G3-3v2_diffuse.dds"
+  },
+  {
+    "id": "G4_1_1",
+    "area": "Isle of Kin",
+    "file": "metadata/environmentsettings/gallows/4_1_1.env",
+    "sky": "ash",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act4/G4_1_1_Isle_Of_Kin",
+    "audio": "/Environment/4.0/Part1/Act4/G4_1_1_Isle_Of_Kin.env",
+    "cube": "Art/2DArt/Cubemaps/G4-1v4_diffuse.dds"
+  },
+  {
+    "id": "G4_1_2",
+    "area": "Volcanic Warrens",
+    "file": "metadata/environmentsettings/gallows/4_1_2.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act4/G4_1_2_Volcanic_Warrens",
+    "audio": "/Environment/4.0/Part1/Act4/G4_1_2_Volcanic_Warrens.env",
+    "cube": "Art/2DArt/Cubemaps/studio_small_06_G5_singlelight charcoal_diffuse.dds"
+  },
+  {
+    "id": "G4_2_1",
+    "area": "Kedge Bay",
+    "file": "metadata/environmentsettings/gallows/4_2_1.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act4/G4_2_1_Kedge_Bay",
+    "audio": "/Environment/4.0/Part1/Act4/G4_2_1_Kedge_Bay.env",
+    "cube": "Art/2DArt/Cubemaps/G4-2-2v1_diffuse.dds"
+  },
+  {
+    "id": "G4_2_2",
+    "area": "Journey's End",
+    "file": "metadata/environmentsettings/gallows/4_2_2.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act4/G4_2_2_Journeys_End",
+    "audio": "Audio/Environment/4.0/Part1/Act4/G4_2_2_Journeys_End.env",
+    "cube": "Art/2DArt/Cubemaps/G4-2-2v2_diffuse.dds"
+  },
+  {
+    "id": "G4_3_1",
+    "area": "Whakapanu Island",
+    "file": "metadata/environmentsettings/gallows/4_3_1.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Part1/Act4/G4_3_1_Tropical_Island",
+    "audio": "Audio/Environment/4.0/Part1/Act4/G4_3_1_Tropical_Island.env",
+    "cube": "Art/2DArt/Cubemaps/G4-3-1v5_diffuse.dds"
+  },
+  {
+    "id": "G4_3_2",
+    "area": "Singing Caverns",
+    "file": "metadata/environmentsettings/gallows/4_3_2.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act4/G4_3_2_Singing_Caverns",
+    "audio": "/Environment/4.0/Part1/Act4/G4_3_2_Singing_Caverns.env",
+    "cube": "Art/2DArt/Cubemaps/G4-3-2v4c_diffuse.dds"
+  },
+  {
+    "id": "G4_4_1",
+    "area": "Eye of Hinekora",
+    "file": "metadata/environmentsettings/gallows/4_4_1.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act4/G4_4_1_Hinekora's_Passage",
+    "audio": "/Environment/4.0/Part1/Act4/G4_4_1_Hinekora's_Passage_Main.env",
+    "cube": "Art/2DArt/Cubemaps/G4-4-1-1v3_diffuse.dds"
+  },
+  {
+    "id": "G4_4_2",
+    "area": "Halls of the Dead",
+    "file": "metadata/environmentsettings/gallows/4_4_2.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act4/G4_4_2_Halls_Of_The_Dead",
+    "audio": "/Environment/4.0/Part1/Act4/G4_4_2_Halls_Of_The_Dead.env",
+    "cube": "Art/2DArt/Cubemaps/G4-4-1-1v3_diffuse.dds"
+  },
+  {
+    "id": "G4_4_3",
+    "area": "Trial of the Ancestors",
+    "file": "metadata/environmentsettings/gallows/4_4_3.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act4/G4_4_3_Ascendancy_Arena",
+    "audio": "Audio/Environment/4.0/Part1/Act4/G4_4_3_Ascendancy_Arena.env",
+    "cube": "Art/2DArt/Cubemaps/G4-4-3v3_diffuse.dds"
+  },
+  {
+    "id": "G4_5_1",
+    "area": "Abandoned Prison",
+    "file": "metadata/environmentsettings/gallows/4_5_1.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act4/G4_5_1_Izaro's_Prison",
+    "audio": "Audio/Environment/4.0/Part1/Act4/G4_5_1_Izaro's_Prison_Inside.env",
+    "cube": "Art/2DArt/Cubemaps/G4-5-1v3a_diffuse.dds"
+  },
+  {
+    "id": "G4_5_2",
+    "area": "Solitary Confinement",
+    "file": "metadata/environmentsettings/gallows/4_5_2.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act4/G4_5_2_Solitary_Confinement",
+    "audio": "/Environment/4.0/Part1/Act4/G4_5_2_Solitary_Confinement.env",
+    "cube": "Art/2DArt/Cubemaps/studio_small_06_G5_singlelight charcoal_diffuse.dds"
+  },
+  {
+    "id": "G4_6",
+    "area": "[DNT-UNUSED] Vahi Loa",
+    "file": "metadata/environmentsettings/gallows/4_6.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act4/G4_6_Vahi_Loa",
+    "audio": "Audio/Environment/4.0/Part1/Act4/G4_6_Vahi_Loa.env",
+    "cube": "Art/2DArt/Cubemaps/G4-6v10_diffuse.dds"
+  },
+  {
+    "id": "G4_7",
+    "area": "Shrike Island",
+    "file": "metadata/environmentsettings/gallows/4_7.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Part1/Act4/G4_7_Shrike_Island",
+    "audio": "Audio/Environment/4.0/Part1/Act4/G4_7_Shrike_Island.env",
+    "cube": "Art/2DArt/Cubemaps/G4-7v6_diffuse.dds"
+  },
+  {
+    "id": "G4_8a",
+    "area": "Arastas",
+    "file": "metadata/environmentsettings/gallows/4_8a.env",
+    "sky": "night",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act4/G4_8A_Enclave_Of_The_Twilight_Order",
+    "audio": "Audio/Environment/4.0/Part1/Act4/G4_8A_Enclave_Of_The_Twilight_Order.env",
+    "cube": "Art/2DArt/Cubemaps/G4-8v1_diffuse.dds"
+  },
+  {
+    "id": "G4_8b",
+    "area": "Arastas",
+    "file": "metadata/environmentsettings/gallows/4_8b.env",
+    "sky": "night",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Part1/Act4/G4_8B_Enclave_Of_The_Twilight_Order_Hostile",
+    "audio": "/Environment/4.0/Part1/Act4/G4_8B_Enclave_Of_The_Twilight_Order_Hostile.env",
+    "cube": "Art/2DArt/Cubemaps/G4-8v1_diffuse.dds"
+  },
+  {
+    "id": "G4_9_",
+    "area": "Isle of Decay",
+    "file": "metadata/environmentsettings/gallows/4_9_1.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act4/G4_9_1_Isle_Of_Decay",
+    "audio": "/Environment/4.0/Part1/Act4/G4_9_1_Isle_Of_Decay.env",
+    "cube": "Art/2DArt/Cubemaps/G4-9v2_diffuse.dds"
+  },
+  {
+    "id": "G4_10",
+    "area": "The Excavation",
+    "file": "metadata/environmentsettings/gallows/4_10_1.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act4/G4_10_1_Precursor_Ruins",
+    "audio": "/Environment/4.0/Part1/Act4/G4_10_1_Precursor_Ruins.env",
+    "cube": "Art/2DArt/Cubemaps/G4-10-1v3_diffuse.dds"
+  },
+  {
+    "id": "G4_11_1a",
+    "area": "Ngakanu",
+    "file": "metadata/environmentsettings/gallows/4_11_1a.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act4/G4_11_1A_Ngati_Tenua",
+    "audio": "Audio/Environment/4.0/Part1/Act4/G4_11_1A_Ngati_Tenua.env",
+    "cube": "Art/2DArt/Cubemaps/G4-11-1v2_diffuse.dds"
+  },
+  {
+    "id": "G4_11_1b",
+    "area": "Ngakanu",
+    "file": "metadata/environmentsettings/gallows/4_11_1b.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act4/G4_11_1B_Ngati_Tenua_Corrupted",
+    "audio": "Audio/Environment/4.0/Part1/Act4/G4_11_1B_Ngati_Tenua_Corrupted.env",
+    "cube": "Art/2DArt/Cubemaps/ehingen_hillside_02_1k copy_sunless_diffuse.dds"
+  },
+  {
+    "id": "G4_11_2",
+    "area": "Heart of the Tribe",
+    "file": "metadata/environmentsettings/gallows/4_11_2.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act4/G4_11_2_Blood_Fever_Pa",
+    "audio": "Audio/Environment/4.0/Part1/Act4/G4_11_2_Blood_Fever_Pa.env",
+    "cube": "Art/2DArt/Cubemaps/ehingen_hillside_02_1k copy_diffuse.dds"
+  },
+  {
+    "id": "G4_12",
+    "area": "[DNT-UNUSED] Precursor Forge",
+    "file": "metadata/environmentsettings/gallows/4_10_2.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act4/G4_10_2_Precursor_Forge",
+    "audio": "/Environment/4.0/Part1/Act4/G4_10_2_Precursor_Forge.env",
+    "cube": "Art/2DArt/Cubemaps/G4-12-2v2_diffuse.dds"
+  },
+  {
+    "id": "G4_13",
+    "area": "Plunder's Point",
+    "file": "metadata/environmentsettings/gallows/4_13.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act4/G4_13_Plunders_Point",
+    "audio": "/Environment/4.0/Part1/Act4/G4_13_Plunders_Point.env",
+    "cube": "Art/2DArt/Cubemaps/G4-3-1v5_diffuse.dds"
+  },
+  {
+    "id": "G4_14",
+    "area": "Brinerot Cove",
+    "file": "metadata/environmentsettings/gallows/4_14.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Sandspit/MapSandspit",
+    "audio": "/Environment/Endgame/Maps/Sandspit/Map_Sandspit.env",
+    "cube": "Art/2DArt/Cubemaps/piratebayv1_diffuse.dds"
+  },
+  {
+    "id": "P1_Town",
+    "area": "The Refuge",
+    "file": "metadata/environmentsettings/gallows/act4_intermission/p1_town.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Part1/Act1/G1_Town_Clearfell_Encampment",
+    "audio": "/Environment/4.0/Part1/Act1/G1_Town_Clearfell_Encampment.env",
+    "cube": "Art/2DArt/Cubemaps/G1-13-1v2_diffuse.dds"
+  },
+  {
+    "id": "P1_1",
+    "area": "Scorched Farmlands",
+    "file": "metadata/environmentsettings/gallows/act4_intermission/p1_1.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Part1/Act1/G1_Town_Clearfell_Encampment",
+    "audio": "/Environment/4.0/Part1/Act1/G1_Town_Clearfell_Encampment.env",
+    "cube": "Art/2DArt/Cubemaps/G1-14v1_diffuse.dds"
+  },
+  {
+    "id": "P1_2",
+    "area": "Stones of Serle",
+    "file": "metadata/environmentsettings/gallows/act4_intermission/p1_2a.env",
+    "sky": "night",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act1/G1_7_1_Graveyard",
+    "audio": "/Environment/4.0/Part1/Act1/G1_7_1_Graveyard.env",
+    "cube": "Art/2DArt/Cubemaps/G1-7v2_diffuse.dds"
+  },
+  {
+    "id": "P1_3",
+    "area": "The Blackwood",
+    "file": "metadata/environmentsettings/gallows/act4_intermission/p1_3.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/UniqueWildwood/MapUniqueWildwood",
+    "audio": "/Environment/Endgame/Maps/UniqueWildwood/Map_UniqueWildwood.env",
+    "cube": "Art/2DArt/Cubemaps/G1-4v4_diffuse.dds"
+  },
+  {
+    "id": "P1_4",
+    "area": "Holten",
+    "file": "metadata/environmentsettings/gallows/act4_intermission/p1_4.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Part1/Interlude/P1/P1_4/P1_4_Holten",
+    "audio": "/Environment/4.0/Part1/Interlude/P1/P1_4/P1_4_Holten.env",
+    "cube": "Art/2DArt/Cubemaps/G5-1v1_diffuse.dds"
+  },
+  {
+    "id": "P1_5",
+    "area": "Wolvenhold",
+    "file": "metadata/environmentsettings/gallows/act4_intermission/p1_5.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Environment/4.0/Part1/Act1/G1_8_The_Mausoleum.env",
+    "audio": "event:/Environment/4.0/Part1/Act4/G4_5_1_Izaro's_Prison_Inside.env",
+    "cube": "Art/2DArt/Cubemaps/studio_small_06_G5_singlelight charcoalG1_10 copy 11_diffuse.dds"
+  },
+  {
+    "id": "P1_6",
+    "area": "Holten Estate",
+    "file": "metadata/environmentsettings/gallows/act4_intermission/p1_6.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Part1/Interlude/P1/P1_6/P1_6_Holten_Estate",
+    "audio": "/Environment/4.0/Part1/Interlude/P1/P1_6/P1_6_Holten_Estate_Inside.env",
+    "cube": "Art/2DArt/Cubemaps/G1-15v1_diffuse.dds"
+  },
+  {
+    "id": "P2_Town",
+    "area": "The Khari Bazaar",
+    "file": "metadata/environmentsettings/gallows/act4_intermission/p2_town.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Part1/Act2/G2_1_Vastiri_Outskirts",
+    "audio": "/Environment/4.0/Part1/Act2/G2_1_Vastiri_Outskirts.env",
+    "cube": "Art/2DArt/Cubemaps/G4-7v6_diffuse.dds"
+  },
+  {
+    "id": "P2_1",
+    "area": "The Khari Crossing",
+    "file": "metadata/environmentsettings/gallows/act4_intermission/p2_1.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Part1/Act2/G2_1_Vastiri_Outskirts",
+    "audio": "/Environment/4.0/Part1/Act2/G2_1_Vastiri_Outskirts.env",
+    "cube": "Art/2DArt/Cubemaps/G4-7v6_diffuse.dds"
+  },
+  {
+    "id": "P2_2",
+    "area": "Pools of Khatal",
+    "file": "metadata/environmentsettings/gallows/act4_intermission/p2_2.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Oasis/MapOasis",
+    "audio": "/Environment/Endgame/Maps/Oasis/Map_Oasis.env",
+    "cube": "Art/2DArt/Cubemaps/G2-11v1_diffuse.dds"
+  },
+  {
+    "id": "P2_3",
+    "area": "Sel Khari Sanctuary ",
+    "file": "metadata/environmentsettings/gallows/act4_intermission/p2_3.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Part1/Act1/G1_8_The_Mausoleum",
+    "audio": "/Environment/4.0/Part1/Act1/G1_8_The_Mausoleum.env",
+    "cube": "Art/2DArt/Cubemaps/G3-9v2_diffuse.dds"
+  },
+  {
+    "id": "P2_4",
+    "area": "[DNT] River Barrens",
+    "file": "metadata/environmentsettings/gallows/act4_intermission/p2_4.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Part1/Act2/G2_1_Vastiri_Outskirts",
+    "audio": "/Environment/4.0/Part1/Act2/G2_1_Vastiri_Outskirts.env",
+    "cube": "Art/2DArt/Cubemaps/riverbv1_diffuse.dds"
+  },
+  {
+    "id": "P2_5",
+    "area": "The Galai Gates",
+    "file": "metadata/environmentsettings/gallows/act4_intermission/p2_5.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act2/G2_3_The_Ancient_Gates_Upper",
+    "audio": "/Environment/4.0/Part1/Act2/G2_3_The_Ancient_Gates_Upper.env",
+    "cube": "Art/2DArt/Cubemaps/studio_small_06_G2_singlelight_keth3_diffuse.dds"
+  },
+  {
+    "id": "P2_6",
+    "area": "Qimah",
+    "file": "metadata/environmentsettings/gallows/act4_intermission/p2_6.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act2/G2_5_2_The_Bone_Pits",
+    "audio": "/Environment/4.0/Part1/Act2/G2_5_2_The_Bone_Pits.env",
+    "cube": "Art/2DArt/Cubemaps/mpumalanga_veld_sunless_diffuse.dds"
+  },
+  {
+    "id": "P2_7",
+    "area": "Qimah Reservoir",
+    "file": "metadata/environmentsettings/gallows/act4_intermission/p2_7.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act2/G2_4_2_Keth",
+    "audio": "/Environment/4.0/Part1/Act2/G2_4_3_The_Keth_Sanctum.env",
+    "cube": "Art/2DArt/Cubemaps/studio_small_06_G5_singlelight charcoal_diffuse.dds"
+  },
+  {
+    "id": "P3_Town",
+    "area": "The Glade",
+    "file": "metadata/environmentsettings/gallows/act4_intermission/p3_town.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Woodland/MapWoodland",
+    "audio": "/Environment/Endgame/Maps/Woodland/Map_Woodland.env",
+    "cube": "Art/2DArt/Cubemaps/woodlandv2_diffuse.dds"
+  },
+  {
+    "id": "P3_1",
+    "area": "Ashen Forest",
+    "file": "metadata/environmentsettings/gallows/act4_intermission/p3_1.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Woodland/MapWoodland",
+    "audio": "/Environment/Endgame/Maps/Woodland/Map_Woodland.env",
+    "cube": "Art/2DArt/Cubemaps/woodlandv2_diffuse.dds"
+  },
+  {
+    "id": "P3_2",
+    "area": "Kriar Village",
+    "file": "metadata/environmentsettings/gallows/act4_intermission/p3_2.env",
+    "sky": "alpine",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/AzmerianRanges/MapAzmerianRanges",
+    "audio": "/Environment/Endgame/Maps/AzmerianRanges/Map_AzmerianRanges.env",
+    "cube": "Art/2DArt/Cubemaps/G4-7v4_diffuse.dds"
+  },
+  {
+    "id": "P3_3",
+    "area": "Glacial Tarn",
+    "file": "metadata/environmentsettings/gallows/act4_intermission/p3_3.env",
+    "sky": "alpine",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/FrozenFalls/MapFrozenFalls",
+    "audio": "/Environment/Endgame/Maps/FrozenFalls/Map_FrozenFalls.env",
+    "cube": "Art/2DArt/Cubemaps/glacierv1_diffuse.dds"
+  },
+  {
+    "id": "P3_4",
+    "area": "Howling Caves",
+    "file": "metadata/environmentsettings/gallows/act4_intermission/p3_4.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Part1/Interlude/P3/P3_4/P3_4_HowlingCaves",
+    "audio": "/Environment/4.0/Part1/Interlude/P3/P3_4/P3_4_Howling_Caves.env",
+    "cube": "Art/2DArt/Cubemaps/studio_small_06_G5_singlelight charcoal_diffuse.dds"
+  },
+  {
+    "id": "P3_5",
+    "area": "Kriar Peaks",
+    "file": "metadata/environmentsettings/gallows/act4_intermission/p3_5.env",
+    "sky": "alpine",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/LoftySummit/MapLoftySummit",
+    "audio": "/Environment/Endgame/Maps/LoftySummit/Map_LoftySummit.env",
+    "cube": "Art/2DArt/Cubemaps/summitv3_diffuse.dds"
+  },
+  {
+    "id": "P3_6",
+    "area": "Etched Ravine",
+    "file": "metadata/environmentsettings/gallows/act4_intermission/p3_6.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Ravine/MapRavine",
+    "audio": "/Environment/Endgame/Maps/Ravine/Map_Ravine.env",
+    "cube": "Art/2DArt/Cubemaps/G3-3v2_diffuse.dds"
+  },
+  {
+    "id": "P3_7",
+    "area": "The Cuachic Vault",
+    "file": "metadata/environmentsettings/gallows/act4_intermission/p3_7.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act3/G3_15_Treasure_Vault_Past",
+    "audio": "Audio/Environment/4.0/Part1/Act3/G3_15_Treasure_Vault_Past.env",
+    "cube": "Art/2DArt/Cubemaps/G3-15v2_diffuse.dds"
+  },
+  {
+    "id": "MapVoidReliquary",
+    "area": "The Reliquary Vault",
+    "file": "metadata/environmentsettings/maps/uniquevoidreliquary.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Endgame/Maps/VoidReliquary/MapVoidReliquary",
+    "audio": "/Environment/Endgame/Maps/VoidReliquary/Map_VoidReliquary.env",
+    "cube": "Art/2DArt/Cubemaps/G3-15v2_diffuse.dds"
+  },
+  {
+    "id": "MapRustbowl",
+    "area": "Rustbowl",
+    "file": "metadata/environmentsettings/maps/rustbowl.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Rustbowl/MapRustbowl",
+    "audio": "/Environment/Endgame/Maps/Rustbowl/Map_Rustbowl.env",
+    "cube": "Art/2DArt/Cubemaps/rustbowlv1_diffuse.dds"
+  },
+  {
+    "id": "MapBackwash",
+    "area": "Backwash",
+    "file": "metadata/environmentsettings/maps/bayou.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Endgame/Maps/Backwash/MapBackwash",
+    "audio": "/Environment/Endgame/Maps/Backwash/Map_Backwash.env",
+    "cube": "Art/2DArt/Cubemaps/G3-3v2_diffuse.dds"
+  },
+  {
+    "id": "MapBurialBog",
+    "area": "Burial Bog",
+    "file": "metadata/environmentsettings/maps/burialbog.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Endgame/Maps/BurialBog/MapBurialBog",
+    "audio": "/Environment/Endgame/Maps/BurialBog/Map_BurialBog.env",
+    "cube": "Art/2DArt/Cubemaps/G3-1v3a_diffuse.dds"
+  },
+  {
+    "id": "MapInferno",
+    "area": "Inferno",
+    "file": "metadata/environmentsettings/maps/jungleinferno.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Inferno/MapInferno",
+    "audio": "/Environment/Endgame/Maps/Inferno/Map_Inferno.env",
+    "cube": "Art/2DArt/Cubemaps/G1-13-1v2_diffuse.dds"
+  },
+  {
+    "id": "MapWetlands",
+    "area": "Wetlands",
+    "file": "metadata/environmentsettings/maps/mudflats.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Wetlands/MapWetlands",
+    "audio": "/Environment/Endgame/Maps/Wetlands/Map_Wetlands.env",
+    "cube": "Art/2DArt/Cubemaps/G3-3v2_diffuse.dds"
+  },
+  {
+    "id": "MapBloomingField",
+    "area": "Blooming Field",
+    "file": "metadata/environmentsettings/maps/bloomingfield.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Endgame/Maps/BloomingField/MapBloomingField",
+    "audio": "/Environment/Endgame/Maps/BloomingField/Map_BloomingField.env",
+    "cube": "Art/2DArt/Cubemaps/G1-11v1_diffuse.dds"
+  },
+  {
+    "id": "MapCrimsonShores",
+    "area": "Crimson Shores",
+    "file": "metadata/environmentsettings/maps/crimsonshores.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/CrimsonShores/MapCrimsonShores",
+    "audio": "/Environment/Endgame/Maps/CrimsonShores/Map_CrimsonShores.env",
+    "cube": "Art/2DArt/Cubemaps/G2-1v1_diffuse.dds"
+  },
+  {
+    "id": "MapCenotes",
+    "area": "Cenotes",
+    "file": "metadata/environmentsettings/maps/cenotes.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Endgame/Maps/Cenotes/MapCenotes",
+    "audio": "/Environment/Endgame/Maps/Cenotes/Map_Cenotes.env",
+    "cube": "Art/2DArt/Cubemaps/cenotev1_diffuse.dds"
+  },
+  {
+    "id": "MapSavanna",
+    "area": "Savannah",
+    "file": "metadata/environmentsettings/maps/savannah.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Savanna/MapSavanna",
+    "audio": "/Environment/Endgame/Maps/Savanna/Map_Savanna.env",
+    "cube": "Art/2DArt/Cubemaps/savannav1_diffuse.dds"
+  },
+  {
+    "id": "MapFortress",
+    "area": "Fortress",
+    "file": "metadata/environmentsettings/maps/kethfort.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Fortress/MapFortress",
+    "audio": "/Environment/Endgame/Maps/Fortress/Map_Fortress.env",
+    "cube": "Art/2DArt/Cubemaps/fortressv1_diffuse.dds"
+  },
+  {
+    "id": "MapPenitentiary",
+    "area": "Penitentiary",
+    "file": "metadata/environmentsettings/maps/penitentiary.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Penitentiary/MapPenitentiary",
+    "audio": "/Environment/Endgame/Maps/Penitentiary/Map_Penitentiary.env",
+    "cube": "Art/2DArt/Cubemaps/ehingen_hillside_02_1k copy_diffuse.dds"
+  },
+  {
+    "id": "MapBloodwood",
+    "area": "Bloodwood",
+    "file": "metadata/environmentsettings/maps/bloodclot.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Endgame/Maps/Bloodwood/MapBloodwood",
+    "audio": "/Environment/Endgame/Maps/Bloodwood/Map_Bloodwood.env",
+    "cube": "Art/2DArt/Cubemaps/bloodwoodv1_diffuse.dds"
+  },
+  {
+    "id": "MapSandspit",
+    "area": "Sandspit",
+    "file": "metadata/environmentsettings/maps/sandspit.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Sandspit/MapSandspit",
+    "audio": "/Environment/Endgame/Maps/Sandspit/Map_Sandspit.env",
+    "cube": "Art/2DArt/Cubemaps/G4-3-1v5_diffuse.dds"
+  },
+  {
+    "id": "MapForge",
+    "area": "Forge",
+    "file": "metadata/environmentsettings/maps/crucible.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Forge/MapForge",
+    "audio": "/Environment/Endgame/Maps/Forge/Map_Forge.env",
+    "cube": "Art/2DArt/Cubemaps/studio_small_06_G5_singlelight charcoal_diffuse.dds"
+  },
+  {
+    "id": "MapSulphuricCaverns",
+    "area": "Sulphuric Caverns",
+    "file": "metadata/environmentsettings/maps/murky.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/SulphuricCaverns/MapSulphuricCaverns",
+    "audio": "/Environment/Endgame/Maps/SulphuricCaverns/Map_SulphuricCaverns.env",
+    "cube": "Art/2DArt/Cubemaps/cavev2_diffuse.dds"
+  },
+  {
+    "id": "MapMire",
+    "area": "Mire",
+    "file": "metadata/environmentsettings/maps/mire.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Mire/MapMire",
+    "audio": "/Environment/Endgame/Maps/Mire/Map_Mire.env",
+    "cube": "Art/2DArt/Cubemaps/mirev1_diffuse.dds"
+  },
+  {
+    "id": "MapAugury",
+    "area": "Augury",
+    "file": "metadata/environmentsettings/maps/augury.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Endgame/Maps/Augury/MapAugury",
+    "audio": "/Environment/Endgame/Maps/Augury/Map_Augury.env",
+    "cube": "Art/2DArt/Cubemaps/G3-4v1_diffuse.dds"
+  },
+  {
+    "id": "MapWoodland",
+    "area": "Woodland",
+    "file": "metadata/environmentsettings/maps/woodland.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Woodland/MapWoodland",
+    "audio": "/Environment/Endgame/Maps/Woodland/Map_Woodland.env",
+    "cube": "Art/2DArt/Cubemaps/woodlandv2_diffuse.dds"
+  },
+  {
+    "id": "MapSump",
+    "area": "Sump",
+    "file": "metadata/environmentsettings/maps/sump.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Sump/MapSump",
+    "audio": "/Environment/Endgame/Maps/Sump/Map_Sump.env",
+    "cube": "Art/2DArt/Cubemaps/G3-3v2_diffuse.dds"
+  },
+  {
+    "id": "MapWillow",
+    "area": "Willow",
+    "file": "metadata/environmentsettings/maps/willow.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Willow/MapWillow",
+    "audio": "/Environment/Endgame/Maps/Willow/Map_Willow.env",
+    "cube": "Art/2DArt/Cubemaps/G5-2v1_diffuse.dds"
+  },
+  {
+    "id": "MapHive",
+    "area": "Hive",
+    "file": "metadata/environmentsettings/maps/antnest.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Hive/MapHive",
+    "audio": "/Environment/Endgame/Maps/Hive/Map_Hive.env",
+    "cube": "Art/2DArt/Cubemaps/G3-2-1v2_diffuse.dds"
+  },
+  {
+    "id": "MapHeadland",
+    "area": "Headland",
+    "file": "metadata/environmentsettings/maps/waterfront.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Headland/MapHeadland",
+    "audio": "/Environment/Endgame/Maps/Headland/Map_Headland.env",
+    "cube": "Art/2DArt/Cubemaps/headlandv1_diffuse.dds"
+  },
+  {
+    "id": "MapLoftySummit",
+    "area": "Lofty Summit",
+    "file": "metadata/environmentsettings/maps/loftysummit.env",
+    "sky": "alpine",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/LoftySummit/MapLoftySummit",
+    "audio": "/Environment/Endgame/Maps/LoftySummit/Map_LoftySummit.env",
+    "cube": "Art/2DArt/Cubemaps/summitv3_diffuse.dds"
+  },
+  {
+    "id": "MapNecropolis",
+    "area": "Necropolis",
+    "file": "metadata/environmentsettings/maps/necropolis.env",
+    "sky": "night",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Necropolis/MapNecropolis",
+    "audio": "/Environment/Endgame/Maps/Necropolis/Map_Necropolis.env",
+    "cube": "Art/2DArt/Cubemaps/G1-7v5_diffuse.dds"
+  },
+  {
+    "id": "MapCrypt",
+    "area": "Crypt",
+    "file": "metadata/environmentsettings/gallows/1_10.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act1/G1_10_The_Crypt",
+    "audio": "/Environment/4.0/Part1/Act1/G1_10_The_Crypt.env",
+    "cube": "Art/2DArt/Cubemaps/studio_small_06_G5_singlelight charcoalG1_10_diffuse.dds"
+  },
+  {
+    "id": "MapHiddenGrotto",
+    "area": "Hidden Grotto",
+    "file": "metadata/environmentsettings/maps/grove.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/HiddenGrotto/MapHiddenGrotto",
+    "audio": "/Environment/Endgame/Maps/HiddenGrotto/Map_HiddenGrotto.env",
+    "cube": "Art/2DArt/Cubemaps/grottov1_diffuse.dds"
+  },
+  {
+    "id": "MapSteamingSprings",
+    "area": "Steaming Springs",
+    "file": "metadata/environmentsettings/maps/steamingsprings.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/SteamingSprings/MapSteamingSprings",
+    "audio": "/Environment/Endgame/Maps/SteamingSprings/Map_SteamingSprings.env",
+    "cube": "Art/2DArt/Cubemaps/springsv1_diffuse.dds"
+  },
+  {
+    "id": "MapSeepage",
+    "area": "Seepage",
+    "file": "metadata/environmentsettings/maps/seepage.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Seepage/MapSeepage",
+    "audio": "/Environment/Endgame/Maps/Seepage/Map_Seepage.env",
+    "cube": "Art/2DArt/Cubemaps/seepagev2_diffuse.dds"
+  },
+  {
+    "id": "MapRiverside",
+    "area": "Riverside",
+    "file": "metadata/environmentsettings/maps/riverside.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Riverside/MapRiverside",
+    "audio": "/Environment/Endgame/Maps/Riverside/Map_Riverside.env",
+    "cube": "Art/2DArt/Cubemaps/G1-1v4_diffuse.dds"
+  },
+  {
+    "id": "MapRavine",
+    "area": "Ravine",
+    "file": "metadata/environmentsettings/maps/ravine.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Ravine/MapRavine",
+    "audio": "/Environment/Endgame/Maps/Ravine/Map_Ravine.env",
+    "cube": "Art/2DArt/Cubemaps/G3-3v2_diffuse.dds"
+  },
+  {
+    "id": "MapSpiderWoods",
+    "area": "Spider Woods",
+    "file": "metadata/environmentsettings/maps/spiderwoods.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Endgame/Maps/SpiderWoods/MapSpiderWoods",
+    "audio": "/Environment/Endgame/Maps/SpiderWoods/Map_SpiderWoods.env",
+    "cube": "Art/2DArt/Cubemaps/spiderwoodsv1_diffuse.dds"
+  },
+  {
+    "id": "MapMarrow",
+    "area": "Marrow",
+    "file": "metadata/environmentsettings/maps/marrow.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Endgame/Maps/Abyss/MapAbyss",
+    "audio": "/Environment/Endgame/Maps/Abyss/Map_Abyss.env",
+    "cube": "Art/2DArt/Cubemaps/studio_small_06_G5_singlelight charcoal_diffuse.dds"
+  },
+  {
+    "id": "MapGrimhaven",
+    "area": "Grimhaven",
+    "file": "metadata/environmentsettings/maps/gothic_city.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/GothicCity/MapGothicCity",
+    "audio": "/Environment/Endgame/Maps/GothicCity/Map_GothicCity.env",
+    "cube": "Art/2DArt/Cubemaps/G5-1v1_diffuse.dds"
+  },
+  {
+    "id": "MapVaalVillage",
+    "area": "Vaal Village",
+    "file": "metadata/environmentsettings/maps/vaalvillage.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "",
+    "audio": "",
+    "cube": "Art/2DArt/Cubemaps/g3_TownSkybox_diffuse.dds"
+  },
+  {
+    "id": "MapSlick",
+    "area": "Slick",
+    "file": "metadata/environmentsettings/maps/slick.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Slick/MapSlick",
+    "audio": "/Environment/Endgame/Maps/Slick/Map_Slick.env",
+    "cube": "Art/2DArt/Cubemaps/G3-11v1_diffuse.dds"
+  },
+  {
+    "id": "MapVaalCity",
+    "area": "Vaal City",
+    "file": "metadata/environmentsettings/maps/vaalcity.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/VaalCity/MapVaalCity",
+    "audio": "/Environment/Endgame/Maps/VaalCity/Map_VaalCity.env",
+    "cube": "Art/2DArt/Cubemaps/G4-3-1v5_diffuse.dds"
+  },
+  {
+    "id": "MapSteppe",
+    "area": "Steppe",
+    "file": "metadata/environmentsettings/maps/steppe.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Steppe/MapSteppe",
+    "audio": "/Environment/Endgame/Maps/Steppe/Map_Steppe.env",
+    "cube": "Art/2DArt/Cubemaps/G1-13-1v3_diffuse.dds"
+  },
+  {
+    "id": "MapRockpools",
+    "area": "Rockpools",
+    "file": "metadata/environmentsettings/maps/rockpools.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/SteamingSprings/MapSteamingSprings",
+    "audio": "/Environment/Endgame/Maps/SteamingSprings/Map_SteamingSprings.env",
+    "cube": "Art/2DArt/Cubemaps/G4-3-2v5_diffuse.dds"
+  },
+  {
+    "id": "MapCreek",
+    "area": "Creek",
+    "file": "metadata/environmentsettings/maps/creek.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Creek/MapCreek",
+    "audio": "/Environment/Endgame/Maps/Creek/Map_Creek.env",
+    "cube": "Art/2DArt/Cubemaps/G3-3v2_diffuse.dds"
+  },
+  {
+    "id": "MapBazaar",
+    "area": "Bazaar",
+    "file": "metadata/environmentsettings/maps/bazaar.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Bazaar/MapBazaar",
+    "audio": "event:/Environment/Endgame/Maps/Bazaar/Map_Bazaar.env",
+    "cube": "Art/2DArt/Cubemaps/bazaarv1_diffuse.dds"
+  },
+  {
+    "id": "MapDerelictMansion",
+    "area": "Derelict Mansion",
+    "file": "metadata/environmentsettings/maps/derelictmansion.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Part1/Interlude/P1/P1_6/P1_6_Holten_Estate",
+    "audio": "/Environment/4.0/Part1/Interlude/P1/P1_6/P1_6_Holten_Estate_Inside.env",
+    "cube": "Art/2DArt/Cubemaps/G1-15v1_diffuse.dds"
+  },
+  {
+    "id": "MapOutlands",
+    "area": "Outlands",
+    "file": "metadata/environmentsettings/maps/outlands.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act2/G2_5_1_The_Mastodon_Badlands",
+    "audio": "/Environment/4.0/Part1/Act2/G2_5_1_The_Mastodon_Badlands.env",
+    "cube": "Art/2DArt/Cubemaps/sunflowers_1k_G2_5_diffuse.dds"
+  },
+  {
+    "id": "MapBastille",
+    "area": "Bastille",
+    "file": "metadata/environmentsettings/maps/bastille.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Bastille/MapBastille",
+    "audio": "/Environment/Endgame/Maps/Bastille/Map_Bastille_Indoors.env",
+    "cube": "Art/2DArt/Cubemaps/sunflowers_1k_G2_5_diffuse.dds"
+  },
+  {
+    "id": "MapDecay",
+    "area": "Decay",
+    "file": "metadata/environmentsettings/maps/decay.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Decay/MapDecay",
+    "audio": "/Environment/Endgame/Maps/Decay/Map_Decay.env",
+    "cube": "Art/2DArt/Cubemaps/decayv1_diffuse.dds"
+  },
+  {
+    "id": "MapMineshaft",
+    "area": "Mineshaft",
+    "file": "metadata/environmentsettings/maps/mineshaft.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Mineshaft/MapMineshaft",
+    "audio": "/Environment/Endgame/Maps/Mineshaft/Map_Mineshaft.env",
+    "cube": "Art/2DArt/Cubemaps/Mineshaftv1_diffuse.dds"
+  },
+  {
+    "id": "MapDeserted",
+    "area": "Deserted",
+    "file": "metadata/environmentsettings/maps/deserted.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Deserted/MapDeserted",
+    "audio": "/Environment/Endgame/Maps/Deserted/Map_Deserted.env",
+    "cube": "Art/2DArt/Cubemaps/mpumalanga_veld_sunless_diffuse.dds"
+  },
+  {
+    "id": "MapOasis",
+    "area": "Oasis",
+    "file": "metadata/environmentsettings/gallows/2_11.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Oasis/MapOasis",
+    "audio": "/Environment/Endgame/Maps/Oasis/Map_Oasis.env",
+    "cube": "Art/2DArt/Cubemaps/G2-11v1_diffuse.dds"
+  },
+  {
+    "id": "MapSunTemple",
+    "area": "Sun Temple",
+    "file": "metadata/environmentsettings/gallows/3_12.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act3/G3_12_The_Ziggurat",
+    "audio": "Audio/Environment/4.0/Part1/Act3/G3_12_The_Ziggurat.env",
+    "cube": "Art/2DArt/Cubemaps/G3_12v3_diffuse.dds"
+  },
+  {
+    "id": "MapChannel",
+    "area": "Channel",
+    "file": "metadata/environmentsettings/maps/channel.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Endgame/Maps/Channel/MapChannel",
+    "audio": "/Environment/Endgame/Maps/Channel/Map_Channel.env",
+    "cube": "Art/2DArt/Cubemaps/G2-2v1_diffuse.dds"
+  },
+  {
+    "id": "MapVaalFoundry",
+    "area": "Molten Vault",
+    "file": "metadata/environmentsettings/gallows/3_9.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act3/G3_9_Treasure_Vault",
+    "audio": "Audio/Environment/4.0/Part1/Act3/G3_9_Treasure_Vault.env",
+    "cube": "Art/2DArt/Cubemaps/G3-9v1_diffuse.dds"
+  },
+  {
+    "id": "MapVaalFactory",
+    "area": "The Assembly",
+    "file": "metadata/environmentsettings/gallows/3_6_2.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act3/G3_6_2_The_Lower_Machinarium",
+    "audio": "Audio/Environment/4.0/Part1/Act3/G3_6_2_The_Lower_Machinarium.env",
+    "cube": "Art/2DArt/Cubemaps/G3-6-1v3_diffuse.dds"
+  },
+  {
+    "id": "MapPrecursorTower",
+    "area": "Precursor Tower",
+    "file": "metadata/environmentsettings/maps/precursortower.env",
+    "sky": "alpine",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/AzmerianRanges/MapAzmerianRanges",
+    "audio": "/Environment/Endgame/Maps/AzmerianRanges/Map_AzmerianRanges.env",
+    "cube": "Art/2DArt/Cubemaps/G4-7v4_diffuse.dds"
+  },
+  {
+    "id": "MapPrecursorTowerDesert",
+    "area": "Precursor Tower",
+    "file": "metadata/environmentsettings/maps/precursortower_desert.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Pinnacle/PrecursorQuestline/Towers/Desert/PrecursorTower_Desert",
+    "audio": "event:/Environment/Endgame/Pinnacle/Towers/Precursor_Towers_Outside.env",
+    "cube": "Art/2DArt/Cubemaps/G4-7v4_diffuse.dds"
+  },
+  {
+    "id": "MapPrecursorTowerForest",
+    "area": "Precursor Tower",
+    "file": "metadata/environmentsettings/maps/precursortower_forest.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Pinnacle/PrecursorQuestline/Towers/Forest/PrecursorTower_Forest",
+    "audio": "event:/Environment/Endgame/Pinnacle/Towers/Precursor_Towers_Outside.env",
+    "cube": "Art/2DArt/Cubemaps/G4-7v4_diffuse.dds"
+  },
+  {
+    "id": "MapPrecursorTowerGrass",
+    "area": "Precursor Tower",
+    "file": "metadata/environmentsettings/maps/precursortower_grass.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Pinnacle/PrecursorQuestline/Towers/Grass/PrecursorTower_Grass",
+    "audio": "event:/Environment/Endgame/Pinnacle/Towers/Precursor_Towers_Outside.env",
+    "cube": "Art/2DArt/Cubemaps/G4-7v4_diffuse.dds"
+  },
+  {
+    "id": "MapPrecursorTowerMountain",
+    "area": "Precursor Tower",
+    "file": "metadata/environmentsettings/maps/precursortower_mountain.env",
+    "sky": "alpine",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Pinnacle/PrecursorQuestline/Towers/Mountain/PrecursorTower_Mountain",
+    "audio": "event:/Environment/Endgame/Pinnacle/Towers/Precursor_Towers_Outside.env",
+    "cube": "Art/2DArt/Cubemaps/G4-7v4_diffuse.dds"
+  },
+  {
+    "id": "MapPrecursorTowerSwamp",
+    "area": "Precursor Tower",
+    "file": "metadata/environmentsettings/maps/precursortower_swamp.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Pinnacle/PrecursorQuestline/Towers/Swamp/PrecursorTower_Swamp",
+    "audio": "event:/Environment/Endgame/Pinnacle/Towers/Precursor_Towers_Outside.env",
+    "cube": "Art/2DArt/Cubemaps/G4-7v4_diffuse.dds"
+  },
+  {
+    "id": "MapLostTowers",
+    "area": "Lost Towers",
+    "file": "metadata/environmentsettings/maps/losttowers.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/LostTowers/MapLostTowers",
+    "audio": "/Environment/Endgame/Maps/LostTowers/Map_LostTowers.env",
+    "cube": "Art/2DArt/Cubemaps/G2-4v1_diffuse.dds"
+  },
+  {
+    "id": "MapSwampTower",
+    "area": "Sinking Spire",
+    "file": "metadata/environmentsettings/maps/swamptower.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/SwampTower/MapSwampTower",
+    "audio": "/Environment/Endgame/Maps/SwampTower/Map_SwampTower.env",
+    "cube": "Art/2DArt/Cubemaps/swampv2_diffuse.dds"
+  },
+  {
+    "id": "MapAlpineRidge",
+    "area": "Alpine Ridge",
+    "file": "metadata/environmentsettings/maps/alpineridge.env",
+    "sky": "alpine",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/AlpineRidge/MapAlpineRidge",
+    "audio": "event:/Environment/Endgame/Maps/AlpineRidge/Map_AlpineRidge.env",
+    "cube": "Art/2DArt/Cubemaps/alpinev5_diffuse.dds"
+  },
+  {
+    "id": "MapMesa",
+    "area": "Mesa",
+    "file": "metadata/environmentsettings/maps/mesa.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Mesa/MapMesa",
+    "audio": "/Environment/Endgame/Maps/Mesa/Map_Mesa.env",
+    "cube": "Art/2DArt/Cubemaps/G2-8v1_diffuse.dds"
+  },
+  {
+    "id": "MapBluff",
+    "area": "Bluff",
+    "file": "metadata/environmentsettings/maps/bluff.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Bluff/MapBluff",
+    "audio": "/Environment/Endgame/Maps/Bluff/Map_Bluff.env",
+    "cube": "Art/2DArt/Cubemaps/bluffv2_diffuse.dds"
+  },
+  {
+    "id": "MapKarst",
+    "area": "Karst",
+    "file": "metadata/environmentsettings/maps/karst.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act4/G4_10_1_Precursor_Ruins",
+    "audio": "/Environment/4.0/Part1/Act4/G4_10_1_Precursor_Ruins.env",
+    "cube": "Art/2DArt/Cubemaps/G3-3v2_diffuse.dds"
+  },
+  {
+    "id": "MapTerrace",
+    "area": "Terrace",
+    "file": "metadata/environmentsettings/maps/terraces.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Part1/Act1/G1_13_1_The_Village_Road",
+    "audio": "/Environment/4.0/Part1/Act1/G1_13_1_The_Village_Road.env",
+    "cube": "Art/2DArt/Cubemaps/G5-1v1_diffuse.dds"
+  },
+  {
+    "id": "MapPlantation",
+    "area": "Plantation",
+    "file": "metadata/environmentsettings/maps/plantation.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Plantation/MapPlantation",
+    "audio": "event:/Environment/Endgame/Maps/Plantation/Map_Plantation.env",
+    "cube": "Art/2DArt/Cubemaps/plantationv1_diffuse.dds"
+  },
+  {
+    "id": "MapAzmerianRanges",
+    "area": "Azmerian Ranges",
+    "file": "metadata/environmentsettings/maps/azmerianranges.env",
+    "sky": "alpine",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/AzmerianRanges/MapAzmerianRanges",
+    "audio": "/Environment/Endgame/Maps/AzmerianRanges/Map_AzmerianRanges.env",
+    "cube": "Art/2DArt/Cubemaps/G4-7v4_diffuse.dds"
+  },
+  {
+    "id": "MapDeforestation",
+    "area": "Deforestation",
+    "file": "metadata/environmentsettings/maps/deforestation.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Deforestation/MapDeforestation",
+    "audio": "event:/Environment/Endgame/Maps/Deforestation/Map_Deforestation.env",
+    "cube": "Art/2DArt/Cubemaps/deforestationv3_diffuse.dds"
+  },
+  {
+    "id": "MapEpitaph",
+    "area": "Epitaph",
+    "file": "metadata/environmentsettings/maps/epitaph.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act1/G1_8_The_Mausoleum",
+    "audio": "/Environment/4.0/Part1/Act1/G1_8_The_Mausoleum.env",
+    "cube": "Art/2DArt/Cubemaps/epitaphv1_diffuse.dds"
+  },
+  {
+    "id": "MapAridPlains",
+    "area": "Arid Plains",
+    "file": "metadata/environmentsettings/maps/aridplains.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/AridPlains/MapAridPlains",
+    "audio": "event:/Environment/Endgame/Maps/AridPlains/Map_AridPlains.env",
+    "cube": "Art/2DArt/Cubemaps/ehingen_hillside_02_sunless copy_diffuse.dds"
+  },
+  {
+    "id": "MapSinterRift",
+    "area": "Sinter Rift",
+    "file": "metadata/environmentsettings/maps/sinterrift.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/SinterRift/MapSinterRift",
+    "audio": "event:/Environment/Endgame/Maps/SinterRift/Map_SinterRift.env",
+    "cube": "Art/2DArt/Cubemaps/ehingen_hillside_02_1k_blue_diffuse.dds"
+  },
+  {
+    "id": "MapPit",
+    "area": "Pit",
+    "file": "metadata/environmentsettings/maps/pit.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Pit/MapPit",
+    "audio": "event:/Environment/Endgame/Maps/Pit/Map_Pit.env",
+    "cube": "Art/2DArt/Cubemaps/G1-13-1v3_diffuse.dds"
+  },
+  {
+    "id": "MapReservoir",
+    "area": "Reservoir",
+    "file": "metadata/environmentsettings/maps/reservoir.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Reservoir/MapReservoir",
+    "audio": "event:/Environment/Endgame/Maps/Reservoir/Map_Reservoir.env",
+    "cube": "Art/2DArt/Cubemaps/G3-3v2_diffuse.dds"
+  },
+  {
+    "id": "MapGeode",
+    "area": "Geode",
+    "file": "metadata/environmentsettings/maps/geode.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Geode/MapGeode",
+    "audio": "event:/Environment/Endgame/Maps/Geode/Map_Geode.env",
+    "cube": "Art/2DArt/Cubemaps/geodev4_diffuse.dds"
+  },
+  {
+    "id": "MapRupture",
+    "area": "Rupture",
+    "file": "metadata/environmentsettings/maps/roots.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Part1/Act3/G3_10_Temple_Of_The_Chaos_God",
+    "audio": "/Environment/4.0/Part1/Act3/G3_10_Temple_Of_The_Chaos_God_Outside.env",
+    "cube": "Art/2DArt/Cubemaps/G1-14v1_diffuse.dds"
+  },
+  {
+    "id": "MapOvergrown",
+    "area": "Overgrown",
+    "file": "metadata/environmentsettings/maps/overgrown.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act3/G3_5_Chimeral_Wetlands",
+    "audio": "Audio/Environment/4.0/Part1/Act3/G3_5_Chimeral_Wetlands.env",
+    "cube": "Art/2DArt/Cubemaps/G3-5v2_diffuse.dds"
+  },
+  {
+    "id": "MapCaldera",
+    "area": "Caldera",
+    "file": "metadata/environmentsettings/maps/caldera.env",
+    "sky": "ash",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act4/G4_1_1_Isle_Of_Kin",
+    "audio": "/Environment/4.0/Part1/Act4/G4_1_1_Isle_Of_Kin.env",
+    "cube": "Art/2DArt/Cubemaps/G4-1v4_diffuse.dds"
+  },
+  {
+    "id": "MapChasm",
+    "area": "Chasm",
+    "file": "metadata/environmentsettings/maps/chasm.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Chasm/MapChasm",
+    "audio": "event:/Environment/Endgame/Maps/Chasm/Map_Chasm.env",
+    "cube": "Art/2DArt/Cubemaps/G4-3-2v4c_diffuse.dds"
+  },
+  {
+    "id": "MapSpring_",
+    "area": "Spring",
+    "file": "metadata/environmentsettings/maps/spring.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/CrimsonShores/MapCrimsonShores",
+    "audio": "/Environment/Endgame/Maps/CrimsonShores/Map_CrimsonShores.env",
+    "cube": "Art/2DArt/Cubemaps/G4-7v5_diffuse.dds"
+  },
+  {
+    "id": "MapSevenWaters",
+    "area": "Confluence",
+    "file": "metadata/environmentsettings/maps/sevenwaters.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act2/G2_5_2_The_Bone_Pits",
+    "audio": "/Environment/4.0/Part1/Act2/G2_5_2_The_Bone_Pits.env",
+    "cube": "Art/2DArt/Cubemaps/mpumalanga_veld_sunless_diffuse.dds"
+  },
+  {
+    "id": "MapCavernCity",
+    "area": "Sacred Reservoir",
+    "file": "metadata/environmentsettings/maps/caverncity.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act2/G2_4_2_Keth",
+    "audio": "/Environment/4.0/Part1/Act2/G2_4_3_The_Keth_Sanctum.env",
+    "cube": "Art/2DArt/Cubemaps/studio_small_06_G5_singlelight charcoal_diffuse.dds"
+  },
+  {
+    "id": "MapTrenches",
+    "area": "Trenches",
+    "file": "metadata/environmentsettings/maps/trenches.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Trenches/MapTrenches",
+    "audio": "/Environment/Endgame/Maps/Trenches/Map_Trenches.env",
+    "cube": "Art/2DArt/Cubemaps/G1-1v4_diffuse.dds"
+  },
+  {
+    "id": "MapFrozenFalls",
+    "area": "Frozen Falls",
+    "file": "metadata/environmentsettings/maps/frozenfalls.env",
+    "sky": "alpine",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/FrozenFalls/MapFrozenFalls",
+    "audio": "/Environment/Endgame/Maps/FrozenFalls/Map_FrozenFalls.env",
+    "cube": "Art/2DArt/Cubemaps/glacierv1_diffuse.dds"
+  },
+  {
+    "id": "MapSwarm",
+    "area": "Swarm",
+    "file": "metadata/environmentsettings/maps/swarm.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Swarm/MapSwarm",
+    "audio": "event:/Environment/Endgame/Maps/Swarm/Map_Swarm.env",
+    "cube": "Art/2DArt/Cubemaps/studio_small_06_G5_singlelight_cave_diffuse.dds"
+  },
+  {
+    "id": "MapWaywardIsle",
+    "area": "Wayward Isle",
+    "file": "metadata/environmentsettings/maps/waywardisle.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/CrimsonShores/MapCrimsonShores",
+    "audio": "/Environment/4.0/Part1/Act2/G2_5_1_The_Mastodon_Badlands.env",
+    "cube": "Art/2DArt/Cubemaps/sunflowers_1k_G2_5_diffuse.dds"
+  },
+  {
+    "id": "MapStronghold",
+    "area": "Stronghold",
+    "file": "metadata/environmentsettings/maps/stronghold.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Part1/Act4/G4_8A_Enclave_Of_The_Twilight_Order",
+    "audio": "/Environment/4.0/Part1/Act4/G4_8A_Enclave_Of_The_Twilight_Order.env",
+    "cube": "Art/2DArt/Cubemaps/G1-13-1v3_diffuse.dds"
+  },
+  {
+    "id": "MapPort",
+    "area": "Port",
+    "file": "metadata/environmentsettings/maps/port.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Port/MapPort",
+    "audio": "event:/Environment/Endgame/Maps/Port/Map_Port.env",
+    "cube": "Art/2DArt/Cubemaps/G3-3v2_diffuse.dds"
+  },
+  {
+    "id": "MapCliffside",
+    "area": "Cliffside",
+    "file": "metadata/environmentsettings/maps/cliffside.env",
+    "sky": "night",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Part1/Act4/G4_8B_Enclave_Of_The_Twilight_Order_Hostile",
+    "audio": "/Environment/4.0/Part1/Act4/G4_8B_Enclave_Of_The_Twilight_Order_Hostile.env",
+    "cube": "Art/2DArt/Cubemaps/G4-8v1_diffuse.dds"
+  },
+  {
+    "id": "MapSinkhole",
+    "area": "Sinkhole",
+    "file": "metadata/environmentsettings/maps/sinkhole.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act4/G4_4_2_Halls_Of_The_Dead",
+    "audio": "Audio/Environment/4.0/Part1/Act4/G4_4_2_Halls_Of_The_Dead.env",
+    "cube": "Art/2DArt/Cubemaps/G4-4-1-1v3_diffuse.dds"
+  },
+  {
+    "id": "MapFlotsam",
+    "area": "Flotsam",
+    "file": "metadata/environmentsettings/maps/flotsam.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act4/G4_2_2_Journeys_End",
+    "audio": "Audio/Environment/4.0/Part1/Act4/G4_2_2_Journeys_End.env",
+    "cube": "Art/2DArt/Cubemaps/G4-2-2v2_diffuse.dds"
+  },
+  {
+    "id": "MapMortuary",
+    "area": "Mortuary",
+    "file": "metadata/environmentsettings/maps/mortuary.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Mortuary/MapMortuary",
+    "audio": "event:/Environment/Endgame/Maps/Mortuary/Map_Mortuary.env",
+    "cube": "Art/2DArt/Cubemaps/studio_small_06_G5_singlelight_diffuse.dds"
+  },
+  {
+    "id": "MapOrbalasCrossing",
+    "area": "Orbala's Crossing",
+    "file": "metadata/environmentsettings/maps/orbalascrossing.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/OrbalasCrossing/MapOrbalasCrossing",
+    "audio": "event:/Environment/Endgame/Maps/OrbalasCrossing/Map_OrbalasCrossing.env",
+    "cube": "Art/2DArt/Cubemaps/crossingv1_diffuse.dds"
+  },
+  {
+    "id": "MapMonument",
+    "area": "The Monument",
+    "file": "metadata/environmentsettings/maps/monument.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Monument/MapMonument",
+    "audio": "event:/Environment/Endgame/Maps/Monument/Map_Monument.env",
+    "cube": "Art/2DArt/Cubemaps/ehingen_hillside_02_1k copy_diffuse.dds"
+  },
+  {
+    "id": "MapGreenhouse",
+    "area": "Greenhouse",
+    "file": "metadata/environmentsettings/maps/greenhouse.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Greenhouse/MapGreenhouse",
+    "audio": "event:/Environment/Endgame/Maps/Greenhouse/Map_Greenhouse.env",
+    "cube": "Art/2DArt/Cubemaps/ehingen_hillside_02_1k copy_diffuse.dds"
+  },
+  {
+    "id": "MapSlash",
+    "area": "Slash",
+    "file": "metadata/environmentsettings/maps/slash.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/MudCreek/MapMudCreek",
+    "audio": "event:/Environment/Endgame/Maps/MudCreek/Map_MudCreek.env",
+    "cube": "Art/2DArt/Cubemaps/ahornsteig_1k copy_diffuse.dds"
+  },
+  {
+    "id": "MapSanctuary",
+    "area": "Sanctuary",
+    "file": "metadata/environmentsettings/maps/sanctuary.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Sanctuary/MapSanctuary",
+    "audio": "event:/Environment/Endgame/Maps/Sanctuary/Map_Sanctuary.env",
+    "cube": "Art/2DArt/Cubemaps/sanctuaryv4_diffuse.dds"
+  },
+  {
+    "id": "MapPrecipice",
+    "area": "Precipice",
+    "file": "metadata/environmentsettings/maps/precipice.env",
+    "sky": "ash",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Precipice/MapPrecipice",
+    "audio": "event:/Environment/Endgame/Maps/Precipice/Map_Precipice.env",
+    "cube": "Art/2DArt/Cubemaps/G1-13-1v2_diffuse.dds"
+  },
+  {
+    "id": "MapArroyo",
+    "area": "Arroyo",
+    "file": "metadata/environmentsettings/maps/arroyo.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Part1/Act2/G2_1_Vastiri_Outskirts",
+    "audio": "/Environment/4.0/Part1/Act2/G2_1_Vastiri_Outskirts.env",
+    "cube": "Art/2DArt/Cubemaps/G4-7v6_diffuse.dds"
+  },
+  {
+    "id": "MapCanyon",
+    "area": "Canyon",
+    "file": "metadata/environmentsettings/maps/canyon.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act2/G2_3_The_Ancient_Gates_Upper",
+    "audio": "/Environment/4.0/Part1/Act2/G2_3_The_Ancient_Gates_Upper.env",
+    "cube": "Art/2DArt/Cubemaps/studio_small_06_G2_singlelight_keth3_diffuse.dds"
+  },
+  {
+    "id": "MapOrnateChambers",
+    "area": "Ornate Chambers",
+    "file": "metadata/environmentsettings/maps/ornatechambers.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Part1/Act1/G1_8_The_Mausoleum",
+    "audio": "/Environment/4.0/Part1/Act1/G1_8_The_Mausoleum.env",
+    "cube": "Art/2DArt/Cubemaps/G3-9v2_diffuse.dds"
+  },
+  {
+    "id": "MapIceCave",
+    "area": "Ice Cave",
+    "file": "metadata/environmentsettings/maps/icecave.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Part1/Interlude/P3/P3_4/P3_4_HowlingCaves",
+    "audio": "/Environment/4.0/Part1/Interlude/P3/P3_4/P3_4_Howling_Caves.env",
+    "cube": "Art/2DArt/Cubemaps/studio_small_06_G5_singlelight charcoal_diffuse.dds"
+  },
+  {
+    "id": "MapRugosa",
+    "area": "Rugosa",
+    "file": "metadata/environmentsettings/maps/rugosa.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act4/G4_3_2_Singing_Caverns",
+    "audio": "/Environment/4.0/Part1/Act4/G4_3_2_Singing_Caverns.env",
+    "cube": "Art/2DArt/Cubemaps/G4-3-2v4c_diffuse.dds"
+  },
+  {
+    "id": "MapRiverhold",
+    "area": "Riverhold",
+    "file": "metadata/environmentsettings/maps/riverhold.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Part1/Interlude/P1/P1_4/P1_4_Holten",
+    "audio": "/Environment/4.0/Part1/Interlude/P1/P1_4/P1_4_Holten.env",
+    "cube": "Art/2DArt/Cubemaps/G5-1v1_diffuse.dds"
+  },
+  {
+    "id": "MapRazedFields",
+    "area": "Razed Fields",
+    "file": "metadata/environmentsettings/maps/razedfields.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Part1/Act1/G1_Town_Clearfell_Encampment",
+    "audio": "/Environment/4.0/Part1/Act1/G1_Town_Clearfell_Encampment.env",
+    "cube": "Art/2DArt/Cubemaps/G1-14v1_diffuse.dds"
+  },
+  {
+    "id": "MapMezzanine",
+    "area": "Mezzanine",
+    "file": "metadata/environmentsettings/maps/mezzanine.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act5/G5_14_The_Procession_Halls",
+    "audio": "Audio/Environment/4.0/Part1/Act5/G5_14_The_Procession_Halls.env",
+    "cube": "Art/2DArt/Cubemaps/G5-14v2_diffuse.dds"
+  },
+  {
+    "id": "MapVaalVault",
+    "area": "Sealed Vault",
+    "file": "metadata/environmentsettings/maps/vaalvault.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act3/G3_15_Treasure_Vault_Past",
+    "audio": "Audio/Environment/4.0/Part1/Act3/G3_15_Treasure_Vault_Past.env",
+    "cube": "Art/2DArt/Cubemaps/G3-15v2_diffuse.dds"
+  },
+  {
+    "id": "MapSnowfall",
+    "area": "Snowfall",
+    "file": "metadata/environmentsettings/maps/snowfall.env",
+    "sky": "alpine",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Snowfall/MapSnowfall",
+    "audio": "event:/Environment/Endgame/Maps/Snowfall/Map_Snowfall.env",
+    "cube": "Art/2DArt/Cubemaps/G4-8v1_diffuse.dds"
+  },
+  {
+    "id": "MapExcavation",
+    "area": "Digsite",
+    "file": "metadata/environmentsettings/maps/excavation.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act4/G4_10_1_Precursor_Ruins",
+    "audio": "/Environment/4.0/Part1/Act4/G4_10_1_Precursor_Ruins.env",
+    "cube": "Art/2DArt/Cubemaps/G4-10-1v3_diffuse.dds"
+  },
+  {
+    "id": "MapUniqueUntaintedParadise",
+    "area": "Untainted Paradise",
+    "file": "metadata/environmentsettings/maps/uniqueuntaintedparadise.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Endgame/Maps/UniqueUntaintedParadise/MapUniqueUntaintedParadise",
+    "audio": "/Environment/Endgame/Maps/UniqueUntaintedParadise/Map_UniqueUntaintedParadise.env",
+    "cube": "Art/2DArt/Cubemaps/G4-3-1v5_diffuse.dds"
+  },
+  {
+    "id": "MapUniqueVault",
+    "area": "Vaults of Kamasa",
+    "file": "metadata/environmentsettings/maps/uniquevault.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Environment/Endgame/Maps/UniqueVault/Map_UniqueVault.env",
+    "audio": "/Environment/Endgame/Maps/UniqueVault/Map_UniqueVault.env",
+    "cube": "Art/2DArt/Cubemaps/G3-9v1_diffuse.dds"
+  },
+  {
+    "id": "MapUniqueCastaway",
+    "area": "Castaway",
+    "file": "metadata/environmentsettings/maps/uniquecastaway.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Endgame/Maps/UniqueCastaway/MapUniqueCastaway",
+    "audio": "/Environment/Endgame/Maps/UniqueCastaway/Map_UniqueCastaway.env",
+    "cube": "Art/2DArt/Cubemaps/G4-2-2v1_diffuse.dds"
+  },
+  {
+    "id": "MapUniqueMegalith",
+    "area": "The Ezomyte Megaliths",
+    "file": "metadata/environmentsettings/maps/uniquemegalith.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/UniqueMegalith/MapUniqueMegalith",
+    "audio": "event:/Environment/Endgame/Maps/UniqueMegalith/Map_UniqueMegalith.env",
+    "cube": "Art/2DArt/Cubemaps/G3-3v2_diffuse.dds"
+  },
+  {
+    "id": "MapUniqueLake",
+    "area": "The Fractured Lake",
+    "file": "metadata/environmentsettings/maps/lake.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/UniqueFracturingLake/MapUniqueFracturingLake",
+    "audio": "/Environment/Endgame/Maps/UniqueFracturingLake/Map_UniqueFracturingLake.env",
+    "cube": "Art/2DArt/Cubemaps/kloppenheim_03_puresky_2k_diffuse.dds"
+  },
+  {
+    "id": "MapUniqueSelenite",
+    "area": "The Silent Cave",
+    "file": "metadata/environmentsettings/maps/uniqueselenite.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/UniqueSelenite/MapUniqueSelenite",
+    "audio": "/Environment/Endgame/Maps/UniqueSelenite/Map_UniqueSelenite.env",
+    "cube": "Art/2DArt/Cubemaps/RedCave_diffuse.dds"
+  },
+  {
+    "id": "MapUniqueMerchant01_Chimeral",
+    "area": "Merchant's Campsite",
+    "file": "metadata/environmentsettings/maps/uniquemerchant01_chimeral.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act3/G3_5_Chimeral_Wetlands",
+    "audio": "Audio/Environment/4.0/Part1/Act3/G3_5_Chimeral_Wetlands.env",
+    "cube": "Art/2DArt/Cubemaps/G3-5v4_diffuse.dds"
+  },
+  {
+    "id": "MapUniqueMerchant01_Oasis",
+    "area": "Jado's Campsite",
+    "file": "metadata/environmentsettings/maps/uniquemerchant01_oasis.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act2/G2_11_The_Dreadnoughts_Wake",
+    "audio": "/Environment/4.0/Part1/Act2/G2_11_The_Dreadnoughts_Wake.env",
+    "cube": "Art/2DArt/Cubemaps/G2-11v1_diffuse.dds"
+  },
+  {
+    "id": "MapUniqueMerchant01_Sandswept",
+    "area": "Merchant's Campsite",
+    "file": "metadata/environmentsettings/maps/uniquemerchant01_sandswept.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act3/G3_1_Sandswept_Marsh",
+    "audio": "/Environment/4.0/Part1/Act3/G3_1_Sandswept_Marsh.env",
+    "cube": "Art/2DArt/Cubemaps/G3-1v3a_diffuse.dds"
+  },
+  {
+    "id": "MapUniqueMerchant02_Crimson",
+    "area": "Merchant's Campsite",
+    "file": "metadata/environmentsettings/maps/uniquemerchant02_crimson.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act2/G2_1_Vastiri_Outskirts",
+    "audio": "/Environment/4.0/Part1/Act2/G2_1_Vastiri_Outskirts.env",
+    "cube": "Art/2DArt/Cubemaps/G2-1v1_diffuse.dds"
+  },
+  {
+    "id": "MapUniqueMerchant02_Farmland",
+    "area": "Merchant's Campsite",
+    "file": "metadata/environmentsettings/maps/uniquemerchant02_farmland.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act1/G1_13_1_The_Village_Road",
+    "audio": "/Environment/4.0/Part1/Act1/G1_13_1_The_Village_Road.env",
+    "cube": "Art/2DArt/Cubemaps/G1-13-1v3_diffuse.dds"
+  },
+  {
+    "id": "Map_HildaCampsite",
+    "area": "Hilda's Campsite",
+    "file": "metadata/environmentsettings/maps/hildacamp.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Woodland/MapWoodland",
+    "audio": "/Environment/Endgame/Maps/Woodland/Map_Woodland.env",
+    "cube": "Art/2DArt/Cubemaps/woodlandv2_diffuse.dds"
+  },
+  {
+    "id": "MapUniqueMerchant03_Beach",
+    "area": "Moment of Zen",
+    "file": "metadata/environmentsettings/maps/uniquemerchant03_beach.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/UniqueMerchantBeach/MapUniqueMerchantBeach",
+    "audio": "/Environment/Endgame/Maps/UniqueMerchantBeach/Map_UniqueMerchantBeach.env",
+    "cube": "Art/2DArt/Cubemaps/ehingen_hillside_02_1k copy_sunless_diffuse.dds"
+  },
+  {
+    "id": "MapUniqueMerchant03_Tropical",
+    "area": "Moment of Zen",
+    "file": "metadata/environmentsettings/maps/uniquemerchant03_tropical.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Endgame/Maps/UniqueMerchantTropical/MapUniqueMerchantTropical",
+    "audio": "/Environment/Endgame/Maps/UniqueMerchantTropical/Map_UniqueMerchantTropical.env",
+    "cube": "Art/2DArt/Cubemaps/G4-3-1v5_diffuse.dds"
+  },
+  {
+    "id": "MapUniqueMerchant03_Raft",
+    "area": "Moment of Zen",
+    "file": "metadata/environmentsettings/maps/uniquemerchant03_raft.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Endgame/Maps/UniqueMerchantRaft/MapUniqueMerchantRaft",
+    "audio": "/Environment/Endgame/Maps/UniqueMerchantRaft/Map_UniqueMerchantRaft.env",
+    "cube": "Art/2DArt/Cubemaps/G4-6v10_diffuse.dds"
+  },
+  {
+    "id": "MapUniqueMerchant04_PirateShip",
+    "area": "The Voyage",
+    "file": "metadata/environmentsettings/maps/uniquemerchant03_tropical.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Endgame/Maps/UniqueMerchantTropical/MapUniqueMerchantTropical",
+    "audio": "/Environment/Endgame/Maps/UniqueMerchantTropical/Map_UniqueMerchantTropical.env",
+    "cube": "Art/2DArt/Cubemaps/G4-3-1v5_diffuse.dds"
+  },
+  {
+    "id": "MapUniqueWildwood",
+    "area": "The Viridian Wildwood",
+    "file": "metadata/environmentsettings/maps/uniquewildwood.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/UniqueWildwood/MapUniqueWildwood",
+    "audio": "/Environment/Endgame/Maps/UniqueWildwood/Map_UniqueWildwood.env",
+    "cube": "Art/2DArt/Cubemaps/wildwoodv1_diffuse.dds"
+  },
+  {
+    "id": "MapUniqueFreight_",
+    "area": "Freight",
+    "file": "metadata/environmentsettings/maps/freight.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Freight/MapFreight",
+    "audio": "event:/Environment/Endgame/Maps/Freight/Map_Freight.env",
+    "cube": "Art/2DArt/Cubemaps/ehingen_hillside_02_1k copy_diffuse.dds"
+  },
+  {
+    "id": "MapUberBoss_IronCitadel",
+    "area": "The Iron Citadel",
+    "file": "metadata/environmentsettings/maps/ubercount.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Part1/Act1/G1_15_The_Iron_Manor",
+    "audio": "event:/Environment/4.0/Part1/Act1/G1_15_The_Iron_Manor.env",
+    "cube": "Art/2DArt/Cubemaps/G4-12-2v2_diffuse.dds"
+  },
+  {
+    "id": "MapUberBoss_CopperCitadel",
+    "area": "The Copper Citadel",
+    "file": "metadata/environmentsettings/maps/uberperennialking.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Endgame/Maps/UberBoss/CopperCitadel/MapCopperCitadel",
+    "audio": "/Environment/Endgame/Maps/UberBoss/CopperCitadel/Map_CopperCitadel.env",
+    "cube": "Art/2DArt/Cubemaps/G2-town_v4_diffuse.dds"
+  },
+  {
+    "id": "MapUberBoss_StoneCitadel",
+    "area": "The Stone Citadel",
+    "file": "metadata/environmentsettings/maps/uberdoryani.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Endgame/Maps/UberBoss/StoneCitadel/MapStoneCitadel",
+    "audio": "/Environment/Endgame/Maps/UberBoss/StoneCitadel/Map_StoneCitadel.env",
+    "cube": "Art/2DArt/Cubemaps/G3-6-1v3_diffuse.dds"
+  },
+  {
+    "id": "MapUberBoss_JadeCitadel",
+    "area": "The Jade Isles",
+    "file": "metadata/environmentsettings/maps/ubertavakai.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Part1/Act4/G4_11_1B_Ngati_Tenua_Corrupted",
+    "audio": "/Environment/4.0/Part1/Act4/G4_11_1B_Ngati_Tenua_Corrupted.env",
+    "cube": "Art/2DArt/Cubemaps/G4-11-1v1_diffuse.dds"
+  },
+  {
+    "id": "MapUberBoss_Monolith",
+    "area": "The Burning Monolith",
+    "file": "metadata/environmentsettings/gallows/endgame/sacredflame.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Pinnacle/PrecursorQuestline/BossArenas/ArbiterOfAsh/ArbiterOfAsh",
+    "audio": "event:/Environment/Endgame/Pinnacle/BossArenas/ArbiterOfAsh.env",
+    "cube": "Art/2DArt/Cubemaps/G3-3v2_diffuse.dds"
+  },
+  {
+    "id": "MapUberBoss_FallenStar",
+    "area": "Ruins of Kingsmarch",
+    "file": "metadata/environmentsettings/gallows/endgame/fallenstar.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Leagues/Expedition/Hub/Expedition_Hub",
+    "audio": "event:/Environment/Leagues/Expedition/Hub/Expedition_Hub.env",
+    "cube": "Art/2DArt/Cubemaps/G1-1v2_diffuse.dds"
+  },
+  {
+    "id": "MapUberBoss_Delirium",
+    "area": "The Withered Willow",
+    "file": "metadata/environmentsettings/gallows/endgame/deliriumpinnacle.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Leagues/Delirium/Hub/Delirium_Hub",
+    "audio": "event:/Environment/Leagues/Delirium/Delirium_Hub.env",
+    "cube": "Art/2DArt/Cubemaps/G1-6v2_diffuse.dds"
+  },
+  {
+    "id": "MapUberBoss_Ritual",
+    "area": "Caer Tarth",
+    "file": "metadata/environmentsettings/gallows/endgame/ritualpinnacle.env",
+    "sky": "alpine",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Leagues/Ritual/Hub/Ritual_Hub",
+    "audio": "event:/Environment/Leagues/Ritual/Hub/Ritual_Hub_Entrance.env",
+    "cube": "Art/2DArt/Cubemaps/ritualv3_diffuse.dds"
+  },
+  {
+    "id": "MapUberBoss_Divinity",
+    "area": "The Origin Tower",
+    "file": "metadata/environmentsettings/gallows/endgame/divinity.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Pinnacle/PrecursorQuestline/BossArenas/ArbiterOfDivinity/ArbiterOfDivinity",
+    "audio": "event:/Environment/Endgame/Pinnacle/BossArenas/ArbiterOfDivinity.env",
+    "cube": "Art/2DArt/Cubemaps/G1-1v4_diffuse.dds"
+  },
+  {
+    "id": "MapUberBoss_IronCitadel_Quest",
+    "area": "Western Enigma Chamber",
+    "file": "metadata/environmentsettings/maps/ubercount.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Part1/Act1/G1_15_The_Iron_Manor",
+    "audio": "event:/Environment/4.0/Part1/Act1/G1_15_The_Iron_Manor.env",
+    "cube": "Art/2DArt/Cubemaps/G4-12-2v2_diffuse.dds"
+  },
+  {
+    "id": "MapUberBoss_CopperCitadel_Quest",
+    "area": "The Copper Citadel",
+    "file": "metadata/environmentsettings/maps/uberperennialking.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Endgame/Maps/UberBoss/CopperCitadel/MapCopperCitadel",
+    "audio": "/Environment/Endgame/Maps/UberBoss/CopperCitadel/Map_CopperCitadel.env",
+    "cube": "Art/2DArt/Cubemaps/G2-town_v4_diffuse.dds"
+  },
+  {
+    "id": "MapUberBoss_StoneCitadel_Quest",
+    "area": "Eastern Enigma Chamber",
+    "file": "metadata/environmentsettings/maps/uberdoryani.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Endgame/Maps/UberBoss/StoneCitadel/MapStoneCitadel",
+    "audio": "/Environment/Endgame/Maps/UberBoss/StoneCitadel/Map_StoneCitadel.env",
+    "cube": "Art/2DArt/Cubemaps/G3-6-1v3_diffuse.dds"
+  },
+  {
+    "id": "ExpeditionLogBook_Peninsula",
+    "area": "Craggy Peninsula",
+    "file": "metadata/environmentsettings/gallows/leagues/expedition_peninsula.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Leagues/Expedition/Logbooks/Peninsula/Logbook_Peninsula",
+    "audio": "Environment/Leagues/Expedition/Logbooks/Logbook_Peninsula.env",
+    "cube": "Art/2DArt/Cubemaps/G4-7v4a_diffuse.dds"
+  },
+  {
+    "id": "ExpeditionLogBook_Tropical",
+    "area": "Lush Isle",
+    "file": "metadata/environmentsettings/gallows/leagues/expedition_tropical.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Leagues/Expedition/Logbooks/Tropical/Logbook_Tropical",
+    "audio": "Environment/Leagues/Expedition/Logbooks/Logbook_Tropical.env",
+    "cube": "Art/2DArt/Cubemaps/G4-3-1v5_diffuse.dds"
+  },
+  {
+    "id": "ExpeditionLogBook_Tundra",
+    "area": "Frigid Bluffs",
+    "file": "metadata/environmentsettings/gallows/leagues/expedition_tundra.env",
+    "sky": "alpine",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Leagues/Expedition/Logbooks/Tundra/Logbook_Tundra",
+    "audio": "Environment/Leagues/Expedition/Logbooks/Logbook_Tundra.env",
+    "cube": "Art/2DArt/Cubemaps/G4-2-2v2_diffuse.dds"
+  },
+  {
+    "id": "ExpeditionLogBook_Atoll",
+    "area": "Barren Atoll",
+    "file": "metadata/environmentsettings/gallows/leagues/expedition_atoll.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Leagues/Expedition/Logbooks/Atoll/Logbook_Atoll",
+    "audio": "Environment/Leagues/Expedition/Logbooks/Logbook_Atoll.env",
+    "cube": "Art/2DArt/Cubemaps/G4-3-1v5_diffuse.dds"
+  },
+  {
+    "id": "ExpeditionLogBook_Digsite",
+    "area": "Exhumed Ruins",
+    "file": "metadata/environmentsettings/gallows/leagues/expedition_digsite.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Leagues/Expedition/Logbooks/Digsite/Logbook_Digsite",
+    "audio": "Environment/Leagues/Expedition/Logbooks/Logbook_Digsite.env",
+    "cube": "Art/2DArt/Cubemaps/fortressv1_diffuse.dds"
+  },
+  {
+    "id": "ExpeditionLogBook_Reef",
+    "area": "Bleached Shoals",
+    "file": "metadata/environmentsettings/gallows/leagues/expedition_reef.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Leagues/Expedition/Logbooks/Reef/Logbook_Reef",
+    "audio": "Environment/Leagues/Expedition/Logbooks/Logbook_Reef.env",
+    "cube": "Art/2DArt/Cubemaps/G4-3-1v5_diffuse.dds"
+  },
+  {
+    "id": "ExpeditionLogBook_Wastes",
+    "area": "Scorched Cay",
+    "file": "metadata/environmentsettings/gallows/leagues/expedition_wastes.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Leagues/Expedition/Logbooks/Wastes/Logbook_Wastes",
+    "audio": "Environment/Leagues/Expedition/Logbooks/Logbook_Wastes.env",
+    "cube": "Art/2DArt/Cubemaps/G1-13-1v2_diffuse.dds"
+  },
+  {
+    "id": "ExpeditionLogBook_Heath",
+    "area": "Moor of Fallen Skies",
+    "file": "metadata/environmentsettings/gallows/leagues/expedition_heath.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act4/G4_10_1_Precursor_Ruins",
+    "audio": "/Environment/4.0/Part1/Act4/G4_10_1_Precursor_Ruins.env",
+    "cube": "Art/2DArt/Cubemaps/G3-3v3_diffuse.dds"
+  },
+  {
+    "id": "ExpeditionLogBook_Basin",
+    "area": "Stagnant Basin",
+    "file": "metadata/environmentsettings/gallows/leagues/expedition_basin.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Leagues/Expedition/Logbooks/Basin/Logbook_Basin",
+    "audio": "Environment/Leagues/Expedition/Logbooks/Logbook_Basin.env",
+    "cube": "Art/2DArt/Cubemaps/basinv3_diffuse.dds"
+  },
+  {
+    "id": "ExpeditionLogBook_Gully",
+    "area": "Sloughed Gully",
+    "file": "metadata/environmentsettings/gallows/leagues/expedition_gully.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Leagues/Expedition/Logbooks/Gully/Logbook_Gully",
+    "audio": "Environment/Leagues/Expedition/Logbooks/Logbook_Gully.env",
+    "cube": "Art/2DArt/Cubemaps/G3-3v2_diffuse.dds"
+  },
+  {
+    "id": "ExpeditionLogBook_Prairie",
+    "area": "Grazed Prairie",
+    "file": "metadata/environmentsettings/gallows/leagues/expedition_prairie.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Leagues/Expedition/Logbooks/Prairie/Logbook_Prairie",
+    "audio": "Environment/Leagues/Expedition/Logbooks/Logbook_Prairie.env",
+    "cube": "Art/2DArt/Cubemaps/G3-3v3_diffuse.dds"
+  },
+  {
+    "id": "ExpeditionSubArea_Cavern",
+    "area": "Smuggler's Den",
+    "file": "metadata/environmentsettings/gallows/leagues/expedition_cavern_subarea.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Leagues/Expedition/Logbooks/Subareas/Cavern/Subarea_Cavern",
+    "audio": "Environment/Leagues/Expedition/Logbooks/Subareas/Subarea_Cavern.env",
+    "cube": "Art/2DArt/Cubemaps/studio_small_06_G5_singlelight charcoal_diffuse.dds"
+  },
+  {
+    "id": "ExpeditionSubArea_Kalguur",
+    "area": "Runic Catacombs",
+    "file": "metadata/environmentsettings/gallows/leagues/expedition_kalguur_subarea.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Leagues/Expedition/BossArenas/KalguurSubArea/KalguurSubArea",
+    "audio": "/Environment/Leagues/Expedition/BossArenas/Medved_Island_Inside.env",
+    "cube": "Art/2DArt/Cubemaps/studio_small_06_G5_singlelight charcoalG1_10_diffuse.dds"
+  },
+  {
+    "id": "ExpeditionSubArea_Kalguur_Act1",
+    "area": "Lost Catacombs",
+    "file": "metadata/environmentsettings/gallows/leagues/expedition_kalguur_subarea_act1.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Leagues/Expedition/Dungeons/Act1/A1KalguurDungeon",
+    "audio": "/Environment/Leagues/Expedition/BossArenas/Medved_Island_Inside.env",
+    "cube": "Art/2DArt/Cubemaps/studio_small_06_G5_singlelight charcoalG1_10_diffuse.dds"
+  },
+  {
+    "id": "ExpeditionSubArea_Kalguur_Act2",
+    "area": "Skull of the Titan",
+    "file": "metadata/environmentsettings/gallows/leagues/expedition_kalguur_subarea_act2.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Leagues/Expedition/Dungeons/Act2/A2KalguurDungeon",
+    "audio": "/Environment/Leagues/Expedition/BossArenas/Medved_Island_Inside.env",
+    "cube": "Art/2DArt/Cubemaps/studio_small_06_G5_singlelight charcoalG1_10_diffuse.dds"
+  },
+  {
+    "id": "ExpeditionSubArea_Kalguur_Act3",
+    "area": "Mystic Refuge",
+    "file": "metadata/environmentsettings/gallows/leagues/expedition_kalguur_subarea_act3.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Leagues/Expedition/Dungeons/Act3/A3KalguurDungeon",
+    "audio": "/Environment/Leagues/Expedition/BossArenas/Medved_Island_Inside.env",
+    "cube": "Art/2DArt/Cubemaps/studio_small_06_G5_singlelight charcoalG1_10_diffuse.dds"
+  },
+  {
+    "id": "ExpeditionSubArea_Kalguur_Act4",
+    "area": "Deserted Post",
+    "file": "metadata/environmentsettings/gallows/leagues/expedition_kalguur_subarea_act4.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Leagues/Expedition/Dungeons/Act4/A4KalguurDungeon",
+    "audio": "/Environment/Leagues/Expedition/BossArenas/Medved_Island_Inside.env",
+    "cube": "Art/2DArt/Cubemaps/studio_small_06_G5_singlelight charcoalG1_10_diffuse.dds"
+  },
+  {
+    "id": "ExpeditionSubArea_OlrothBoss",
+    "area": "Obscure Island",
+    "file": "metadata/environmentsettings/gallows/leagues/expedition_olroth_entrance.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "",
+    "audio": "",
+    "cube": "Art/2DArt/Cubemaps/studio_small_06_G5_singlelight charcoalG1_10_diffuse.dds"
+  },
+  {
+    "id": "ExpeditionSubArea_UhtredBoss",
+    "area": "Secluded Temple",
+    "file": "metadata/environmentsettings/gallows/leagues/expedition_uhtred_entrance.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Leagues/Expedition/BossArenas/UhtredIsland/Expedition_UhtredIsland",
+    "audio": "event:/Environment/Leagues/Expedition/BossArenas/Uhtred_Island_Outside.env",
+    "cube": "Art/2DArt/Cubemaps/studio_small_06_G5_singlelight charcoalG1_10_diffuse.dds"
+  },
+  {
+    "id": "ExpeditionSubArea_VoranaBoss",
+    "area": "Mournful Cliffside",
+    "file": "metadata/environmentsettings/gallows/leagues/expedition_vorana_entrance.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Leagues/Expedition/BossArenas/VoranaIsland/Vorana_Island_Outside_Amb",
+    "audio": "/Environment/Leagues/Expedition/BossArenas/Vorana_Island_Outside.env",
+    "cube": "Art/2DArt/Cubemaps/G3-3v3_diffuse.dds"
+  },
+  {
+    "id": "ExpeditionSubArea_MedvedBoss",
+    "area": "Sprawling Jungle",
+    "file": "metadata/environmentsettings/gallows/leagues/expedition_medved_entrance.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Leagues/Expedition/BossArenas/MedvedIsland/Medved_Island_Outside_Amb",
+    "audio": "/Environment/Leagues/Expedition/BossArenas/Medved_Island_Outside.env",
+    "cube": "Art/2DArt/Cubemaps/G4-11-1v2_diffuse.dds"
+  },
+  {
+    "id": "ExpeditionSubArea_BlackKnightBoss",
+    "area": "Tomb of the Fallen Knight",
+    "file": "metadata/environmentsettings/gallows/leagues/expedition_kalguur_subarea.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Leagues/Expedition/BossArenas/KalguurSubArea/KalguurSubArea",
+    "audio": "/Environment/Leagues/Expedition/BossArenas/Medved_Island_Inside.env",
+    "cube": "Art/2DArt/Cubemaps/studio_small_06_G5_singlelight charcoalG1_10_diffuse.dds"
+  },
+  {
+    "id": "ExpeditionSubArea_Precursor",
+    "area": "Ancient Cache",
+    "file": "metadata/environmentsettings/gallows/leagues/expedition_precursor_subarea.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Pinnacle/PrecursorQuestline/Reactors/PrecursorReactors",
+    "audio": "event:/Environment/Endgame/Pinnacle/Reactors/Reactors_Inside.env",
+    "cube": "Art/2DArt/Cubemaps/G4-12-2v2_diffuse.dds"
+  },
+  {
+    "id": "ExpeditionSubArea_Lair",
+    "area": "Rancid Nest",
+    "file": "metadata/environmentsettings/gallows/leagues/expedition_lair_subarea.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act1/G1_3_Mud_Burrow",
+    "audio": "/Environment/4.0/Part1/Act1/G1_3_Mud_Burrow.env",
+    "cube": "Art/2DArt/Cubemaps/G1-3v6_diffuse.dds"
+  },
+  {
+    "id": "ExpeditionSubArea_Siren",
+    "area": "Hidden Aquifer",
+    "file": "metadata/environmentsettings/gallows/leagues/expedition_siren_sidearea.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Leagues/Expedition/Logbooks/Subareas/Siren/Subarea_Siren",
+    "audio": "Environment/Leagues/Expedition/Logbooks/Subareas/Subarea_Siren.env",
+    "cube": "Art/2DArt/Cubemaps/G4-3-2v4c_diffuse.dds"
+  },
+  {
+    "id": "ExpeditionSubArea_Volcano",
+    "area": "Sulphur Mines",
+    "file": "metadata/environmentsettings/gallows/leagues/expedition_volcano_subarea.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Leagues/Expedition/Logbooks/Subareas/Volcano/Subarea_Volcano",
+    "audio": "Environment/Leagues/Expedition/Logbooks/Subareas/Subarea_Volcano.env",
+    "cube": "Art/2DArt/Cubemaps/studio_small_06_G5_singlelight charcoal_diffuse.dds"
+  },
+  {
+    "id": "ExpeditionSubArea_Vein",
+    "area": "Gilded Deposit",
+    "file": "metadata/environmentsettings/gallows/leagues/expedition_vein_subarea.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act2/G2_10_2_The_Foundry",
+    "audio": "/Environment/4.0/Part1/Act2/G2_10_2_The_Foundry.env",
+    "cube": "Art/2DArt/Cubemaps/studio_small_06_G5_singlelight charcoal_diffuse.dds"
+  },
+  {
+    "id": "ExpeditionSubArea_Laboratory",
+    "area": "Decayed Laboratory",
+    "file": "metadata/environmentsettings/gallows/leagues/expedition_laboratory_subarea.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act3/G3_4_Snake_Pit",
+    "audio": "Audio/Environment/4.0/Part1/Act3/G3_4_Snake_Pit.env",
+    "cube": "Art/2DArt/Cubemaps/G3-4v1_diffuse.dds"
+  },
+  {
+    "id": "ExpeditionSubArea_Sanctuary",
+    "area": "Tranquil Chamber",
+    "file": "metadata/environmentsettings/gallows/leagues/expedition_sanctuary_subarea.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act4/G4_4_1_Hinekora's_Passage",
+    "audio": "/Environment/4.0/Part1/Act4/G4_4_1_Hinekora's_Passage_Main.env",
+    "cube": "Art/2DArt/Cubemaps/G4-4-1-1v3_diffuse.dds"
+  },
+  {
+    "id": "ExpeditionSubArea_Fissure",
+    "area": "Stale Crevice",
+    "file": "metadata/environmentsettings/gallows/leagues/expedition_fissure_subarea.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act1/G1_6_Grim_Tangle",
+    "audio": "/Environment/4.0/Part1/Act1/G1_6_Grim_Tangle.env",
+    "cube": "Art/2DArt/Cubemaps/G1-6v2_diffuse.dds"
+  },
+  {
+    "id": "ExpeditionSubArea_Catacomb",
+    "area": "Derelict Catacombs",
+    "file": "metadata/environmentsettings/gallows/leagues/expedition_catacomb_subarea.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act1/G1_9_The_Tomb",
+    "audio": "/Environment/4.0/Part1/Act1/G1_9_The_Tomb.env",
+    "cube": "Art/2DArt/Cubemaps/studio_small_06_G5_singlelight charcoal_diffuse.dds"
+  },
+  {
+    "id": "ExpeditionSubArea_Pond",
+    "area": "Famed Pond",
+    "file": "metadata/environmentsettings/gallows/leagues/expedition_pond_subarea.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Leagues/Expedition/Logbooks/Subareas/Cavern/Subarea_Cavern",
+    "audio": "Environment/Leagues/Expedition/Logbooks/Subareas/Subarea_Cavern.env",
+    "cube": "Art/2DArt/Cubemaps/studio_small_06_G5_singlelight charcoal_diffuse.dds"
+  },
+  {
+    "id": "ExpeditionLeagueBoss",
+    "area": "Kalguuran Tomb",
+    "file": "metadata/environmentsettings/gallows/leagues/expedition_kalguur_subarea.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Leagues/Expedition/BossArenas/KalguurSubArea/KalguurSubArea",
+    "audio": "/Environment/Leagues/Expedition/BossArenas/Medved_Island_Inside.env",
+    "cube": "Art/2DArt/Cubemaps/studio_small_06_G5_singlelight charcoalG1_10_diffuse.dds"
+  },
+  {
+    "id": "Delirium_Act1Town_Quest",
+    "area": "Simulacrum of Delusion",
+    "file": "metadata/environmentsettings/gallows/leagues/delirium_act1town.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Leagues/Delirium/Simulacrum/Act1/Delirium_SimulacrumA1",
+    "audio": "event:/Environment/Leagues/Delirium/Delirium_Simulacrum.env",
+    "cube": "Art/2DArt/Cubemaps/G4-11-2v9_diffuse.dds"
+  },
+  {
+    "id": "Delirium_Act1Town",
+    "area": "Simulacrum of Delusion",
+    "file": "metadata/environmentsettings/gallows/leagues/delirium_act1town.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Leagues/Delirium/Simulacrum/Act1/Delirium_SimulacrumA1",
+    "audio": "event:/Environment/Leagues/Delirium/Delirium_Simulacrum.env",
+    "cube": "Art/2DArt/Cubemaps/G4-11-2v9_diffuse.dds"
+  },
+  {
+    "id": "Delirium_Act2Reveal",
+    "area": "Garukhan's Tomb",
+    "file": "metadata/environmentsettings/gallows/leagues/delirium_act2reveal.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act2/G2_Town_Worship",
+    "audio": "/Environment/4.0/Part1/Act2/G2_Town_The_Ardura_Caravan.env",
+    "cube": "Art/2DArt/Cubemaps/G2-13-4v1_diffuse.dds"
+  },
+  {
+    "id": "Delirium_Act3Town",
+    "area": "Sunken Pyramid",
+    "file": "metadata/environmentsettings/gallows/leagues/delirium_act3town.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act3/G3_3_Jungle_Depths",
+    "audio": "Audio/Environment/4.0/Part1/Act3/G3_3_Jungle_Depths.env",
+    "cube": "Art/2DArt/Cubemaps/G3-3v3_diffuse.dds"
+  },
+  {
+    "id": "Delirium_VastiriOutskirts",
+    "area": "[DNT-UNUSED] Vastiri Outpost",
+    "file": "metadata/environmentsettings/gallows/leagues/delirium_vastirioutskirts.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act2/G2_1_Vastiri_Outskirts",
+    "audio": "/Environment/4.0/Part1/Act2/G2_1_Vastiri_Outskirts.env",
+    "cube": "Art/2DArt/Cubemaps/G2-1v1_diffuse.dds"
+  },
+  {
+    "id": "Delirium_HungerBoss",
+    "area": "Loathsome Mire",
+    "file": "metadata/environmentsettings/gallows/leagues/delirium_hungerboss.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Leagues/Delirium/SeethingChyme/SeethingChyme",
+    "audio": "event:/Environment/Leagues/Delirium/Delirium_SeethingChyme.env",
+    "cube": "Art/2DArt/Cubemaps/hungerbossv1_diffuse.dds"
+  },
+  {
+    "id": "BreachDomain_01",
+    "area": "Twisted Domain",
+    "file": "metadata/environmentsettings/gallows/leagues/breachdomain_01.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Leagues/Breach/TwistedDomain/BreachTwistedDomain",
+    "audio": "/Environment/Leagues/Breach/Breach_TwistedDomain.env",
+    "cube": "Art/2DArt/Cubemaps/Breachv2_diffuse.dds"
+  },
+  {
+    "id": "ChayulaLeague",
+    "area": "Monastery of the Keepers",
+    "file": "metadata/environmentsettings/leaguebreach_monastery.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Leagues/Breach/HubMonastery/BreachTwoHubMonastery",
+    "audio": "",
+    "cube": "Art/2DArt/Cubemaps/G4-townv1_diffuse.dds"
+  },
+  {
+    "id": "ChayulaLeague_Tower",
+    "area": "Hive Fortress",
+    "file": "metadata/environmentsettings/leaguechayula_tower.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Leagues/Breach/Breachstalk/Breachstalk",
+    "audio": "/Environment/Leagues/Breach/Breach_Breachstalk.env",
+    "cube": "Art/2DArt/Cubemaps/Breachv2_diffuse.dds"
+  },
+  {
+    "id": "ChayulaLeague_TowerBoss",
+    "area": "Hive Colony",
+    "file": "metadata/environmentsettings/leaguechayula_tower.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Leagues/Breach/Breachstalk/Breachstalk",
+    "audio": "/Environment/Leagues/Breach/Breach_Breachstalk.env",
+    "cube": "Art/2DArt/Cubemaps/Breachv2_diffuse.dds"
+  },
+  {
+    "id": "RitualLeagueBoss",
+    "area": "Crux of Nothingness",
+    "file": "metadata/environmentsettings/gallows/leagues/ritual_bossarena.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Leagues/Ritual/CruxOfNothingness/Ritual_CruxOfNothingness",
+    "audio": "event:/Environment/Leagues/Ritual/CruxOfNothingness/Ritual_CruxOfNothingness.env",
+    "cube": "Art/2DArt/Cubemaps/G4-5-1v3a_diffuse.dds"
+  },
+  {
+    "id": "Abyss_Intro",
+    "area": "Lightless Passage",
+    "file": "metadata/environmentsettings/gallows/leagues/abyss_intro.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Leagues/Abyss/Intro/Abyss_Intro",
+    "audio": "/Environment/Leagues/Abyss/Abyss_Intro.env",
+    "cube": "Art/2DArt/Cubemaps/abyssv3_diffuse.dds"
+  },
+  {
+    "id": "Abyss_Hub",
+    "area": "The Well of Souls",
+    "file": "metadata/environmentsettings/gallows/leagues/abyss_hub.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Leagues/Abyss/Hub/Abyss_Hub",
+    "audio": "/Environment/Leagues/Abyss/Abyss_Hub.env",
+    "cube": "Art/2DArt/Cubemaps/abyssv3_diffuse.dds"
+  },
+  {
+    "id": "Abyss_Depths1",
+    "area": "Abyssal Depths",
+    "file": "metadata/environmentsettings/gallows/leagues/abyss_abyssalcity.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Leagues/Abyss/City/Abyss_Depths",
+    "audio": "/Environment/Leagues/Abyss/Abyss_Depths.env",
+    "cube": "Art/2DArt/Cubemaps/abyssv8_diffuse.dds"
+  },
+  {
+    "id": "Abyss_Depths2",
+    "area": "Abyssal Depths",
+    "file": "metadata/environmentsettings/gallows/leagues/abyss_abyssalcity.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Leagues/Abyss/City/Abyss_Depths",
+    "audio": "/Environment/Leagues/Abyss/Abyss_Depths.env",
+    "cube": "Art/2DArt/Cubemaps/abyssv8_diffuse.dds"
+  },
+  {
+    "id": "Abyss_Depths3",
+    "area": "Abyssal Depths",
+    "file": "metadata/environmentsettings/gallows/leagues/abyss_abyssalcity.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Leagues/Abyss/City/Abyss_Depths",
+    "audio": "/Environment/Leagues/Abyss/Abyss_Depths.env",
+    "cube": "Art/2DArt/Cubemaps/abyssv8_diffuse.dds"
+  },
+  {
+    "id": "Abyss_Boss1",
+    "area": "Lightless Void",
+    "file": "metadata/environmentsettings/gallows/leagues/abyss_abyssalcity.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Leagues/Abyss/City/Abyss_Depths",
+    "audio": "/Environment/Leagues/Abyss/Abyss_Depths.env",
+    "cube": "Art/2DArt/Cubemaps/abyssv8_diffuse.dds"
+  },
+  {
+    "id": "Abyss_Boss2",
+    "area": "Dark Domain",
+    "file": "metadata/environmentsettings/gallows/leagues/abyss_abyssalcity.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Leagues/Abyss/City/Abyss_Depths",
+    "audio": "/Environment/Leagues/Abyss/Abyss_Depths.env",
+    "cube": "Art/2DArt/Cubemaps/abyssv8_diffuse.dds"
+  },
+  {
+    "id": "Abyss_Pinnacle",
+    "area": "The Well of Souls",
+    "file": "metadata/environmentsettings/gallows/leagues/abyss_pinnacleboss.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Leagues/Abyss/PinnacleArena/Abyss_PinnacleArena",
+    "audio": "/Environment/Leagues/Abyss/Abyss_PinnacleArena.env",
+    "cube": "Art/2DArt/Cubemaps/abyssv8_diffuse.dds"
+  },
+  {
+    "id": "BossRush_Area1",
+    "area": "Boss Rush Area 1",
+    "file": "metadata/environmentsettings/gallows/4_3_1.env",
+    "sky": "coast",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Part1/Act4/G4_3_1_Tropical_Island",
+    "audio": "Audio/Environment/4.0/Part1/Act4/G4_3_1_Tropical_Island.env",
+    "cube": "Art/2DArt/Cubemaps/G4-3-1v5_diffuse.dds"
+  },
+  {
+    "id": "BossRush_Area2",
+    "area": "Boss Rush Area 2",
+    "file": "metadata/environmentsettings/gallows/3_3.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act3/G3_3_Jungle_Depths",
+    "audio": "Audio/Environment/4.0/Part1/Act3/G3_3_Jungle_Depths.env",
+    "cube": "Art/2DArt/Cubemaps/G3-3v2_diffuse.dds"
+  },
+  {
+    "id": "BossRush_Area3",
+    "area": "Boss Rush Area 3",
+    "file": "metadata/environmentsettings/gallows/4_4_2.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act4/G4_4_2_Halls_Of_The_Dead",
+    "audio": "/Environment/4.0/Part1/Act4/G4_4_2_Halls_Of_The_Dead.env",
+    "cube": "Art/2DArt/Cubemaps/G4-4-1-1v3_diffuse.dds"
+  },
+  {
+    "id": "G_Endgame_Town",
+    "area": "The Ziggurat Refuge",
+    "file": "metadata/environmentsettings/gallows/3_13.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Town/EndgameTown",
+    "audio": "/Environment/Endgame/Town/Endgame_Town.env",
+    "cube": "Art/2DArt/Cubemaps/G3_12v3_diffuse.dds"
+  },
+  {
+    "id": "IncursionTemplePresent",
+    "area": "Lost Temple",
+    "file": "metadata/environmentsettings/gallows/leagues/incursion_main_present.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Leagues/Incursion/General/Incursion_General",
+    "audio": "/Environment/Leagues/Incursion/Incursion_General.env",
+    "cube": "Art/2DArt/Cubemaps/incursionv01_diffuse.dds"
+  },
+  {
+    "id": "IncursionTemple",
+    "area": "Atziri's Temple",
+    "file": "metadata/environmentsettings/gallows/leagues/incursion_main.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Leagues/Incursion/General/Incursion_General",
+    "audio": "/Environment/Leagues/Incursion/Incursion_General.env",
+    "cube": "Art/2DArt/Cubemaps/studio_small_06_G5_singlelight_diffuse.dds"
+  },
+  {
+    "id": "IncursionHub",
+    "area": "Vaal Ruins",
+    "file": "metadata/environmentsettings/gallows/leagues/incursion_hub.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Leagues/Incursion/Hub/Incursion_Hub",
+    "audio": "/Environment/Leagues/Incursion/Incursion_Hub.env",
+    "cube": "Art/2DArt/Cubemaps/G3-6-1v3_diffuse.dds"
+  },
+  {
+    "id": "IncursionHubEndgame",
+    "area": "Vaal Ruins",
+    "file": "metadata/environmentsettings/gallows/leagues/incursion_hub.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Leagues/Incursion/Hub/Incursion_Hub",
+    "audio": "/Environment/Leagues/Incursion/Incursion_Hub.env",
+    "cube": "Art/2DArt/Cubemaps/G3-6-1v3_diffuse.dds"
+  },
+  {
+    "id": "DruidTrailer",
+    "area": "Druid Trailer",
+    "file": "metadata/environmentsettings/gallows/druidtrailer.env",
+    "sky": "night",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Part1/Act1/G1_7_1_Graveyard",
+    "audio": "/Environment/4.0/Part1/Act1/G1_7_1_Graveyard.env",
+    "cube": "Art/2DArt/Cubemaps/G1-1v5_diffuse.dds"
+  },
+  {
+    "id": "MapMothersoul_Male",
+    "area": "The Patriarch Halls",
+    "file": "metadata/environmentsettings/maps/mothersoul.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Pinnacle/PrecursorQuestline/Mothersoul/Mothersoul",
+    "audio": "event:/Environment/Endgame/Pinnacle/Mothersoul/Mothersoul.env",
+    "cube": "Art/2DArt/Cubemaps/G4-12-2v2_diffuse.dds"
+  },
+  {
+    "id": "MapMothersoul_Female",
+    "area": "The Matriarch Halls",
+    "file": "metadata/environmentsettings/maps/mothersoul.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Pinnacle/PrecursorQuestline/Mothersoul/Mothersoul",
+    "audio": "event:/Environment/Endgame/Pinnacle/Mothersoul/Mothersoul.env",
+    "cube": "Art/2DArt/Cubemaps/G4-12-2v2_diffuse.dds"
+  },
+  {
+    "id": "MapMothersoul_Male_Quest",
+    "area": "The Patriarch Halls",
+    "file": "metadata/environmentsettings/maps/mothersoul.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Pinnacle/PrecursorQuestline/Mothersoul/Mothersoul",
+    "audio": "event:/Environment/Endgame/Pinnacle/Mothersoul/Mothersoul.env",
+    "cube": "Art/2DArt/Cubemaps/G4-12-2v2_diffuse.dds"
+  },
+  {
+    "id": "MapMothersoul_Female_Quest",
+    "area": "The Matriarch Halls",
+    "file": "metadata/environmentsettings/maps/mothersoul.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Pinnacle/PrecursorQuestline/Mothersoul/Mothersoul",
+    "audio": "event:/Environment/Endgame/Pinnacle/Mothersoul/Mothersoul.env",
+    "cube": "Art/2DArt/Cubemaps/G4-12-2v2_diffuse.dds"
+  },
+  {
+    "id": "MapUniqueReactor_01",
+    "area": "Western Gateway",
+    "file": "metadata/environmentsettings/maps/uniquereactor01.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Pinnacle/PrecursorQuestline/Reactors/PrecursorReactors",
+    "audio": "event:/Environment/Endgame/Pinnacle/Reactors/Reactors_Inside.env",
+    "cube": "Art/2DArt/Cubemaps/G4-12-2v2_diffuse.dds"
+  },
+  {
+    "id": "MapUniqueReactor_02",
+    "area": "Ancient Gateway",
+    "file": "metadata/environmentsettings/maps/uniquereactor02.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Pinnacle/PrecursorQuestline/Reactors/PrecursorReactors",
+    "audio": "event:/Environment/Endgame/Pinnacle/Reactors/Reactors_Inside.env",
+    "cube": "Art/2DArt/Cubemaps/G4-12-2v2_diffuse.dds"
+  },
+  {
+    "id": "MapUniqueReactor_03",
+    "area": "Eastern Gateway",
+    "file": "metadata/environmentsettings/maps/uniquereactor03.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Pinnacle/PrecursorQuestline/Reactors/PrecursorReactors",
+    "audio": "event:/Environment/Endgame/Pinnacle/Reactors/Reactors_Inside.env",
+    "cube": "Art/2DArt/Cubemaps/G4-12-2v2_diffuse.dds"
+  },
+  {
+    "id": "MapUniqueReactor_04",
+    "area": "Site of the Chosen",
+    "file": "metadata/environmentsettings/maps/uniquereactor04.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Pinnacle/PrecursorQuestline/Reactors/PrecursorReactors",
+    "audio": "event:/Environment/Endgame/Pinnacle/Reactors/Reactors_Inside.env",
+    "cube": "Art/2DArt/Cubemaps/G4-12-2v2_diffuse.dds"
+  },
+  {
+    "id": "PrecursorVault",
+    "area": "Precursor Vault",
+    "file": "metadata/environmentsettings/gallows/endgame/precursorvault.env",
+    "sky": "",
+    "terrain": true,
+    "amb": "Audio/Sound Effects/Ambient/4.0/Endgame/Maps/UberBoss/MapMonolith",
+    "audio": "/Environment/Endgame/Maps/UberBoss/Map_Monolith.env",
+    "cube": "Art/2DArt/Cubemaps/G3-3v2_diffuse.dds"
+  },
+  {
+    "id": "MapUniqueInitialTower",
+    "area": "Precursor Tower",
+    "file": "metadata/environmentsettings/maps/mesa.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "amb": "event:/Sound Effects/Ambient/4.0/Endgame/Maps/Mesa/MapMesa",
+    "audio": "/Environment/Endgame/Maps/Mesa/Map_Mesa.env",
+    "cube": "Art/2DArt/Cubemaps/G2-8v1_diffuse.dds"
+  }
+]

@@ -1,0 +1,19 @@
+[
+  {
+    "label": "high-texture",
+    "character_follow": [
+      3645.6,
+      4189.9,
+      -250.0
+    ],
+    "radius": 1021.0,
+    "native_zoom": "+0x260 dist in =   200.00   +0x254 dist out =    2.667",
+    "trees": {
+      "rock_inliers": 26,
+      "treetop_edges": [
+        0,
+        0
+      ]
+    }
+  }
+]

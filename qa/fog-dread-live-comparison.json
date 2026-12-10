@@ -1,0 +1,26 @@
+[
+  {
+    "heading": -135,
+    "landmarks": 94,
+    "shift": 2.8799896240234375,
+    "distant_mean_delta": 25.572744273024778
+  },
+  {
+    "heading": -45,
+    "landmarks": 151,
+    "shift": 5.099019527435303,
+    "distant_mean_delta": 22.745273492286113
+  },
+  {
+    "heading": 45,
+    "landmarks": 61,
+    "shift": 2.036470890045166,
+    "distant_mean_delta": 30.882683496961196
+  },
+  {
+    "heading": 135,
+    "landmarks": 107,
+    "shift": 0.0,
+    "distant_mean_delta": 22.703824216923795
+  }
+]

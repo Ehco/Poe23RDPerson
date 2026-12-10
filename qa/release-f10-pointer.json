@@ -1,0 +1,49 @@
+{
+  "previous_mode": "Toggle",
+  "hover": {
+    "camera": {
+      "visible": true,
+      "cursor": true,
+      "point": [
+        1593,
+        652
+      ]
+    },
+    "controls": {
+      "visible": true,
+      "cursor": true,
+      "point": [
+        1728,
+        657
+      ]
+    },
+    "advanced": {
+      "visible": true,
+      "cursor": true,
+      "point": [
+        1593,
+        428
+      ]
+    },
+    "presets": {
+      "visible": true,
+      "cursor": true,
+      "point": [
+        1802,
+        354
+      ]
+    }
+  },
+  "look_up_reach": 4800,
+  "toggle": [
+    "locked",
+    "released after key up",
+    "stayed free",
+    "relocked on second tap"
+  ],
+  "hold": [
+    "locked",
+    "free while held",
+    "relocked on release"
+  ]
+}

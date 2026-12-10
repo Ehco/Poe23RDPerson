@@ -1,0 +1,48 @@
+{
+  "installed_skies": {
+    "coast": 60,
+    "red-vale": 60,
+    "ash": 5,
+    "night": 14,
+    "dreadnought": 66,
+    "alpine": 22
+  },
+  "terrain_extended": 503,
+  "unchanged_game_fog": 870,
+  "areas": {
+    "metadata/environmentsettings/gallows/1_2.env": {
+      "stock": 4440,
+      "installed": 19800,
+      "sky": "red-vale"
+    },
+    "metadata/environmentsettings/gallows/1_3.env": {
+      "stock": 3425.14794,
+      "installed": 19800,
+      "sky": "authored"
+    },
+    "metadata/environmentsettings/gallows/1_5.env": {
+      "stock": 3400,
+      "installed": 19800,
+      "sky": "red-vale"
+    },
+    "metadata/environmentsettings/hideouts/hideoutblankmountain.env": {
+      "stock": 7000,
+      "installed": 19800,
+      "sky": "alpine"
+    },
+    "metadata/environmentsettings/hideouts/hideoutdreadnought.env": {
+      "stock": 4000,
+      "installed": 19800,
+      "sky": "dreadnought"
+    }
+  },
+  "loaded_textures": {
+    "metadata/poe2tpcskies/dreadnought.dds": "7887f075c7eb392afdc187a76ca1dfd03f91385ca764f93a71ec0154b21a7214",
+    "metadata/poe2tpcskies/red-vale.dds": "00a98b6628bf6d5a3904b08bad570f503aac9cc43bb121c728ac7b062b2ae27e",
+    "metadata/poe2tpcskies/alpine.dds": "26176793cea727b9586f4c1989d05960a3780cdbb6185b27f8f57bfcccea0d42",
+    "metadata/poe2tpcskies/coast.dds": "1d09da94ddc6d496b0c98683320d2096c81f71cf7071806dc9370ecc30f3c569",
+    "metadata/poe2tpcskies/night.dds": "1d79c2c532b25d606ca0237a2801503dd90f7fdddeea8823b8218704d8e0f6dd",
+    "metadata/poe2tpcskies/ash.dds": "3959efbc83e2c5d7dccbd212b81940dd76e943eee9112596db1c6919a4d32356"
+  },
+  "original_digest": "47c172b3aa044ce79409f5b719d57e9048e6f6ae1368f34a3ea6e583a1c94402"
+}

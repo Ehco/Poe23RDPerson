@@ -42,7 +42,7 @@ def main() -> None:
 
     # wordmark + tagline
     center(d, 60, "Poe2Tpc", font("segoeuib.ttf", 52), GOLD)
-    center(d, 110, "Third-person camera  ·  13-sky area pack  ·  Path of Exile 2",
+    center(d, 110, "Third-person camera  ·  6-sky area pack  ·  Path of Exile 2",
            font("segoeui.ttf", 25), MUTED)
 
     # community note (purple)
@@ -61,10 +61,10 @@ def main() -> None:
     center(d, mid, "the safety of anybody who uses it — but we do use it ourselves,", box_f, RED)
     center(d, mid + 36, "if that says anything.", box_f, RED)
 
-    # 13-sky strip: top-centre crop of each source art (detail lives in the TOP half)
+    # 6-sky strip: top-centre crop of each source art (detail lives in the TOP half)
     cells = sorted(ART.glob("*.png"))
-    if len(cells) != 13:
-        raise SystemExit(f"expected 13 sky arts in {ART}, found {len(cells)}")
+    if len(cells) != 6:
+        raise SystemExit(f"expected 6 sky arts in {ART}, found {len(cells)}")
     cw, ch, gap = 96, 54, 7
     total = len(cells) * cw + (len(cells) - 1) * gap
     x0 = (W - total) // 2

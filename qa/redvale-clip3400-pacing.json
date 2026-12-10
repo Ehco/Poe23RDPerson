@@ -1,0 +1,11 @@
+{
+  "label": "redvale-clip3400",
+  "frames": 361,
+  "intervals_ms": [
+    16.67,
+    17.17,
+    17.58
+  ],
+  "over_33ms": 0,
+  "duration": 6.0
+}

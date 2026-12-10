@@ -1,0 +1,11 @@
+{
+  "label": "redvale-river-60",
+  "frames": 361,
+  "intervals_ms": [
+    16.66,
+    17.17,
+    17.39
+  ],
+  "over_33ms": 0,
+  "duration": 6.0
+}

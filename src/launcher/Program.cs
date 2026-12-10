@@ -17,9 +17,18 @@ namespace Poe2Tpc
         readonly CancellationTokenSource cancel=new CancellationTokenSource();
         bool working=true, hidden;
         LaunchCamera camera;
+        readonly Action finishStartup;
+        readonly System.Windows.Forms.Timer guideEvents=new System.Windows.Forms.Timer { Interval=400 };
 
-        internal CameraGuide()
+        internal CameraGuide(Action finish,EventWaitHandle activate)
         {
+            finishStartup=finish;
+            guideEvents.Tick+=delegate {
+                if(working && activate.WaitOne(0)){
+                    hidden=false; Show(); WindowState=FormWindowState.Normal; Activate();
+                } else if(!working && camera!=null && camera.GameSessionEnded()) Close();
+            };
+            guideEvents.Start();
             Text="Poe2Tpc  |  Third-person camera";
             Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
             Font=new Font("Segoe UI",10); BackColor=ground; ForeColor=ink;
@@ -43,7 +52,7 @@ namespace Poe2Tpc
             LabelAt(header,"PATH OF EXILE 2",82,11,340,22,new Font("Segoe UI",9,FontStyle.Bold),gold);
             LabelAt(header,"Third-person camera",80,34,385,40,new Font("Georgia",21),ink);
             string[,] keys={{"F8","Switch third person / native camera"},{"F10","Open camera settings"},{"F4","Switch shoulders (rebind in F10)"},{"Mouse","Look around your character"},
-                {"Wheel","Zoom in and out"},{"W A S D","Move and strafe"},{"Left Alt","Free cursor (hold or toggle in F10 > Controls)"}};
+                {"Wheel","Zoom in and out"},{"W A S D","Move and strafe"},{"Left Alt","Toggle the free cursor (Hold in F10)"}};
             for(int i=0;i<keys.GetLength(0);++i) {
                 int y=102+i*30;
                 var key=LabelAt(this,keys[i,0],23,y,80,27,new Font("Segoe UI",10,FontStyle.Bold),gold);
@@ -59,7 +68,11 @@ namespace Poe2Tpc
             enterWorld.Click+=delegate {if(camera!=null) camera.PlayerConfirmedWorld=true;enterWorld.Visible=false;};
             worldHelp.Tick+=delegate {worldHelp.Stop();if(working) enterWorld.Visible=true;};
             Shown+=async delegate { await StartCamera(); };
-            FormClosing+=delegate {worldHelp.Stop();cancel.Cancel();};
+            FormClosing+=delegate(object sender,FormClosingEventArgs e) {
+                worldHelp.Stop();cancel.Cancel();
+                if(working){e.Cancel=true;state.Text="Finishing camera setup safely…";}
+                else guideEvents.Stop();
+            };
         }
 
         static Label LabelAt(Control parent,string value,int x,int y,int w,int h,Font font,Color color)
@@ -103,9 +116,9 @@ namespace Poe2Tpc
             } catch(OperationCanceledException){return;}
               catch(Exception ex){if(!IsDisposed){state.Text=ex.Message;state.ForeColor=Color.FromArgb(252,183,150);}}
             finally{
-                working=false;worldHelp.Stop();
+                working=false;worldHelp.Stop();finishStartup();
                 if(!IsDisposed){mainButton.Text="Done";enterWorld.Visible=false;
-                    if(hidden&&success) Close();
+                    if(cancel.IsCancellationRequested || (hidden&&success)) Close();
                     else if(hidden) WindowState=FormWindowState.Normal;
                 }
             }
@@ -117,11 +130,16 @@ namespace Poe2Tpc
         [STAThread] static void Main(string[] args)
         {
             if(args.Length>0 && args[0]=="--restore-scenery") { SceneryFiles.WaitAndRestore(args); return; }
-            bool first;
-            using(var instance=new Mutex(true,@"Local\Poe2Tpc.WindowsLauncher",out first)) {
-                if(!first){Application.EnableVisualStyles();MessageBox.Show("The camera guide is already open. Select it on the taskbar to see startup and controls.","Poe2Tpc");return;}
-                Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);
-                Application.Run(new CameraGuide());
+            using(var activate=new EventWaitHandle(false,EventResetMode.AutoReset,@"Local\Poe2Tpc.ShowGuide"))
+            using(var instance=new Mutex(false,@"Local\Poe2Tpc.WindowsLauncher")) {
+                bool owned;
+                try {owned=instance.WaitOne(0);}catch(AbandonedMutexException){owned=true;}
+                if(!owned){activate.Set();return;}
+                Action finish=delegate {if(owned){owned=false;instance.ReleaseMutex();}};
+                try {
+                    Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);
+                    Application.Run(new CameraGuide(finish,activate));
+                } finally {finish();}
             }
         }
     }

@@ -1,0 +1,55 @@
+{
+  "checked": 870,
+  "eligible": 520,
+  "extended": 503,
+  "changedZoom": 79,
+  "nativeFarValuesAbove19800": 20,
+  "assignedSkies": 227,
+  "preservedSky": 643,
+  "byTheme": {
+    "dreadnought": 66,
+    "red-vale": 60,
+    "coast": 60,
+    "alpine": 22,
+    "night": 14,
+    "ash": 5
+  },
+  "examples": {
+    "metadata/environmentsettings/gallows/1_5.env": {
+      "sky": "red-vale",
+      "before": 3400,
+      "after": 19800
+    },
+    "metadata/environmentsettings/hideouts/hideoutdreadnought.env": {
+      "sky": "dreadnought",
+      "before": 4000,
+      "after": 19800
+    },
+    "metadata/environmentsettings/gallows/1_2.env": {
+      "sky": "red-vale",
+      "before": 4440,
+      "after": 19800
+    },
+    "metadata/environmentsettings/hideouts/hideoutblankmountain.env": {
+      "sky": "alpine",
+      "before": 7000,
+      "after": 19800
+    },
+    "metadata/environmentsettings/gallows/1_3.env": {
+      "sky": "native",
+      "before": 3425.14794,
+      "after": 19800
+    },
+    "metadata/environmentsettings/maps/slick.env": {
+      "sky": "red-vale",
+      "before": "inherits",
+      "after": 19800
+    },
+    "metadata/environmentsettings/hideoutcave.env": {
+      "sky": "native",
+      "before": "inherits",
+      "after": 19800
+    }
+  },
+  "unexpectedFieldDifferences": 0
+}

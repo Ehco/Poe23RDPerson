@@ -1,0 +1,21 @@
+{
+  "stage": "verified stock",
+  "source": "D:\\Steam\\steamapps\\common\\Path of Exile 2",
+  "scratch": "G:\\Codex\\Poe2Tpc-v90\\qa\\fresh-install-verified-b6a71aj2",
+  "client": "G:\\Codex\\Poe2Tpc-v90\\qa\\fresh-install-verified-b6a71aj2\\Steam game",
+  "player": "G:\\Codex\\Poe2Tpc-v90\\qa\\fresh-install-verified-b6a71aj2\\Player download\\Poe2Tpc.exe",
+  "zip_sha256": "43c6bf62a77c2bab5358ebaf8e3429742fcd7c8bd6bfa8ed82d7dc780565e905",
+  "steam_depots": {
+    "2694491": "6445032384375371587",
+    "2694492": "5120652980353192794"
+  },
+  "files_expected": 66238,
+  "bytes_expected": 154619927926,
+  "files_verified": 66238,
+  "bytes_verified": 154619927926,
+  "issues": [],
+  "start": 1796767676.6250968,
+  "stock_index_sha256": "47c172b3aa044ce79409f5b719d57e9048e6f6ae1368f34a3ea6e583a1c94402",
+  "full_destination_readback": true,
+  "completed": 1796768248.0966616
+}

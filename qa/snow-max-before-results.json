@@ -1,0 +1,26 @@
+{
+  "seconds": 8.5,
+  "frames": 985,
+  "pts_ms_p50_p95_p99": [
+    11.11,
+    11.11,
+    16.67
+  ],
+  "scene": {
+    "n": 610,
+    "back_frames": 0,
+    "back_pct": 0.0,
+    "median_residual_px": 14.02,
+    "p95_residual_px": 31.66,
+    "worst_reverse_px": 0.13
+  },
+  "label": {
+    "n": 27,
+    "back_frames": 0,
+    "back_pct": 0.0,
+    "median_residual_px": 17.68,
+    "p95_residual_px": 22.42,
+    "worst_reverse_px": 0.0
+  },
+  "relative_glyph_acutance": 0.949
+}

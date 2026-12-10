@@ -72,11 +72,10 @@ MouseLookModel::MouseLookModel(MouseLookSettings settings) noexcept
 void MouseLookModel::reset() noexcept
 {
     captured_ = false;
+    alt_down_ = alt_pending_ = cursor_latched_ = false;
     panel_ = false;
     panel_clear_frames_ = 0;
     aim_y_ = settings_.aim_start;
-    alt_was_down_ = false;
-    cursor_latched_free_ = false;
 }
 
 MouseLookDecision MouseLookModel::step(const MouseLookInput& input) noexcept
@@ -86,9 +85,15 @@ MouseLookDecision MouseLookModel::step(const MouseLookInput& input) noexcept
     // Control is off (native profile, faulted session, not in control): the runtime takes
     // nothing this frame and hands the frame back to the game untouched.
     const bool ineligible = input.loading || !input.foreground || !input.control_enabled || !valid_;
-    const bool alt_pressed = input.alt_held && !alt_was_down_;
-    alt_was_down_ = input.alt_held; // consume edges even while the trainer or another app has focus
-    if (!input.alt_toggle || ineligible) cursor_latched_free_ = false;
+    const bool panel_now = input.panel_open || input.dialog_open;
+    if (!input.alt_toggle || !input.control_enabled || input.loading) cursor_latched_ = false;
+    if (ineligible || panel_now || input.alt_tab || !input.alt_toggle) alt_pending_ = false;
+    else if (input.alt_held && !alt_down_) alt_pending_ = true;
+    else if (!input.alt_held && alt_pending_) {
+        cursor_latched_ = !cursor_latched_;
+        alt_pending_ = false;
+    }
+    alt_down_ = input.alt_held;
     if (ineligible)
     {
         decision.arbitration = MouseLookArbitration::ineligible;
@@ -104,7 +109,6 @@ MouseLookDecision MouseLookModel::step(const MouseLookInput& input) noexcept
     // The hold only exists once the flags have been seen: a panel that was never open never
     // holds the cursor. panel_ stays true while the clear-frame counter matures so the release
     // lands one frame after the threshold.
-    const bool panel_now = input.panel_open || input.dialog_open;
     if (panel_now)
     {
         panel_ = true;
@@ -123,9 +127,7 @@ MouseLookDecision MouseLookModel::step(const MouseLookInput& input) noexcept
         }
     }
 
-    const bool ui_free = input.settings_open || panel_;
-    if (input.alt_toggle && alt_pressed && !ui_free) cursor_latched_free_ = !cursor_latched_free_;
-    if (ui_free || (input.alt_toggle ? cursor_latched_free_ : input.alt_held))
+    if (input.alt_held || cursor_latched_ || panel_)
     {
         decision.arbitration = MouseLookArbitration::free_cursor;
         decision.aim_y = aim_y_;

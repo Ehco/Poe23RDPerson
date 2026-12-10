@@ -1,0 +1,44 @@
+{
+  "area": "5 area \"G1_5\" with seed 3712964741",
+  "start": {
+    "walk": [
+      0.0,
+      0.0
+    ],
+    "angles": [
+      -9.0,
+      3.0
+    ],
+    "radius": 780.0,
+    "follow": [
+      11704.6,
+      5715.4,
+      -15.6
+    ],
+    "player": [
+      11744.57,
+      5755.43
+    ],
+    "view": [
+      -0.96479,
+      0.26303
+    ],
+    "neutral": 0
+  },
+  "events": [
+    [
+      0.594,
+      "rest",
+      0.42
+    ]
+  ],
+  "paused": true,
+  "low_life_pause": false,
+  "min_globe_fill": 1.0,
+  "actual_pick": [
+    [
+      0.47917,
+      0.64815
+    ]
+  ]
+}

@@ -1,0 +1,138 @@
+[
+  {
+    "label": "p0",
+    "character_follow": [
+      4347.7,
+      3911.1,
+      -250.0
+    ],
+    "radius": 1021.0,
+    "native_zoom": "+0x260 dist in =   200.00   +0x254 dist out =    2.667",
+    "trees": {
+      "rock_inliers": 56,
+      "treetop_edges": [
+        349,
+        413
+      ]
+    }
+  },
+  {
+    "label": "p1",
+    "character_follow": [
+      4171.8,
+      3919.9,
+      -250.0
+    ],
+    "radius": 1021.0,
+    "native_zoom": "+0x260 dist in =   200.00   +0x254 dist out =    2.667",
+    "trees": {
+      "rock_inliers": 57,
+      "treetop_edges": [
+        357,
+        509
+      ]
+    }
+  },
+  {
+    "label": "p2",
+    "character_follow": [
+      4010.3,
+      3928.1,
+      -250.0
+    ],
+    "radius": 1021.0,
+    "native_zoom": "+0x260 dist in =   200.00   +0x254 dist out =    2.667",
+    "trees": {
+      "rock_inliers": 64,
+      "treetop_edges": [
+        392,
+        525
+      ]
+    }
+  },
+  {
+    "label": "p3",
+    "character_follow": [
+      3900.6,
+      3935.7,
+      -250.0
+    ],
+    "radius": 1021.0,
+    "native_zoom": "+0x260 dist in =   200.00   +0x254 dist out =    2.667",
+    "trees": {
+      "rock_inliers": 54,
+      "treetop_edges": [
+        0,
+        639
+      ]
+    }
+  },
+  {
+    "label": "p4",
+    "character_follow": [
+      3802.7,
+      3939.5,
+      -250.0
+    ],
+    "radius": 1021.0,
+    "native_zoom": "+0x260 dist in =   200.00   +0x254 dist out =    2.667",
+    "trees": {
+      "rock_inliers": 59,
+      "treetop_edges": [
+        0,
+        644
+      ]
+    }
+  },
+  {
+    "label": "native-near",
+    "character_follow": [
+      3802.7,
+      3939.5,
+      -325.0
+    ],
+    "radius": 1021.0,
+    "native_zoom": "+0x260 dist in =   200.00   +0x254 dist out =    2.667",
+    "trees": {
+      "rock_inliers": 66,
+      "treetop_edges": [
+        0,
+        760
+      ]
+    }
+  },
+  {
+    "label": "native-far",
+    "character_follow": [
+      3802.7,
+      3939.5,
+      -250.0
+    ],
+    "radius": 1021.0,
+    "native_zoom": "+0x260 dist in =   200.00   +0x254 dist out =    2.667",
+    "trees": {
+      "rock_inliers": 58,
+      "treetop_edges": [
+        0,
+        669
+      ]
+    }
+  },
+  {
+    "label": "native-far2",
+    "character_follow": [
+      3802.7,
+      3939.5,
+      -250.0
+    ],
+    "radius": 1021.0,
+    "native_zoom": "+0x260 dist in =   200.00   +0x254 dist out =    2.667",
+    "trees": {
+      "rock_inliers": 58,
+      "treetop_edges": [
+        0,
+        596
+      ]
+    }
+  }
+]

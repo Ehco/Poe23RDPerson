@@ -1,0 +1,50 @@
+[
+  {
+    "yaw": -135,
+    "matched": 390,
+    "landmark_shift_median": 0.05,
+    "landmark_shift_p95": 0.56,
+    "roi_mean_difference": 1.96,
+    "changed": 336
+  },
+  {
+    "yaw": -90,
+    "matched": 269,
+    "landmark_shift_median": 0.05,
+    "landmark_shift_p95": 0.35,
+    "roi_mean_difference": 1.58,
+    "changed": 120
+  },
+  {
+    "yaw": -45,
+    "matched": 385,
+    "landmark_shift_median": 0.15,
+    "landmark_shift_p95": 1.09,
+    "roi_mean_difference": 2.63,
+    "changed": 162
+  },
+  {
+    "yaw": 0,
+    "matched": 421,
+    "landmark_shift_median": 0.13,
+    "landmark_shift_p95": 0.67,
+    "roi_mean_difference": 2.31,
+    "changed": 210
+  },
+  {
+    "yaw": 90,
+    "matched": 386,
+    "landmark_shift_median": 0.08,
+    "landmark_shift_p95": 0.57,
+    "roi_mean_difference": 2.09,
+    "changed": 120
+  },
+  {
+    "yaw": 135,
+    "matched": 103,
+    "landmark_shift_median": 0.08,
+    "landmark_shift_p95": 0.41,
+    "roi_mean_difference": 1.7,
+    "changed": 124
+  }
+]

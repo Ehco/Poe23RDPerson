@@ -1,0 +1,21 @@
+{
+  "level": "65 area \"HideoutDreadnought\" with seed 1",
+  "automatic_third_person": true,
+  "defaults": {
+    "shoulder": 62.0,
+    "reach": 3600.0,
+    "distance": 1021.0,
+    "projectile": "Distant projectile aim: Off"
+  },
+  "wheel_distances": [
+    1021.0,
+    896.0,
+    1021.0
+  ],
+  "shoulder_offsets": [
+    62.0,
+    -62.0,
+    62.0
+  ],
+  "world_log_is_from_verified_copy": true
+}

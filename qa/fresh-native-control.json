@@ -1,0 +1,11 @@
+{
+  "stock_index": "47c172b3aa044ce79409f5b719d57e9048e6f6ae1368f34a3ea6e583a1c94402",
+  "sky_bundle_present": false,
+  "pid": 9024,
+  "world": [
+    "2026/12/08 14:25:39 1588750 2caa22f9 [DEBUG Client 9024] Generating level 65 area \"HideoutDreadnought\" with seed 1"
+  ],
+  "native_steam_stats_warning": true,
+  "native_item_class_warning": true,
+  "native_game_window": "Path of Exile 2"
+}

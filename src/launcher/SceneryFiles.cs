@@ -36,15 +36,21 @@ namespace Poe2Tpc
         }
 
         internal static bool HasBackup(string root) { return File.Exists(Backup(Bundle(root))) || TerrainFiles.HasSession(root) || AreaSkyFiles.HasSession(root); }
-        static bool OwnDecoration(string relative,string hash) {
-            return relative.Equals("Tiny.V9.1.bundle.bin",StringComparison.OrdinalIgnoreCase) && Array.IndexOf(Hashes,hash)>0;
+        internal static bool FogPreference(string config)
+        {
+            return Regex.IsMatch(File.ReadAllText(config),@"(?mi)^\s*remove_fog\s*=\s*(?:1|true)\s*$");
         }
+
         static void RestoreAll(string root)
         {
-            AreaSkyFiles.Restore(root);
-            TerrainFiles.Restore(root);
             string file=Bundle(root), marker=Backup(file)+".lease";
-            RestoreFile(file);
+            var errors=new System.Collections.Generic.List<string>();
+            try { AreaSkyFiles.Restore(root); } catch(Exception e){errors.Add(e.Message);}
+            try { TerrainFiles.Restore(root); } catch(Exception e){errors.Add(e.Message);}
+            if(!File.Exists(file+".poe2tpc-terrain-original")) {
+                try { RestoreFile(file); } catch(Exception e){errors.Add(e.Message);}
+            }
+            if(errors.Count>0) throw new IOException(string.Join(Environment.NewLine,errors.ToArray()));
             if(File.Exists(marker)) File.Delete(marker);
         }
 
@@ -54,10 +60,9 @@ namespace Poe2Tpc
             if(!File.Exists(backup)) return;
             if(ReleaseFiles.HashFile(backup)!=Hashes[0]) throw new IOException("The original scenery backup has changed.");
             string current=ReleaseFiles.HashFile(file);
-            if(current==Hashes[0]) { File.Delete(backup); if(File.Exists(backup+".lease")) File.Delete(backup+".lease"); return; }
+            if(current==Hashes[0]) { File.Delete(backup); return; }
             if(Array.IndexOf(Hashes,current)<1) throw new IOException("The Steam scenery file changed. The original backup was kept alongside it.");
             File.Replace(backup,file,null);
-            if(File.Exists(backup+".lease")) File.Delete(backup+".lease");
         }
 
         internal static void Restore(string root,string lease=null)
@@ -71,37 +76,21 @@ namespace Poe2Tpc
             }
         }
 
-        static bool ApplyDecorations(string file,string release,int level)
-        {
-            if(level==0 || !File.Exists(file) || ReleaseFiles.HashFile(file)!=Hashes[0]) return false;
-            string temp=file+"."+Guid.NewGuid().ToString("N")+".tmp";
-            try {
-                var start=new ProcessStartInfo(Path.Combine(release,"bin","poe2-scenery.exe"),
-                    Quoted(file)+" "+Quoted(temp)+" "+level.ToString(CultureInfo.InvariantCulture)) {
-                    UseShellExecute=false,CreateNoWindow=true
-                };
-                using(var child=Process.Start(start)) {
-                    child.WaitForExit();
-                    if(child.ExitCode!=0 || ReleaseFiles.HashFile(temp)!=Hashes[level]) throw new InvalidDataException("Scenery verification failed.");
-                }
-                File.Replace(temp,file,Backup(file));
-                return true;
-            } finally { if(File.Exists(temp)) File.Delete(temp); }
-        }
-
-        internal static bool Prepare(string root,string release,int level,int distance)
+        internal static bool Prepare(string root,string release,int level,int distance,bool fog,string log,out string status)
         {
             using(var gate=new Mutex(false,@"Local\Poe2Tpc.SceneryFiles")) {
                 try { gate.WaitOne(); } catch(AbandonedMutexException) { }
                 try {
                     RestoreAll(root);
                     string file=Bundle(root), marker=Backup(file)+".lease";
+                    if(!Directory.Exists(Path.GetDirectoryName(file))) {
+                        status="Original scenery. This installation is missing Bundles2.";
+                        File.AppendAllText(log,status+" Steam installation: "+root+Environment.NewLine);
+                        return false;
+                    }
                     File.WriteAllText(marker,Guid.NewGuid().ToString("N"));
                     try {
-                        bool skies=AreaSkyFiles.Apply(root,release);
-                        bool decorative=ApplyDecorations(file,release,level);
-                        int terrain=TerrainFiles.Apply(root,release,distance,OwnDecoration);
-                        if(skies || decorative || terrain>0) return true;
+                        if(AreaSkyFiles.Apply(root,release,level,distance,fog,log,out status)) return true;
                         File.Delete(marker);
                         return false;
                     } catch { RestoreAll(root); throw; }

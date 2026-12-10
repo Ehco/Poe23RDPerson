@@ -1,0 +1,19 @@
+[
+  {
+    "label": "dx12-warm-far",
+    "character_follow": [
+      3617.3,
+      4163.0,
+      -250.0
+    ],
+    "radius": 1021.0,
+    "native_zoom": "+0x260 dist in =   200.00   +0x254 dist out =    2.667",
+    "trees": {
+      "rock_inliers": 29,
+      "treetop_edges": [
+        0,
+        0
+      ]
+    }
+  }
+]

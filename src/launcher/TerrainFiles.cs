@@ -94,11 +94,12 @@ namespace Poe2Tpc
             string journal=Journal(root);
             if(!File.Exists(journal)) return;
             var records=new Dictionary<string,string[]>(StringComparer.OrdinalIgnoreCase);
+            Exception first=null;
             foreach(string row in File.ReadLines(journal)) {
                 string[] f=row.Split('\t');
                 if(f.Length==3 && HashText(f[1]) && (f[2]=="-" || HashText(f[2]))) records[f[0]]=f;
+                else if(first==null) first=new InvalidDataException("An incomplete terrain recovery record was kept at "+journal);
             }
-            Exception first=null;
             foreach(string[] rec in records.Values) {
                 try {
                     string file=Archive(root,rec[0]),temp=file+".poe2tpc-terrain-stage",backup=file+".poe2tpc-terrain-original";

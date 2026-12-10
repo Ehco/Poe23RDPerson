@@ -1,0 +1,54 @@
+{
+  "area": "5 area \"G1_5\" with seed 3712964741",
+  "position": [
+    11744.57,
+    5755.43
+  ],
+  "views": [
+    {
+      "radius": 420,
+      "yaw": -90,
+      "name": "vale-zoomplane-original-420--90"
+    },
+    {
+      "radius": 420,
+      "yaw": 0,
+      "name": "vale-zoomplane-original-420-0"
+    },
+    {
+      "radius": 420,
+      "yaw": 90,
+      "name": "vale-zoomplane-original-420-90"
+    },
+    {
+      "radius": 1021,
+      "yaw": -90,
+      "name": "vale-zoomplane-original-1021--90"
+    },
+    {
+      "radius": 1021,
+      "yaw": 0,
+      "name": "vale-zoomplane-original-1021-0"
+    },
+    {
+      "radius": 1021,
+      "yaw": 90,
+      "name": "vale-zoomplane-original-1021-90"
+    },
+    {
+      "radius": 2000,
+      "yaw": -90,
+      "name": "vale-zoomplane-original-2000--90"
+    },
+    {
+      "radius": 2000,
+      "yaw": 0,
+      "name": "vale-zoomplane-original-2000-0"
+    },
+    {
+      "radius": 2000,
+      "yaw": 90,
+      "name": "vale-zoomplane-original-2000-90"
+    }
+  ]
+}

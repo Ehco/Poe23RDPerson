@@ -1,0 +1,27 @@
+{
+  "version": 3,
+  "shader_group": ["Material"],
+  "nodes": [
+    {"type": "InputVertexProjectedPosition", "index": 0, "stage": "ProjectionTransform_Final", "ui_position": [0, 0]},
+    {"type": "MultiplyConst", "index": 0, "parameters": [{"value": 0.99999}], "ui_position": [200, 100]},
+    {"type": "VertexProjectedPosition", "index": 0, "stage": "ProjectionTransform_Final", "ui_position": [420, 0]}
+  ],
+  "links": [
+    {
+      "src": {"type": "InputVertexProjectedPosition", "index": 0, "stage": "ProjectionTransform_Final", "variable": "output", "swizzle": "xy"},
+      "dst": {"type": "VertexProjectedPosition", "index": 0, "stage": "ProjectionTransform_Final", "variable": "input", "swizzle": "xy"}
+    },
+    {
+      "src": {"type": "InputVertexProjectedPosition", "index": 0, "stage": "ProjectionTransform_Final", "variable": "output", "swizzle": "w"},
+      "dst": {"type": "VertexProjectedPosition", "index": 0, "stage": "ProjectionTransform_Final", "variable": "input", "swizzle": "w"}
+    },
+    {
+      "src": {"type": "InputVertexProjectedPosition", "index": 0, "stage": "ProjectionTransform_Final", "variable": "output", "swizzle": "w"},
+      "dst": {"type": "MultiplyConst", "index": 0, "variable": "a"}
+    },
+    {
+      "src": {"type": "MultiplyConst", "index": 0, "variable": "output"},
+      "dst": {"type": "VertexProjectedPosition", "index": 0, "stage": "ProjectionTransform_Final", "variable": "input", "swizzle": "z"}
+    }
+  ]
+}

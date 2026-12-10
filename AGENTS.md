@@ -1,78 +1,40 @@
-# AGENTS.md — editing Poe23RDPerson
+# Working on Poe2Tpc
 
-Orientation for AI assistants. The human-readable story is in `README.md` and `docs/`;
-this file is the operational map.
+This project adds a third-person camera and local environment changes to the Windows Steam release of Path of Exile 2. Start with README.md for controls and CAMERA-CHANGES.txt for player-visible changes. The supported game version and runtime fingerprint live in package/bin/supported-builds.json.
 
-## Repo map
+## Find the code
 
-| Path | Role |
-|---|---|
-| `src/native/` | C++ camera/culling/mouse-look runtime (the dll the launcher injects). Tests in `src/native/tests/`, built by `build_dll.bat`. `world_witness.*` reads the game's own WorldData camera block (frustum corners/planes + W2S matrix) once per area — the PoEformance workbench's four invariants as a drift alarm; `[witness]` in runtime.ini. |
-| `src/launcher/` | C# launcher (Steam discovery, asset patching, trainer UI) + `build_portable.py`. |
-| `src/launcher/skies/` | The 13-sky palette pack: `art/` PNGs, `panoramas/` DDS+headers, `recipe/` generated index/bundle tsvs + hashes, `build_pack.py`, palette CSVs, `PALETTE-PACK.md`. |
-| `tools/` | Node pipelines: `prepare_area_skies.mjs` (weather→sky preset), `build_terrain_index.mjs`, `build_sky_panoramas.py`, `build_sky_textures.py`, `sky-inventory/` (870-env inventory), `node_modules/pathofexile-dat` (bundle index lib). |
-| `config/`, `package/config/` | `runtime.ini` defaults, `supported-builds.json`, `terrain-fields.tsv`. |
-| `qa/` | `sky-area-coverage.json` (weather→sky→env count), sky QA jsons. Source of truth for presets. |
-| `install/Poe2Tpc/` | The self-contained download folder (exe + user settings + skies). |
+| Task | Start here | Follow through to |
+| --- | --- | --- |
+| Orbit, zoom, shoulders, collision, or aiming | src/native/runtime.cpp | shoulder_aim.h computes the camera geometry, camera_pose_history.h smooths rendered poses, screen_aim.h converts reticle coordinates to pixels |
+| Mouse capture, Alt, or F10 | src/native/mouse_look_model.cpp | trainer_ui.cpp, runtime_config.cpp and package/config/runtime.defaults.ini |
+| Steam discovery and player settings | package/SteamLibrary.cs | src/launcher/LaunchCamera.cs and CameraPreferences.cs |
+| Player guide window | src/launcher/Program.cs | docs/START HERE.txt and docs/PLAYER_GUIDE.md |
+| Terrain, sky assignment, and environmental fog | tools/build_scene_catalog.mjs | tools/area_environments.mjs joins area names, environment variants and Atlas biomes. src/launcher/scenery/src/scenes.rs edits the local assets and scene_index.rs resolves the installed index |
+| Artwork and texture encoding | src/launcher/skies/art | tools/build_sky_panoramas.py encodes the textures. Under src/launcher/skies, horizon.fxgraph sets sky depth and panorama.fxgraph samples each theme. The compiled files are in panoramas and recipe |
+| Applying and restoring local scenery | src/launcher/AreaSkyFiles.cs | SceneryFiles.cs owns the session and exit watcher. TerrainFiles.cs can recover backups left by earlier builds |
+| Build and distribution | BUILD.cmd | src/launcher/build_portable.py and source_release.py create the matched packages |
 
-## Environment facts (this machine)
+## Build and test
 
-- Game bundles: `C:/SteamLibrary/steamapps/common/Path of Exile 2/Bundles2`
-  (`_.index.bin`, pristine copy `_.index.bin.poe2tpc-sky-original`).
-- User settings: `%LOCALAPPDATA%/Poe2Tpc/settings/runtime.ini`; released sky bundles cached
-  per recipe hash in `%LOCALAPPDATA%/Poe2Tpc/releases/<hash>`.
-- Node interpreters: any `node` on PATH; for Python use the Hermes tools python
-  (`.../hermes/tools/python-3.14.9+.../python.exe`) with `PYTHONPATH=<scratch>/sky-cv`
-  for `cv2`/`numpy`/`pillow`, or the documents venv for `openpyxl`.
-- Git identity for commits here: `Ehco <ehco@users.noreply.github.com>`.
+Run BUILD.cmd from an extracted Windows source tree with Visual Studio C++ x64 build tools, the x64 .NET 10 SDK and runtime, Rust for MSVC, and Python 3 available. The native build uses src/native/build_obj/minhook.lib. The launcher bundle includes its own runtime for players.
 
-## Commands that work (exact)
+The camera uses a downward-positive Z axis. In shoulder_aim.h, ground-targeted skills use the point under the reticle. Forward-firing skills can use nearer ground on the same bearing or a finite aiming point above the horizon. The player's raw Z can stay zero on raised terrain. Use the native ground-follow height to estimate the grade and the projectile's ground plane.
 
-```bash
-# camera dll (from bash: wrap in cmd because of the .bat)
-cmd.exe /d /c build_dll.bat                      # run inside src/native
+For a launcher-only iteration, run `python src/launcher/build_portable.py --output-dir path/to/staging` after a complete build. After native changes use `src\native\build_dll.bat` and add `--stage-built` to update the staged camera and its manifest. The portable build runs Steam library and preferences tests. Run `cargo test --locked --manifest-path src/launcher/scenery/Cargo.toml` for map transformations. Camera and input regression sources live under src/native/tests.
 
-# launcher portable build
-python src/launcher/build_portable.py --stage-built
+To reproduce the artwork pipeline, install Pillow, NumPy and OpenCV for Python and install pathofexile-dat 16.0.1 for Node.js. From the project root, run `python tools/build_sky_panoramas.py`, then `node tools/build_scene_catalog.mjs "<Steam game>/Bundles2" "." "<pathofexile-dat module directory>"`. The generated recipe contains the original art, small edits, and logical asset identifiers. The launcher reads each player's local game data to construct the scenery for that session.
 
-# sky recipe + coverage (cwd = repo root)
-node tools/prepare_area_skies.mjs "C:/SteamLibrary/steamapps/common/Path of Exile 2/Bundles2" . tools/node_modules/pathofexile-dat tools/sky-inventory/sky-weathers.json ""
+The DDS body carries twelve compressed levels. Its companion header holds five uncompressed streaming previews. Check both sets for a matching horizontal join. When assigning a sky, inspect the base environment and its weather attachment. Partial boss, audio and lighting records can inherit that attachment.
 
-# palette variants + guide
-python src/launcher/skies/build_pack.py
-```
+The projected longitude wraps once per turn. Implicit texture sampling can choose an overly coarse mip at this boundary. panorama.fxgraph uses the finest resident level for the distant sky. To reproduce the original artifact, mark the coarser levels in a test texture and orbit the Dreadnought horizon near a heading of five degrees.
 
-## Pitfalls (all hit before, all real)
+Four base perspective cameras inherit their clipping distance. The catalog marks those records with `inherited_terrain`. In scenes.rs, requests of at least 3,400 can supply their missing `far_plane`. Preserve longer authored distances and leave partial lighting and audio records alone. Red Vale at the same waypoint and heading is a useful visual control for this change.
 
-- Panoramic DDS are BC1/`DXGI 72`: PIL cannot open them; decode raw with
-  `Image.frombytes('RGBA',(2048,1024),data[148:],'bcn',1)` after asserting `DX10` at byte 84.
-- `area-skybox.csv` is CRLF with quoted fields containing commas — parse with a quote-aware
-  splitter and trim, never `split(',')`.
-- The index's `pathRepsBundle` is compressed: decompress before `getDirContent`; dir struct
-  offset is at **+8** (not +4); child dirs come back as full paths.
-- Const/TDZ in the mjs: declare helpers (`norm`, `STRIP`, `stemOf`, `WB`) before first use.
-- Two `.env` files are malformed JSON (`p3_3_boss_blizzard`, `incursion_main_atziriboss`) —
-  the recipe skips them with try/catch; keep it that way.
-- Recipe application is hash-gated: the launcher rebuilds only when `hashes.txt[0]` matches
-  the live index; after editing the recipe, the game must relaunch.
+`tools/check_scene_variants.mjs` exercises the scenery helper with a native and a reordered asset index, fog enabled, and a missing sky material. Supply the installed Bundles2 directory, recipe directory, compiled scenery helper, pathofexile-dat module directory, an existing scratch parent on the game drive, and a destination JSON for results. The fixture can be run with the game closed. Its archives share disk space with the installed sources, and its generated index and output bundle are separate files.
 
-## Standing design rules
+## Check work in the game
 
-- **Detail lives in the TOP half** of every panorama — the lower half is barely seen in game.
-- **Don't invent palettes**: areas with no atlas evidence stay uncoloured/unassigned rather
-  than borrowing a similar area's colour.
-- Shared weather attachments resolve by **owner rule** (env whose stem equals the weather
-  stem, after stripping `_boat/_alt/_ao/_we/...`), else majority vote; orphans get the
-  synthetic `poe2tpc_base` weather with the red-vale base sky.
-- Keep `qa/sky-area-coverage.json` regenerated in the same commit as any recipe change.
+Start a staging build through its Poe2Tpc.exe. Choose Log In and Play, then verify third person after entering the world. Check the sky at the horizon and compare distant landmarks at matched player positions, headings, pitch, and zoom. Terrain clipping, object activation distance and weather can each affect what the player sees. Check projectile paths and damage against a visible target on both shoulders. A centered Windows cursor alone establishes only pointer placement.
 
-## Deeper references
-
-- Skill `poe2-third-person` (Hermes skills dir) carries the full working notes: terrain
-  distance/culling, Alt-cursor toggle test matrix, hideout pop-in findings, atlas pipeline.
-- **PoEformance2 workbench** (`F:\Download\poe2 project\PoEformance2`, github imm0r):
-  the RE authority for game memory — `schema/poe2.offsets.json` (offsets + invariants +
-  drift history), `CameraFrustum.cs`/`CameraSight.cs` (frustum/matrix logic the witness
-  ports), `SceneLight.cs` (the game's light + sky-rotation arithmetic). Read it before
-  theorising about a field.
-- `docs/PROJECT-README.md`, `CAMERA-CHANGES.txt`, `DEVELOPER-START.txt` for history.
+Each session writes %LOCALAPPDATA%\Poe2Tpc\logs\launcher.log. It records the Steam directory, the local asset-index hash, applied map counts, and Red Vale's native and requested terrain distances. Close the game normally to verify scenery restoration before testing a new release. Keep new captures in qa while testing and retain just the clips and summaries needed to reproduce the result.

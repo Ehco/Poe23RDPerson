@@ -1,0 +1,13 @@
+{
+  "camera_visible": true,
+  "numeric_edit_then_restore": [
+    "60.0",
+    "62.0"
+  ],
+  "controls_visible": true,
+  "reticle_toggle": true,
+  "game_managed_draw_distance": true,
+  "save_apply_delete_preset": true,
+  "reset_shoulder": "62.0",
+  "reset_radius": "1021"
+}

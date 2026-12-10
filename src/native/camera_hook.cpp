@@ -22,41 +22,9 @@ namespace poe2tpc
 static FILE* g_trace = nullptr;
 void (*g_trace_fn)(const char*) noexcept = nullptr;
 
-// The pinned trace path belongs to one machine; fall back to the per-user logs
-// directory the launcher already writes (%LOCALAPPDATA%/Poe2Tpc/logs) so the
-// trace survives on any host.
-static FILE* trace_fopen(const char* pinned_path, const char* fallback_name) noexcept
-{
-    FILE* f = std::fopen(pinned_path, "a");
-    if (f != nullptr)
-    {
-        return f;
-    }
-#ifdef _WIN32
-    char dir[MAX_PATH]{};
-    const DWORD n = GetEnvironmentVariableA("LOCALAPPDATA", dir, MAX_PATH);
-    if (n == 0 || n >= MAX_PATH)
-    {
-        return nullptr;
-    }
-    const std::size_t len = std::strlen(dir);
-    const char* rel = "/Poe2Tpc/logs/";
-    if (len + std::strlen(rel) + std::strlen(fallback_name) >= MAX_PATH)
-    {
-        return nullptr;
-    }
-    std::memcpy(dir + len, rel, std::strlen(rel) + 1);
-    std::memcpy(dir + len + std::strlen(rel), fallback_name, std::strlen(fallback_name) + 1);
-    return std::fopen(dir, "a");
-#else
-    (void)fallback_name;
-    return nullptr;
-#endif
-}
-
 static void tr3(const char* what) noexcept
 {
-    FILE* tf = trace_fopen("C:/Users/Administrator/Hermes-Projects/active/poe2-third-person/package/logs/trace3.log", "trace3.log");
+    FILE* tf = fopen("C:/Users/Administrator/Hermes-Projects/active/poe2-third-person/package/logs/trace3.log", "a");
     if (tf) { fprintf(tf, "%s\n", what); fclose(tf); }
 }
 
@@ -66,7 +34,7 @@ void poe2tpc_trace2(const char* what) noexcept
 {
     if (g_trace_fn != nullptr) { g_trace_fn(what); return; }
     static FILE* t2 = nullptr;
-    if (t2 == nullptr) t2 = trace_fopen("C:/Users/Administrator/Hermes-Projects/active/poe2-third-person/package/logs/trace2.log", "trace2.log");
+    if (t2 == nullptr) t2 = fopen("C:/Users/Administrator/Hermes-Projects/active/poe2-third-person/package/logs/trace2.log", "a");
     if (t2) { fprintf(t2, "%s\n", what); fflush(t2); }
 }
 
@@ -74,7 +42,7 @@ void poe2tpc_trace(const char* what) noexcept
 {
     if (g_trace == nullptr)
     {
-        g_trace = trace_fopen("C:/Users/Administrator/Hermes-Projects/active/poe2-third-person/package/logs/trace.log", "trace.log");
+        g_trace = fopen("C:/Users/Administrator/Hermes-Projects/active/poe2-third-person/package/logs/trace.log", "a");
     }
     if (g_trace != nullptr)
     {

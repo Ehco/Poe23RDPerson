@@ -15,6 +15,7 @@
 #include <cstdio>
 #include <cstring>
 #include <cmath>
+#include <atomic>
 #include <string>
 #include <vector>
 #include <fstream>
@@ -106,6 +107,7 @@ const Knob kKnobs[] = {
     {120, L"Decoration distance", 0.0F, 5.0F, 1, 1, 12, L"culling", L"decoration_level", 1},
     {121, L"Orbit response", 0.0F, 60.0F, 1, 1, 13, L"rig", L"damp_rot", 1},
     {122, L"Terrain distance", 0.0F, 19800.0F, 1, 1, 14, L"culling", L"terrain_distance", 1},
+    {123, L"Look-up reach", shortest_ground_aim, longest_ground_aim, 1, 1, 15, L"rig", L"ground_aim_reach", 1},
 };
 constexpr int kKnobCount = int(sizeof(kKnobs) / sizeof(kKnobs[0]));
 
@@ -113,14 +115,11 @@ constexpr int kChkAutoSwing = 200;
 constexpr int kChkReticle = 201;
 constexpr int kChkInvX = 202;
 constexpr int kChkInvY = 203;
-constexpr int kChkCollision = 204;
+constexpr int kChkCollision = 204, kRemoveFog = 205;
 constexpr int kChkLabelBase = 220;  // 220..224 label statics
 constexpr int kReadout = 300;
 
-constexpr int kBindShoulder=355, kAltCursorMode=356;
-const wchar_t* alt_cursor_caption() noexcept {
-    return g_config.alt_cursor_toggle ? L"Alt cursor: Toggle" : L"Alt cursor: Hold";
-}
+constexpr int kBindShoulder=355, kAltCursorMode=356, kProjectileAim=357, kSwitchView=358;
 bool g_listening_key{};
 constexpr int kCombo = 350;
 constexpr int kNameEdit = 351;
@@ -160,11 +159,13 @@ void save_knob(const Knob& k) noexcept
     const float v = knob_value(k);
     const bool is_int = k.id == 114;
     trainer_save_ini(k.sec, k.key, static_cast<double>(v) / static_cast<double>(k.div), is_int);
+    if (k.id == 118) trainer_save_ini(L"rig", L"pitch_limit_revision", 1, true);
 }
 
 HBRUSH g_brush_bg = nullptr;   // dark panel background
 HBRUSH g_brush_ctl = nullptr;  // dark control background
 bool g_open = false;
+std::atomic_bool g_view_switch_requested{};
 unsigned g_tick_count = 0;
 int g_drag_id = 0;
 bool g_tp = false;             // v90: third-person status chip
@@ -234,6 +235,7 @@ float knob_value(const Knob& k) noexcept
         case 12: return g_config.decoration_level;
         case 13: return g_config.rig_damp_rot;
         case 14: return g_config.terrain_distance;
+        case 15: return g_config.rig_ground_aim_reach;
         default: return 0.0F;
         }
     case 2: // mouse rates
@@ -299,6 +301,7 @@ void knob_write(const Knob& k, float v) noexcept
             break;
         case 13: g_config.rig_damp_rot = v; break;
         case 14: g_config.terrain_distance = std::round(v); break;
+        case 15: g_config.rig_ground_aim_reach = std::round(v); break;
         default: break;
         }
         break;
@@ -404,6 +407,7 @@ void sync_all_sliders() noexcept
     set_chk(kChkInvX, g_config.rig_invert_mouse_x);
     set_chk(kChkInvY, g_config.rig_invert_mouse_y);
     set_chk(kChkCollision, g_config.collision_enabled);
+    set_chk(kRemoveFog, g_config.remove_fog);
 }
 
 // ---- v90 preset engine ----
@@ -736,9 +740,11 @@ void paint_panel(HDC dc, int w, int height) noexcept
         caption(dc, L"Lock", {kLockX-14,111,w-12,145}, g_font, kColDim, DT_CENTER);
     line(dc, kLabelX, 145, w-20, 145, kColBorder);
     if (g_page == 0)
-        caption(dc,L"Positive shoulder offset moves the camera to the right.",{22,414,w-20,443},g_font,kColDim);
+        caption(dc,g_config.rig_projectile_aim ? L"Turn projectile aim off for precise ground-targeted spells."
+                                               : L"Turn on distant projectile aim for forward-firing skills.",
+                {22,414,w-20,443},g_font,kColDim);
     if (g_page == 2)
-        caption(dc, L"Terrain and decoration distances apply on the next launch.",
+        caption(dc, L"Scenery distance and fog settings apply on the next launch.",
                 {22,451,w-20,481},g_font,kColDim);
     if (g_page == 3) {
         caption(dc,L"Saved views", {22,154,240,181},g_font,kColDim);
@@ -752,14 +758,15 @@ void paint_panel(HDC dc, int w, int height) noexcept
 void layout_page(HWND h) noexcept
 {
     constexpr int rows[][10] = {
-        {0,7,1,2,5,3,4,-1,-1}, {10,11,21,8,17,15,16,-1,-1},
+        {0,7,1,2,5,3,4,23,-1}, {10,11,21,8,17,15,16,-1,-1},
         {22,20,18,19,6,9,12,13,14,-1}, {-1,-1,-1,-1,-1,-1,-1,-1,-1}
     };
     for (int i=0;i<kKnobCount;++i) {
         int row=0;
         while (rows[g_page][row] >= 0 && rows[g_page][row] != i) ++row;
         const bool visible = rows[g_page][row] == i;
-        const int y = kRowTop + (g_page==2 ? 30 : kRowH) * row;
+        const int spacing = g_page==2 ? 30 : (g_page==0 ? 32 : kRowH);
+        const int y = kRowTop + spacing*row;
         const bool depth = i>=12 && i<=14;
         const bool active = 
                             !(i==9 && g_config.rig_damp_rot>0) && !(depth && !g_config.collision_enabled);
@@ -775,8 +782,8 @@ void layout_page(HWND h) noexcept
             ShowWindow(ctl,visible ? SW_SHOWNA : SW_HIDE);
         }
     }
-    for (int i=0;i<5;++i) {
-        bool visible = (g_page==1 && i<4) || (g_page==2 && i==4 && g_config.collision_enabled);
+    for (int i=0;i<6;++i) {
+        bool visible = (g_page==1 && i<4) || (g_page==2 && (i==5 || (i==4 && g_config.collision_enabled)));
         int x = 22+((i%2)*297), y = (g_page==1 ? 408+(i/2)*32 : 426);
         SetWindowPos(GetDlgItem(h,200+i),nullptr,x,y,20,24,SWP_NOZORDER | SWP_NOACTIVATE);
         SetWindowPos(GetDlgItem(h,220+i),nullptr,x+24,y,245,24,SWP_NOZORDER | SWP_NOACTIVATE);
@@ -785,9 +792,13 @@ void layout_page(HWND h) noexcept
     }
     for (int id : {kCombo,kNameEdit,kBtnLoad,kBtnSave,kBtnDelete})
         ShowWindow(GetDlgItem(h,id),g_page==3?SW_SHOWNA:SW_HIDE);
-    ShowWindow(GetDlgItem(h,kAltCursorMode),g_page==1 ? SW_SHOWNA : SW_HIDE);
     ShowWindow(GetDlgItem(h,kBindShoulder),g_page==1 ? SW_SHOWNA : SW_HIDE);
+    SetDlgItemTextW(h,kAltCursorMode,g_config.alt_cursor_toggle ? L"Left Alt cursor: Toggle" : L"Left Alt cursor: Hold");
+    ShowWindow(GetDlgItem(h,kAltCursorMode),g_page==1 ? SW_SHOWNA : SW_HIDE);
     ShowWindow(GetDlgItem(h,kResetView), g_page==0 ? SW_SHOWNA : SW_HIDE);
+    SetDlgItemTextW(h,kProjectileAim,g_config.rig_projectile_aim ? L"Distant projectile aim: On" : L"Distant projectile aim: Off");
+    ShowWindow(GetDlgItem(h,kProjectileAim), g_page==0 ? SW_SHOWNA : SW_HIDE);
+    ShowWindow(GetDlgItem(h,kSwitchView), g_page==0 ? SW_SHOWNA : SW_HIDE);
     RedrawWindow(h,nullptr,nullptr,RDW_INVALIDATE|RDW_ALLCHILDREN);
 }
 
@@ -997,18 +1008,25 @@ LRESULT CALLBACK wnd_proc(HWND h, UINT msg, WPARAM w, LPARAM l) noexcept
             return 0;
         }
         if (id>=kBtnLoad && id<=kBtnDelete) { activate_preset(h,id-kBtnLoad+1); return 0; }
-        if (id>=kChkLabelBase && id<kChkLabelBase+5 && HIWORD(w)==STN_CLICKED) {
+        if (id>=kChkLabelBase && id<kChkLabelBase+6 && HIWORD(w)==STN_CLICKED) {
             SendMessageW(GetDlgItem(h,kChkAutoSwing+id-kChkLabelBase),BM_CLICK,0,0);
             return 0;
         }
         switch (id)
         {
+        case kSwitchView:
+            g_view_switch_requested.store(true,std::memory_order_relaxed);
+            SendMessageW(h,WM_CLOSE,0,0);
+            return 0;
+        case kProjectileAim:
+            g_config.rig_projectile_aim = !g_config.rig_projectile_aim;
+            trainer_save_ini(L"rig",L"projectile_aim",g_config.rig_projectile_aim ? 1 : 0,true);
+            layout_page(h);
+            return 0;
         case kAltCursorMode:
-            if (HIWORD(w)==BN_CLICKED) {
-                g_config.alt_cursor_toggle = !g_config.alt_cursor_toggle;
-                trainer_save_ini(L"mouse", L"alt_cursor_toggle", g_config.alt_cursor_toggle ? 1 : 0, true);
-                SetDlgItemTextW(h,kAltCursorMode,alt_cursor_caption());
-            }
+            g_config.alt_cursor_toggle = !g_config.alt_cursor_toggle;
+            trainer_save_ini(L"mouse",L"alt_cursor_toggle",g_config.alt_cursor_toggle ? 1 : 0,true);
+            layout_page(h);
             return 0;
         case kBindShoulder: {
             HWND b=GetDlgItem(h,kBindShoulder); SetFocus(b); g_listening_key=true;
@@ -1041,6 +1059,10 @@ LRESULT CALLBACK wnd_proc(HWND h, UINT msg, WPARAM w, LPARAM l) noexcept
             g_config.rig_invert_mouse_y = (SendMessageW(GetDlgItem(h, id), BM_GETCHECK, 0, 0) == BST_CHECKED);
             trainer_save_ini(L"rig", L"invert_mouse_y", g_config.rig_invert_mouse_y ? 1 : 0, true);
             return 0;
+        case kRemoveFog:
+            g_config.remove_fog = SendMessageW(GetDlgItem(h,id),BM_GETCHECK,0,0)==BST_CHECKED;
+            trainer_save_ini(L"culling",L"remove_fog",g_config.remove_fog ? 1 : 0,true);
+            break;
         case kChkCollision:
             g_config.collision_enabled = (SendMessageW(GetDlgItem(h, id), BM_GETCHECK, 0, 0) == BST_CHECKED);
             trainer_save_ini(L"features", L"collision", g_config.collision_enabled ? 1 : 0, true);
@@ -1171,10 +1193,12 @@ HWND create_window(int client_w, int client_h) noexcept
     };
     for (int i=0;i<4;++i)
         child(kTabFirst+i,L"BUTTON",kTabs[i],WS_VISIBLE|BS_OWNERDRAW|WS_TABSTOP,18+i*148,77,145,30);
-    child(kAltCursorMode,L"BUTTON",alt_cursor_caption(),BS_OWNERDRAW|WS_TABSTOP,319,383,284,25);
     HWND bind=child(kBindShoulder,L"BUTTON",L"Swap shoulder key",BS_OWNERDRAW|WS_TABSTOP,22,383,293,25);
+    child(kAltCursorMode,L"BUTTON",L"",BS_OWNERDRAW|WS_TABSTOP,319,383,283,25);
     SetWindowSubclass(bind,shoulder_key_proc,2,0); shoulder_key_caption(bind);
     child(kResetView,L"BUTTON",L"Reset framing",BS_OWNERDRAW|WS_TABSTOP,22,446,145,32);
+    child(kProjectileAim,L"BUTTON",L"",BS_OWNERDRAW|WS_TABSTOP,180,446,296,32);
+    child(kSwitchView,L"BUTTON",L"Switch view",BS_OWNERDRAW|WS_TABSTOP,488,446,114,32);
     child(kCombo,L"COMBOBOX",L"",CBS_DROPDOWNLIST|WS_VSCROLL|WS_TABSTOP,22,185,330,200);
     child(kBtnLoad,L"BUTTON",L"Apply",BS_OWNERDRAW|WS_TABSTOP,363,183,111,31);
     child(kBtnDelete,L"BUTTON",L"Delete",BS_OWNERDRAW|WS_TABSTOP,483,183,119,31);
@@ -1195,8 +1219,8 @@ HWND create_window(int client_w, int client_h) noexcept
         SendMessageW(tr,TBM_SETPOS,TRUE,static_cast<int>(std::lround((knob_value(k)-k.lo)*k.scale)));
         set_value_text(vt,k,knob_value(k));
     }
-    const wchar_t* flags[]={L"Auto-orbit",L"Show reticle",L"Invert horizontal",L"Invert vertical",L"Depth-based wall collision"};
-    for (int i=0;i<5;++i) {
+    const wchar_t* flags[]={L"Auto-orbit",L"Show reticle",L"Invert horizontal",L"Invert vertical",L"Depth-based wall collision",L"Remove environmental fog"};
+    for (int i=0;i<6;++i) {
         child(200+i,L"BUTTON",L"",BS_AUTOCHECKBOX|WS_TABSTOP,0,0,1,1);
         child(220+i,L"STATIC",flags[i],SS_CENTERIMAGE|SS_NOTIFY,0,0,1,1);
     }
@@ -1240,6 +1264,8 @@ float read_f32(void* obj, std::uintptr_t off) noexcept
 
 namespace trainer_ui
 {
+bool take_view_switch() noexcept { return g_view_switch_requested.exchange(false,std::memory_order_relaxed); }
+
 bool open() noexcept { return g_open; }
 
 
@@ -1291,7 +1317,7 @@ bool toggle(std::uintptr_t game_hwnd, int client_w, int client_h) noexcept
     return true;
 }
 
-void tick(float cam_view_yaw, float cam_view_elev, bool third_person) noexcept
+void tick(float cam_view_yaw, float cam_view_elev, bool third_person, float uphill_grade, float ground_offset) noexcept
 {
     if (third_person != g_tp)
     {
@@ -1320,7 +1346,8 @@ void tick(float cam_view_yaw, float cam_view_elev, bool third_person) noexcept
                   L"  cfg swing=%.3f smooth=%.3f yawpp=%.4f pitchpp=%.4f\n"
                   L"  cfg collm=%.1f collmin=%.1f probe=%u follow=%d lock=%d warp=%d\n"
                   L"  dbg pd=%.4f arb=%d lockE=%d yaw_t=%.3f elev_t=%.3f mo=%d cap=%d\n"
-                  L"Player XY %.2f %.2f   view XY %.5f %.5f   neutral releases %u",
+                  L"Player XY %.2f %.2f   view XY %.5f %.5f   neutral releases %u\n"
+                  L"Aim uphill grade %.5f   ground offset %.2f",
                   g_last_walk_angle, g_last_walk_distance,
                   views.near_player, views.distant, views.target_xy_gap,
                   read_f32(g_camera, g_config.rig_offset_x),
@@ -1347,7 +1374,8 @@ void tick(float cam_view_yaw, float cam_view_elev, bool third_person) noexcept
                   g_dbg_last_pitch_delta, static_cast<int>(g_dbg_last_arb),
                   g_locked[1] ? 1 : 0, g_rig_yaw_target, g_rig_elevation_target,
                   g_config.rig_mouse_orbit ? 1 : 0,
-                  g_dbg_last_cap ? 1 : 0, g_raw_px, g_raw_py, -back_x, -back_y, axis_release_samples());
+                  g_dbg_last_cap ? 1 : 0, g_raw_px, g_raw_py, -back_x, -back_y, axis_release_samples(),
+                  uphill_grade,ground_offset);
     HWND ro = GetDlgItem(g_hwnd, kReadout);
     if (ro != nullptr) { SetWindowTextW(ro, buf); }
 }

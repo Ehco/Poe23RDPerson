@@ -1,0 +1,14 @@
+{
+  "clip": "hideout-interpolated",
+  "idle": {
+    "frames": 91,
+    "width_median_px": 0.72,
+    "width_p95_px": 1.55
+  },
+  "moving": {
+    "frames": 411,
+    "width_median_px": 0.76,
+    "width_p95_px": 2.46
+  },
+  "measured": "15-85% horizontal chroma edge of the blue strip in the overhead player health/mana bar"
+}

@@ -1,0 +1,102 @@
+[
+  {
+    "yaw": 0,
+    "column_at_y85": 641.6,
+    "marked_pixels": 165,
+    "dread-sky": {
+      "rows_with_dark_line": 87,
+      "rows_examined": 155,
+      "p90_luminance_drop": 32.0
+    },
+    "single-lod": {
+      "rows_with_dark_line": 0,
+      "rows_examined": 155,
+      "p90_luminance_drop": 0.3
+    },
+    "d3d-single-lod": {
+      "rows_with_dark_line": 0,
+      "rows_examined": 155,
+      "p90_luminance_drop": 0.5
+    }
+  },
+  {
+    "yaw": 3,
+    "column_at_y85": 748.9,
+    "marked_pixels": 134,
+    "dread-sky": {
+      "rows_with_dark_line": 60,
+      "rows_examined": 155,
+      "p90_luminance_drop": 31.0
+    },
+    "single-lod": {
+      "rows_with_dark_line": 0,
+      "rows_examined": 155,
+      "p90_luminance_drop": 0.3
+    },
+    "d3d-single-lod": {
+      "rows_with_dark_line": 0,
+      "rows_examined": 155,
+      "p90_luminance_drop": 0.0
+    }
+  },
+  {
+    "yaw": 5,
+    "column_at_y85": 819.8,
+    "marked_pixels": 184,
+    "dread-sky": {
+      "rows_with_dark_line": 88,
+      "rows_examined": 155,
+      "p90_luminance_drop": 34.6
+    },
+    "single-lod": {
+      "rows_with_dark_line": 0,
+      "rows_examined": 155,
+      "p90_luminance_drop": 0.5
+    },
+    "d3d-single-lod": {
+      "rows_with_dark_line": 0,
+      "rows_examined": 155,
+      "p90_luminance_drop": 0.0
+    }
+  },
+  {
+    "yaw": 7,
+    "column_at_y85": 890.8,
+    "marked_pixels": 130,
+    "dread-sky": {
+      "rows_with_dark_line": 64,
+      "rows_examined": 155,
+      "p90_luminance_drop": 31.0
+    },
+    "single-lod": {
+      "rows_with_dark_line": 0,
+      "rows_examined": 155,
+      "p90_luminance_drop": 0.0
+    },
+    "d3d-single-lod": {
+      "rows_with_dark_line": 0,
+      "rows_examined": 155,
+      "p90_luminance_drop": 0.0
+    }
+  },
+  {
+    "yaw": 10,
+    "column_at_y85": 997.2,
+    "marked_pixels": 166,
+    "dread-sky": {
+      "rows_with_dark_line": 90,
+      "rows_examined": 155,
+      "p90_luminance_drop": 33.0
+    },
+    "single-lod": {
+      "rows_with_dark_line": 0,
+      "rows_examined": 155,
+      "p90_luminance_drop": 0.0
+    },
+    "d3d-single-lod": {
+      "rows_with_dark_line": 0,
+      "rows_examined": 155,
+      "p90_luminance_drop": 0.0
+    }
+  }
+]

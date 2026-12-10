@@ -1,0 +1,347 @@
+[
+  {
+    "label": "initial",
+    "yaw": -115,
+    "player": [
+      12014.08,
+      7210.7
+    ],
+    "view": [
+      0.51929,
+      0.8546
+    ],
+    "follow": [
+      11974.1,
+      7170.7,
+      24.2
+    ],
+    "radius": 1021.0,
+    "diagnostics": [
+      "+0x260 dist in =   200.00   +0x254 dist out =    2.667",
+      "rig yaw =  -115.0 deg   rig elev =     7.0 deg"
+    ],
+    "name": "redvale-native-zoom-initial--115"
+  },
+  {
+    "label": "initial",
+    "yaw": -45,
+    "player": [
+      12014.08,
+      7210.7
+    ],
+    "view": [
+      -0.62546,
+      0.78026
+    ],
+    "follow": [
+      11974.1,
+      7170.7,
+      24.2
+    ],
+    "radius": 1021.0,
+    "diagnostics": [
+      "+0x260 dist in =   200.00   +0x254 dist out =    2.667",
+      "rig yaw =   -45.0 deg   rig elev =     7.0 deg"
+    ],
+    "name": "redvale-native-zoom-initial--45"
+  },
+  {
+    "label": "initial",
+    "yaw": 35,
+    "player": [
+      12014.08,
+      7210.7
+    ],
+    "view": [
+      -0.87701,
+      -0.48046
+    ],
+    "follow": [
+      11974.1,
+      7170.7,
+      24.2
+    ],
+    "radius": 1021.0,
+    "diagnostics": [
+      "+0x260 dist in =   200.00   +0x254 dist out =    2.667",
+      "rig yaw =    35.0 deg   rig elev =     7.0 deg"
+    ],
+    "name": "redvale-native-zoom-initial-35"
+  },
+  {
+    "label": "near",
+    "yaw": -115,
+    "player": [
+      12014.08,
+      7210.7
+    ],
+    "view": [
+      0.51929,
+      0.8546
+    ],
+    "follow": [
+      11974.1,
+      7170.7,
+      -50.8
+    ],
+    "radius": 1021.0,
+    "diagnostics": [
+      "+0x260 dist in =   200.00   +0x254 dist out =    2.667",
+      "rig yaw =  -115.0 deg   rig elev =     7.0 deg"
+    ],
+    "name": "redvale-native-zoom-near--115"
+  },
+  {
+    "label": "near",
+    "yaw": -45,
+    "player": [
+      12014.08,
+      7210.7
+    ],
+    "view": [
+      -0.62546,
+      0.78026
+    ],
+    "follow": [
+      11974.1,
+      7170.7,
+      -50.8
+    ],
+    "radius": 1021.0,
+    "diagnostics": [
+      "+0x260 dist in =   200.00   +0x254 dist out =    2.667",
+      "rig yaw =   -45.0 deg   rig elev =     7.0 deg"
+    ],
+    "name": "redvale-native-zoom-near--45"
+  },
+  {
+    "label": "near",
+    "yaw": 35,
+    "player": [
+      12014.08,
+      7210.7
+    ],
+    "view": [
+      -0.87701,
+      -0.48046
+    ],
+    "follow": [
+      11974.1,
+      7170.7,
+      -50.8
+    ],
+    "radius": 1021.0,
+    "diagnostics": [
+      "+0x260 dist in =   200.00   +0x254 dist out =    2.667",
+      "rig yaw =    35.0 deg   rig elev =     7.0 deg"
+    ],
+    "name": "redvale-native-zoom-near-35"
+  },
+  {
+    "label": "far",
+    "yaw": -115,
+    "player": [
+      12014.08,
+      7210.7
+    ],
+    "view": [
+      0.51929,
+      0.8546
+    ],
+    "follow": [
+      11974.1,
+      7170.7,
+      24.2
+    ],
+    "radius": 1021.0,
+    "diagnostics": [
+      "+0x260 dist in =   200.00   +0x254 dist out =    2.667",
+      "rig yaw =  -115.0 deg   rig elev =     7.0 deg"
+    ],
+    "name": "redvale-native-zoom-far--115"
+  },
+  {
+    "label": "far",
+    "yaw": -45,
+    "player": [
+      12014.08,
+      7210.7
+    ],
+    "view": [
+      -0.62546,
+      0.78026
+    ],
+    "follow": [
+      11974.1,
+      7170.7,
+      24.2
+    ],
+    "radius": 1021.0,
+    "diagnostics": [
+      "+0x260 dist in =   200.00   +0x254 dist out =    2.667",
+      "rig yaw =   -45.0 deg   rig elev =     7.0 deg"
+    ],
+    "name": "redvale-native-zoom-far--45"
+  },
+  {
+    "label": "far",
+    "yaw": 35,
+    "player": [
+      12014.08,
+      7210.7
+    ],
+    "view": [
+      -0.87701,
+      -0.48046
+    ],
+    "follow": [
+      11974.1,
+      7170.7,
+      24.2
+    ],
+    "radius": 1021.0,
+    "diagnostics": [
+      "+0x260 dist in =   200.00   +0x254 dist out =    2.667",
+      "rig yaw =    35.0 deg   rig elev =     7.0 deg"
+    ],
+    "name": "redvale-native-zoom-far-35"
+  },
+  {
+    "label": "near2",
+    "yaw": -115,
+    "player": [
+      12014.08,
+      7210.7
+    ],
+    "view": [
+      0.51929,
+      0.8546
+    ],
+    "follow": [
+      11974.1,
+      7170.7,
+      -50.8
+    ],
+    "radius": 1021.0,
+    "diagnostics": [
+      "+0x260 dist in =   200.00   +0x254 dist out =    2.667",
+      "rig yaw =  -115.0 deg   rig elev =     7.0 deg"
+    ],
+    "name": "redvale-native-zoom-near2--115"
+  },
+  {
+    "label": "near2",
+    "yaw": -45,
+    "player": [
+      12014.08,
+      7210.7
+    ],
+    "view": [
+      -0.62546,
+      0.78026
+    ],
+    "follow": [
+      11974.1,
+      7170.7,
+      -50.8
+    ],
+    "radius": 1021.0,
+    "diagnostics": [
+      "+0x260 dist in =   200.00   +0x254 dist out =    2.667",
+      "rig yaw =   -45.0 deg   rig elev =     7.0 deg"
+    ],
+    "name": "redvale-native-zoom-near2--45"
+  },
+  {
+    "label": "near2",
+    "yaw": 35,
+    "player": [
+      12014.08,
+      7210.7
+    ],
+    "view": [
+      -0.87701,
+      -0.48046
+    ],
+    "follow": [
+      11974.1,
+      7170.7,
+      -50.8
+    ],
+    "radius": 1021.0,
+    "diagnostics": [
+      "+0x260 dist in =   200.00   +0x254 dist out =    2.667",
+      "rig yaw =    35.0 deg   rig elev =     7.0 deg"
+    ],
+    "name": "redvale-native-zoom-near2-35"
+  },
+  {
+    "label": "far2",
+    "yaw": -115,
+    "player": [
+      12014.08,
+      7210.7
+    ],
+    "view": [
+      0.51716,
+      0.85589
+    ],
+    "follow": [
+      11974.1,
+      7170.7,
+      24.2
+    ],
+    "radius": 1021.0,
+    "diagnostics": [
+      "+0x260 dist in =   200.00   +0x254 dist out =    2.667",
+      "rig yaw =  -114.9 deg   rig elev =     7.0 deg"
+    ],
+    "name": "redvale-native-zoom-far2--115"
+  },
+  {
+    "label": "far2",
+    "yaw": -45,
+    "player": [
+      12014.08,
+      7210.7
+    ],
+    "view": [
+      -0.62546,
+      0.78026
+    ],
+    "follow": [
+      11974.1,
+      7170.7,
+      24.2
+    ],
+    "radius": 1021.0,
+    "diagnostics": [
+      "+0x260 dist in =   200.00   +0x254 dist out =    2.667",
+      "rig yaw =   -45.0 deg   rig elev =     7.0 deg"
+    ],
+    "name": "redvale-native-zoom-far2--45"
+  },
+  {
+    "label": "far2",
+    "yaw": 35,
+    "player": [
+      12014.08,
+      7210.7
+    ],
+    "view": [
+      -0.87701,
+      -0.48046
+    ],
+    "follow": [
+      11974.1,
+      7170.7,
+      24.2
+    ],
+    "radius": 1021.0,
+    "diagnostics": [
+      "+0x260 dist in =   200.00   +0x254 dist out =    2.667",
+      "rig yaw =    35.0 deg   rig elev =     7.0 deg"
+    ],
+    "name": "redvale-native-zoom-far2-35"
+  }
+]

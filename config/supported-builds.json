@@ -4,7 +4,7 @@
       "client_tag": "poe2_production/tags/0.5.5h",
       "exe_sha256": "bfae877a89768e70c0c61d67b5fcb845749d5e3bdf245c106275bb5dbf3c09b4",
       "launcher_sha256": "dfc10ef7e4e4411df7418779c5467d804def225e80814be6ee88f96cbd10dcca",
-      "dll_sha256": "54a203cf0e2bb2581e9263f4eef8eaa6746e7b5d18bcae83e40658dad21dbe7f",
+      "dll_sha256": "44410602de682f827ee10e8beba7e87b0e700fd2ed1370428f4ae5078e5dea28",
       "notes": "Steam client PathOfExile_x64Steam.exe, pinned 2026-12-03 (installed client SHA-256 verified). launcher_sha256 is PathOfExileSteam.exe. dll_sha256 binds the runtime to this build; camera field offsets and candidate addresses for exactly this client_tag must still be produced by the offline ValidateBuild scan before injection succeeds - the runtime stays inert (camera_found=0) until then, by design."
     }
   ]

@@ -17,18 +17,6 @@ namespace Poe2Tpc
                 return BitConverter.ToString(sha.ComputeHash(input)).Replace("-", "").ToLowerInvariant();
         }
 
-        // Every build extracts its own release dir; old ones are dead weight unless the
-        // running game still holds a file open, which is why each delete is silently skipped.
-        internal static void Prune(string home, string keep)
-        {
-            string root = Path.Combine(home, "releases");
-            if (!Directory.Exists(root)) return;
-            foreach (string sibling in Directory.GetDirectories(root)) {
-                if (string.Equals(Path.GetFullPath(sibling), Path.GetFullPath(keep), StringComparison.OrdinalIgnoreCase)) continue;
-                try { Directory.Delete(sibling, true); } catch { }
-            }
-        }
-
         internal static string HashFile(string file)
         {
             using (var input = File.OpenRead(file)) return Hash(input);
@@ -57,7 +45,7 @@ namespace Poe2Tpc
                 cancel.ThrowIfCancellationRequested();
                 if (!File.Exists(path) || HashFile(path) != expected) missing.Add(name,expected);
             }
-            if (missing.Count == 0) { Prune(home, directory); return directory; }
+            if (missing.Count == 0) return directory;
             using (Stream bytes = assembly.GetManifestResourceStream("camera.zip"))
             using (var zip = new ZipArchive(bytes,ZipArchiveMode.Read))
                 foreach (var item in missing)
@@ -77,7 +65,6 @@ namespace Poe2Tpc
                         else File.Move(temp,final);
                     } finally { if (File.Exists(temp)) File.Delete(temp); }
                 }
-            Prune(home, directory);
             return directory;
         }
     }

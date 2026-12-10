@@ -1,0 +1,38 @@
+{
+  "source": "Poe2Tpc-Source-0.5.5h.zip",
+  "source_sha256": "54af97b4749c4765dd0144c6b84c72b7dd533e841d2ca34dae0e72deb59f0979",
+  "player_sha256": "43c6bf62a77c2bab5358ebaf8e3429742fcd7c8bd6bfa8ed82d7dc780565e905",
+  "file_count": 132,
+  "exe_entries": 0,
+  "build": [
+    "PASS detect conflicting native wheel and input",
+    "PASS apply camera input settings",
+    "PASS preserve graphics, binds, encoding and original backup",
+    "PASS second launch leaves settings alone",
+    "PASS first-run profile and newline handling",
+    "C:\\Users\\ashma\\AppData\\Local\\Temp\\poe2-editable-qa-hti3p31b\\Poe2Tpc.exe | 37.9 MiB | SHA-256 d4f859ed1072a417fadde9443d3a3d71bf708f08af5bf0296d461f2df95ad004",
+    "C:\\Users\\ashma\\AppData\\Local\\Temp\\poe2-editable-qa-hti3p31b\\Poe2Tpc-Source-0.5.5h.zip | 13.7 MiB | SHA-256 2b572f0412dab94a71bade2588e68552f6bb59eedb0ff0fa03296a7888124e73",
+    "C:\\Users\\ashma\\AppData\\Local\\Temp\\poe2-editable-qa-hti3p31b\\Poe2Tpc-Friends-0.5.5h.zip | 37.4 MiB | SHA-256 958d688f3539717245eddb21b149162cf329e518a6e70fc7c596e8bc0ee307e6"
+  ],
+  "camera": [
+    "Generating Code...",
+    "PASS: camera_memory_model + mouse_look_model + profile_switch_model + camera_collision_model + discovery_model + runtime_config",
+    "test_culling_telemetry.cpp",
+    "culling_model.cpp",
+    "camera_memory_model.cpp",
+    "telemetry_queue.cpp",
+    "Generating Code...",
+    "PASS: culling_model + telemetry_queue (9 tests)"
+  ],
+  "scenery": [
+    "test scenes::tests::indoor_and_long_authored_distances_are_preserved ... ok",
+    "test scenes::tests::assigning_sky_keeps_native_audio_and_weather_content ... ok",
+    "test scenes::tests::fog_removal_preserves_other_weather_and_the_sky ... ok",
+    "test scenes::tests::inherited_camera_only_changes_at_a_tested_distance ... ok",
+    "test scenes::tests::stock_trailing_commas_preserve_literal_punctuation ... ok",
+    "test scenes::tests::prop_activation_keeps_native_events_and_never_shortens_distance ... ok",
+    "",
+    "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+  ],
+  "rebuilt_player_sha256": "958d688f3539717245eddb21b149162cf329e518a6e70fc7c596e8bc0ee307e6"
+}

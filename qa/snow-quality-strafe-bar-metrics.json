@@ -1,0 +1,14 @@
+{
+  "clip": "snow-quality-strafe",
+  "idle": {
+    "frames": 91,
+    "width_median_px": 0.64,
+    "width_p95_px": 0.71
+  },
+  "moving": {
+    "frames": 404,
+    "width_median_px": 1.5,
+    "width_p95_px": 4.13
+  },
+  "measured": "15-85% horizontal chroma edge of the blue strip in the overhead player health/mana bar"
+}

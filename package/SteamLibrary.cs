@@ -95,7 +95,7 @@ namespace Poe2Tpc
             return found.ToArray();
         }
 
-        public static string FindLibrary(string library)
+        static string RegisteredGame(string library)
         {
             string apps = Path.Combine(library, "steamapps");
             string common = Path.Combine(apps, "common");
@@ -109,8 +109,15 @@ namespace Poe2Tpc
                 string candidate = Path.Combine(common, name);
                 if (IsGame(candidate)) return candidate;
             }
-            string standard = Path.Combine(common, "Path of Exile 2");
-            return IsGame(standard) ? standard : null;
+            return null;
+        }
+
+        public static string FindLibrary(string library)
+        {
+            string installed=RegisteredGame(library);
+            if(installed!=null) return installed;
+            string standard=Path.Combine(library,"steamapps","common","Path of Exile 2");
+            return IsGame(standard)?standard:null;
         }
 
         public static string FromRoots(IEnumerable<string> roots)
@@ -126,6 +133,10 @@ namespace Poe2Tpc
                         if (Paths.Equals(key, "path") || Int32.TryParse(key, out legacyIndex))
                             Add(libraries, Value(m));
                     }
+            }
+            foreach(string library in libraries) {
+                string registered=RegisteredGame(library);
+                if(registered!=null) return registered;
             }
             foreach (string library in libraries)
             {

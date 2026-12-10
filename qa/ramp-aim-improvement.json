@@ -1,0 +1,18 @@
+{
+  "matched_landmarks": 144,
+  "climbed_minus_reset_px_1080": [
+    -1.7,
+    52.96
+  ],
+  "diagnostics": [
+    "Aim uphill grade 0.06827   ground offset -0.00",
+    "Aim uphill grade 0.00000   ground offset 0.00"
+  ],
+  "position": [
+    6158.97,
+    6671.59
+  ],
+  "rise": 46.9,
+  "elevation_after_climb": -0.5,
+  "elevation_after_reset": 1.1
+}

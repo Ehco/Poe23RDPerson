@@ -1,0 +1,11 @@
+{
+  "label": "redvale-clip9900",
+  "frames": 361,
+  "intervals_ms": [
+    16.67,
+    17.25,
+    19.98
+  ],
+  "over_33ms": 0,
+  "duration": 6.0
+}

@@ -265,8 +265,9 @@ void test_capture_camera_raw()
     CHECK(near(distance, 10.0F)); // snapshot keeps its previous content
     access.seed(camera, 0x14, 1.0F);
 
-    access.seed(camera, 0x18, std::nanf("")); // non-finite field: not restorable later
-    CHECK(!poe2tpc::capture_camera_raw(access, camera, layout, snapshot));
+    access.seed(camera, 0x18, std::nanf("")); // parked fields during an area transition
+    CHECK(poe2tpc::capture_camera_raw(access, camera, layout, snapshot));
+    CHECK(!snapshot.finite(layout));
 }
 
 // 3. write_camera_fields: transactions, partial applies, and both rollback paths.
@@ -384,7 +385,7 @@ void test_restore_camera_raw()
     CHECK(journal.restore_verified == poe2tpc::camera_field_count);
     CHECK(near(access.peek(camera, 0x10), 10.0F)); // native value, byte-exact
 
-    // Invalid snapshot (contains a non-finite field) is refused outright.
+    // A native preimage can contain a NaN sentinel. Restoration preserves its exact payload.
     std::array<std::byte, sizeof(float)> nan_bytes{};
     const float nan = std::nanf("");
     std::memcpy(nan_bytes.data(), &nan, sizeof(nan));
@@ -392,8 +393,9 @@ void test_restore_camera_raw()
     bad.fields[0] = nan_bytes;
     CameraWriteJournal none{};
     CHECK(poe2tpc::restore_camera_raw(access, camera, layout, bad, none) ==
-          CameraTransactionResult::restore_failed);
-    CHECK(near(access.peek(camera, 0x10), 10.0F)); // untouched on refusal
+          CameraTransactionResult::success);
+    const float restored_nan=access.peek(camera,0x10);
+    CHECK(std::memcmp(&restored_nan,nan_bytes.data(),sizeof(float))==0);
 
     // Null camera and invalid layout refuse too.
     CHECK(poe2tpc::restore_camera_raw(access, nullptr, layout, snapshot, none) ==
@@ -481,6 +483,50 @@ void test_mouse_settings_validation()
 }
 
 // 7. Mouse look arbitration: capture, free cursor, ineligible, debounce, warp, aim band.
+void test_alt_cursor_toggle()
+{
+    MouseLookModel model(MouseLookSettings{});
+    MouseLookInput input{};
+    input.control_enabled = input.foreground = input.alt_toggle = true;
+    const auto free = MouseLookArbitration::free_cursor;
+    const auto captured = MouseLookArbitration::captured;
+    CHECK(model.step(input).arbitration == captured);
+    input.alt_held = true;
+    for (int i=0; i<20; ++i) CHECK(model.step(input).arbitration == free);
+    input.alt_held = false;
+    CHECK(model.step(input).arbitration == free);
+    input.foreground = false;
+    CHECK(model.step(input).arbitration == MouseLookArbitration::ineligible);
+    input.foreground = true;
+    CHECK(model.step(input).arbitration == free);
+    input.alt_held = true;
+    CHECK(model.step(input).arbitration == free);
+    input.alt_held = false;
+    CHECK(model.step(input).arbitration == captured);
+    input.alt_held = input.alt_tab = true;
+    CHECK(model.step(input).arbitration == free);
+    input.alt_held = input.alt_tab = false;
+    CHECK(model.step(input).arbitration == captured);
+    input.panel_open = input.alt_held = true;
+    CHECK(model.step(input).arbitration == free);
+    input.panel_open = input.alt_held = false;
+    for (int i=0;i<4;++i) (void)model.step(input);
+    CHECK(model.step(input).arbitration == captured);
+    input.alt_held = true;
+    (void)model.step(input);
+    input.alt_held = false;
+    CHECK(model.step(input).arbitration == free);
+    input.control_enabled = false;
+    (void)model.step(input);
+    input.control_enabled = true;
+    CHECK(model.step(input).arbitration == captured);
+    input.alt_toggle = false;
+    input.alt_held = true;
+    CHECK(model.step(input).arbitration == free);
+    input.alt_held = false;
+    CHECK(model.step(input).arbitration == captured);
+}
+
 void test_mouse_look_arbitration()
 {
     MouseLookSettings settings{};
@@ -1378,6 +1424,16 @@ void test_load_runtime_config_rejections()
         "[culling]\noffset=0x40\ndistance=120.0\n"
         "[hotkeys]\ntoggle=0x77\nshoulder=0x78\n";
 
+    for (const auto& entry : {std::pair{"elevation_min_deg=-5", -12.0F},
+                              std::pair{"elevation_min_deg=-5\npitch_limit_revision=1", -5.0F},
+                              std::pair{"elevation_min_deg=-3", -3.0F}})
+    {
+        wchar_t error[256]{};
+        RuntimeConfig parsed{};
+        CHECK(load_runtime_config(write_file("upward_limit", std::string(good) + "[rig]\n" + entry.first + "\n").c_str(), parsed, error, 256));
+        CHECK(near(parsed.rig_elevation_min_deg, entry.second));
+    }
+
     auto expect_rejected = [&](const std::wstring& wpath) {
         wchar_t error[256]{};
         RuntimeConfig config{};
@@ -1450,6 +1506,7 @@ int main()
     test_write_owned_float();
     test_mouse_settings_validation();
     test_mouse_look_arbitration();
+    test_alt_cursor_toggle();
     test_mouse_look_panel_debounce();
     test_mouse_look_aim_and_warp();
     test_pitch_and_yaw_helpers();
@@ -1469,7 +1526,7 @@ int main()
     if (g_failures == 0)
     {
         std::printf("PASS: camera_memory_model + mouse_look_model + profile_switch_model + "
-                    "camera_collision_model + discovery_model + runtime_config (22 tests)\n");
+                    "camera_collision_model + discovery_model + runtime_config\n");
         return 0;
     }
     std::printf("FAILURES: %d\n", g_failures);

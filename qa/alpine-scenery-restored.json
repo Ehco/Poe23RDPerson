@@ -1,0 +1,102 @@
+[
+  {
+    "label": "alpine-scenery-restored-p2",
+    "character_follow": [
+      4014.4,
+      3925.9,
+      -250.0
+    ],
+    "radius": 1021.0,
+    "native_zoom": "+0x260 dist in =   200.00   +0x254 dist out =    2.667",
+    "trees": {
+      "rock_inliers": 43,
+      "treetop_edges": [
+        0,
+        0
+      ]
+    },
+    "requested": [
+      4050.3,
+      3968.1
+    ],
+    "actual": [
+      4054.42,
+      3965.94
+    ]
+  },
+  {
+    "label": "alpine-scenery-restored-p3",
+    "character_follow": [
+      3894.1,
+      3936.3,
+      -250.0
+    ],
+    "radius": 1021.0,
+    "native_zoom": "+0x260 dist in =   200.00   +0x254 dist out =    2.667",
+    "trees": {
+      "rock_inliers": 39,
+      "treetop_edges": [
+        0,
+        0
+      ]
+    },
+    "requested": [
+      3940.6,
+      3975.7
+    ],
+    "actual": [
+      3934.05,
+      3976.25
+    ]
+  },
+  {
+    "label": "alpine-scenery-restored-p4",
+    "character_follow": [
+      3808.1,
+      3939.3,
+      -250.0
+    ],
+    "radius": 1021.0,
+    "native_zoom": "+0x260 dist in =   200.00   +0x254 dist out =    2.667",
+    "trees": {
+      "rock_inliers": 49,
+      "treetop_edges": [
+        0,
+        0
+      ]
+    },
+    "requested": [
+      3842.7,
+      3979.5
+    ],
+    "actual": [
+      3848.1,
+      3979.34
+    ]
+  },
+  {
+    "label": "alpine-scenery-restored-far",
+    "character_follow": [
+      3580.1,
+      4167.1,
+      -250.0
+    ],
+    "radius": 1021.0,
+    "native_zoom": "+0x260 dist in =   200.00   +0x254 dist out =    2.667",
+    "trees": {
+      "rock_inliers": 29,
+      "treetop_edges": [
+        0,
+        0
+      ]
+    },
+    "requested": [
+      3657.3,
+      4203.2
+    ],
+    "actual": [
+      3620.09,
+      4207.1
+    ]
+  }
+]

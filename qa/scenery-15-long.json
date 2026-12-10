@@ -1,0 +1,52 @@
+[
+  {
+    "label": "scenery-15-long-long1",
+    "character_follow": [
+      3006.3,
+      4077.7,
+      -250.0
+    ],
+    "radius": 1021.0,
+    "native_zoom": "+0x260 dist in =   200.00   +0x254 dist out =    2.667",
+    "trees": {
+      "rock_inliers": 41,
+      "treetop_edges": [
+        421,
+        784
+      ]
+    },
+    "requested": [
+      3050,
+      4100
+    ],
+    "actual": [
+      3046.28,
+      4117.73
+    ]
+  },
+  {
+    "label": "scenery-15-long-long2",
+    "character_follow": [
+      2530.7,
+      3758.9,
+      -250.0
+    ],
+    "radius": 1021.0,
+    "native_zoom": "+0x260 dist in =   200.00   +0x254 dist out =    2.667",
+    "trees": {
+      "rock_inliers": 23,
+      "treetop_edges": [
+        378,
+        0
+      ]
+    },
+    "requested": [
+      2300,
+      4100
+    ],
+    "actual": [
+      2570.65,
+      3798.91
+    ]
+  }
+]

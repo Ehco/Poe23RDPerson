@@ -1,0 +1,127 @@
+[
+  {
+    "label": "alpine-scenery-trial-p0",
+    "character_follow": [
+      4353.0,
+      3911.5,
+      -250.0
+    ],
+    "radius": 1021.0,
+    "native_zoom": "+0x260 dist in =   200.00   +0x254 dist out =    2.667",
+    "trees": {
+      "rock_inliers": 45,
+      "treetop_edges": [
+        348,
+        549
+      ]
+    },
+    "requested": [
+      4387.7,
+      3951.1
+    ],
+    "actual": [
+      4392.97,
+      3951.48
+    ]
+  },
+  {
+    "label": "alpine-scenery-trial-p2",
+    "character_follow": [
+      4008.2,
+      3927.2,
+      -250.0
+    ],
+    "radius": 1021.0,
+    "native_zoom": "+0x260 dist in =   200.00   +0x254 dist out =    2.667",
+    "trees": {
+      "rock_inliers": 70,
+      "treetop_edges": [
+        356,
+        497
+      ]
+    },
+    "requested": [
+      4050.3,
+      3968.1
+    ],
+    "actual": [
+      4048.18,
+      3967.2
+    ]
+  },
+  {
+    "label": "alpine-scenery-trial-p3",
+    "character_follow": [
+      3883.5,
+      3927.8,
+      -250.0
+    ],
+    "radius": 1021.0,
+    "native_zoom": "+0x260 dist in =   200.00   +0x254 dist out =    2.667",
+    "trees": {
+      "rock_inliers": 64,
+      "treetop_edges": [
+        353,
+        623
+      ]
+    },
+    "requested": [
+      3940.6,
+      3975.7
+    ],
+    "actual": [
+      3923.54,
+      3967.8
+    ]
+  },
+  {
+    "label": "alpine-scenery-trial-p4",
+    "character_follow": [
+      3801.5,
+      3932.9,
+      -250.0
+    ],
+    "radius": 1021.0,
+    "native_zoom": "+0x260 dist in =   200.00   +0x254 dist out =    2.667",
+    "trees": {
+      "rock_inliers": 37,
+      "treetop_edges": [
+        401,
+        714
+      ]
+    },
+    "requested": [
+      3842.7,
+      3979.5
+    ],
+    "actual": [
+      3841.47,
+      3972.88
+    ]
+  },
+  {
+    "label": "alpine-scenery-trial-far",
+    "character_follow": [
+      3622.8,
+      4146.1,
+      -250.0
+    ],
+    "radius": 1021.0,
+    "native_zoom": "+0x260 dist in =   200.00   +0x254 dist out =    2.667",
+    "trees": {
+      "rock_inliers": 44,
+      "treetop_edges": [
+        394,
+        671
+      ]
+    },
+    "requested": [
+      3657.3,
+      4203.2
+    ],
+    "actual": [
+      3662.85,
+      4186.05
+    ]
+  }
+]

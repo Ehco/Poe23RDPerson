@@ -42,13 +42,13 @@ struct MouseLookInput
     bool loading{};
     bool panel_open{};  // inventory/character/stash/skills/map/escape menu
     bool dialog_open{}; // NPC dialog / conversation
-    bool alt_held{};    // Left Alt frees the cursor
+    bool alt_held{};
+    bool alt_toggle{};
+    bool alt_tab{};
     std::int32_t delta_x{};
     std::int32_t delta_y{};
     float pitch{}; // current camera pitch (radians), for aim-point placement
     MouseLookRect client{}; // current client rect, for cursor anchoring
-    bool alt_toggle{}; // false = hold (default), true = toggle on press
-    bool settings_open{}; // temporary UI release, never an Alt edge
 };
 
 struct MouseLookDecision
@@ -90,8 +90,9 @@ private:
     MouseLookSettings settings_{};
     bool valid_{};
     bool captured_{};
-    bool alt_was_down_{};
-    bool cursor_latched_free_{};
+    bool alt_down_{};
+    bool alt_pending_{};
+    bool cursor_latched_{};
     bool panel_{};
     std::uint32_t panel_clear_frames_{};
     float aim_y_{};

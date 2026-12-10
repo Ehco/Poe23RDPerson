@@ -1,0 +1,46 @@
+[
+  {
+    "key": "W",
+    "yaw": 0.0,
+    "heading_delta": 0.0,
+    "travel_angle_relative": -0.12,
+    "distance": 486.2,
+    "ws_metric": [
+      2.52,
+      519.8
+    ]
+  },
+  {
+    "key": "S",
+    "yaw": 0.0,
+    "heading_delta": 0.0,
+    "travel_angle_relative": 172.84,
+    "distance": 584.7,
+    "ws_metric": [
+      -0.87,
+      529.7
+    ]
+  },
+  {
+    "key": "A",
+    "yaw": 0.0,
+    "heading_delta": 0.0,
+    "travel_angle_relative": 82.55,
+    "distance": 570.6,
+    "ws_metric": [
+      -0.87,
+      529.7
+    ]
+  },
+  {
+    "key": "D",
+    "yaw": 0.0,
+    "heading_delta": 0.0,
+    "travel_angle_relative": -93.81,
+    "distance": 575.3,
+    "ws_metric": [
+      -0.87,
+      529.7
+    ]
+  }
+]

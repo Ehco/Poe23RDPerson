@@ -1,5 +1,6 @@
 using System;
 using System.Diagnostics;
+using System.Globalization;
 using System.IO;
 using System.Text;
 
@@ -9,79 +10,85 @@ namespace Poe2Tpc
     {
         const string BundleName = "Poe2TpcSkies.bundle.bin";
         const string MarkerName = "poe2tpc-skies.session";
+        const string ReceiptName = "poe2tpc-scenes.settings";
         static string Dir(string root) { return Path.Combine(root,"Bundles2"); }
         internal static bool HasSession(string root) { return File.Exists(Path.Combine(Dir(root),MarkerName)); }
         static string Quote(string value) { return "\"" + value + "\""; }
+        static string Settings(string release,int level,int distance,bool fog) {
+            return Path.GetFileName(release)+" "+level.ToString(CultureInfo.InvariantCulture)+" "+distance.ToString(CultureInfo.InvariantCulture)+" "+(fog?"1":"0");
+        }
 
         static string[] ReadHashes(string path)
         {
             var hashes=File.ReadAllLines(path);
-            if(hashes.Length!=3) throw new InvalidDataException("The area sky record is incomplete.");
+            if(hashes.Length!=3) throw new InvalidDataException("The area scenery recovery record is incomplete.");
             foreach(string digest in hashes) {
-                if(digest.Length!=64) throw new InvalidDataException("Invalid area sky fingerprint.");
-                foreach(char c in digest) if(!(c>='a' && c<='f') && !(c>='0' && c<='9')) throw new InvalidDataException("Invalid area sky fingerprint.");
+                if(digest.Length!=64) throw new InvalidDataException("Invalid scenery fingerprint.");
+                foreach(char c in digest) if(!(c>='a' && c<='f') && !(c>='0' && c<='9')) throw new InvalidDataException("Invalid scenery fingerprint.");
             }
             return hashes;
         }
-        static void Verify(string file,string hash)
+        static void Verify(string file,string expected)
         {
-            if(!File.Exists(file) || ReleaseFiles.HashFile(file)!=hash) throw new IOException("Area sky verification failed at "+file);
+            if(!File.Exists(file) || ReleaseFiles.HashFile(file)!=expected) throw new IOException("Scenery verification failed at "+file);
+        }
+        static void Durable(string path,string contents)
+        {
+            using(var f=new FileStream(path,FileMode.CreateNew,FileAccess.Write,FileShare.Read)){
+                byte[] data=Encoding.UTF8.GetBytes(contents);f.Write(data,0,data.Length);f.Flush(true);
+            }
         }
 
-        internal static bool Apply(string root,string release)
+        internal static bool Active(string root,string release,int level,int distance,bool fog)
         {
-            string dir=Dir(root), index=Path.Combine(dir,"_.index.bin"), bundle=Path.Combine(dir,BundleName);
-            string recipeRoot=Path.Combine(release,"skies"), record=Path.Combine(dir,MarkerName);
-            // One exe serves every client: the recipe ships one variant dir per stock asset-index
-            // revision (variants.txt maps index hash -> dir). No variant for this client -> stock sky.
-            string live=File.Exists(index)?ReleaseFiles.HashFile(index):"";
-            string recipe=null;
-            if(File.Exists(Path.Combine(recipeRoot,"variants.txt")))
-                foreach(string line in File.ReadAllLines(Path.Combine(recipeRoot,"variants.txt"))) {
-                    string[] parts=line.Split('\t');
-                    if(parts.Length==2 && parts[0]==live) { recipe=Path.Combine(recipeRoot,parts[1]); break; }
-                }
-            if(recipe==null) return false;
-            string[] h=ReadHashes(Path.Combine(recipe,"hashes.txt"));
-            // Self-heal leftovers from interrupted or older sessions so a retry can rebuild:
-            // finish any stale session, drop orphaned stage/bundle files, and put the stock
-            // index back over a drifted one using the backup before gating on the pin.
-            if(File.Exists(record)) Restore(root);
-            foreach(string leftover in new[]{index+".poe2tpc-sky-stage",bundle+".stage",bundle})
-                if(File.Exists(leftover)) File.Delete(leftover);
-            string original=index+".poe2tpc-sky-original";
-            if(File.Exists(original)){
-                if(ReleaseFiles.HashFile(index)!=ReleaseFiles.HashFile(original)) File.Copy(original,index,true);
-                File.Delete(original);
-            }
-            if(!File.Exists(index) || ReleaseFiles.HashFile(index)!=h[0]) return false;
-            foreach(string file in new[]{record,index+".poe2tpc-sky-original",index+".poe2tpc-sky-stage",bundle,bundle+".stage"})
-                if(File.Exists(file)) throw new IOException("An existing sky file needs recovery at "+file);
-            using(var f=new FileStream(record,FileMode.CreateNew,FileAccess.Write,FileShare.Read)) {
-                byte[] bytes=Encoding.ASCII.GetBytes(string.Join("\n",h)+"\n");
-                f.Write(bytes,0,bytes.Length); f.Flush(true);
-            }
+            string dir=Dir(root), receipt=Path.Combine(dir,ReceiptName);
+            if(!HasSession(root) || !File.Exists(receipt) || File.ReadAllText(receipt)!=Settings(release,level,distance,fog))return false;
+            var hashes=ReadHashes(Path.Combine(dir,MarkerName));
+            return File.Exists(Path.Combine(dir,BundleName)) && File.Exists(Path.Combine(dir,"_.index.bin")) &&
+                ReleaseFiles.HashFile(Path.Combine(dir,BundleName))==hashes[2] && ReleaseFiles.HashFile(Path.Combine(dir,"_.index.bin"))==hashes[1];
+        }
+
+        internal static bool Apply(string root,string release,int level,int distance,bool fog,string log,out string status)
+        {
+            string dir=Dir(root),index=Path.Combine(dir,"_.index.bin"),bundle=Path.Combine(dir,BundleName);
+            string record=Path.Combine(dir,MarkerName), receipt=Path.Combine(dir,ReceiptName);
+            status="Original scenery. The Steam asset index was missing.";
+            File.AppendAllText(log,"Steam installation: "+root+Environment.NewLine+"Scenery settings: terrain "+distance+", decoration "+level+", remove fog "+fog+Environment.NewLine);
+            if(!File.Exists(index)){File.AppendAllText(log,"Missing asset index: "+index+Environment.NewLine);return false;}
+            foreach(string file in new[]{record,record+".next",receipt,index+".poe2tpc-sky-original",index+".poe2tpc-sky-stage",bundle,bundle+".stage"})
+                if(File.Exists(file)) throw new IOException("An earlier scenery file needs recovery at "+file);
+            string original=ReleaseFiles.HashFile(index);
+            File.AppendAllText(log,"Installed asset index SHA-256: "+original+Environment.NewLine);
+            string zeros=new string('0',64);
+            Durable(record,original+"\n"+zeros+"\n"+zeros+"\n");
             try {
-                string pano=Path.Combine(AppContext.BaseDirectory,"skies","panoramas");
-                if(!Directory.Exists(pano)) pano=Path.Combine(recipe,"panoramas");
-                var run=new ProcessStartInfo(Path.Combine(release,"bin","poe2-scenery.exe"),
-                    "skies "+Quote(dir)+" "+Quote(recipe)+" "+Quote(index+".poe2tpc-sky-stage")+" "+Quote(bundle+".stage")+" "+Quote(pano))
-                    {UseShellExecute=false,CreateNoWindow=true};
-                using(var process=Process.Start(run)) {
-                    process.WaitForExit();
-                    if(process.ExitCode!=0) throw new IOException("Could not build the area skies from the installed game assets.");
+                var start=new ProcessStartInfo(Path.Combine(release,"bin","poe2-scenery.exe"),
+                    "scenes "+Quote(dir)+" "+Quote(Path.Combine(release,"skies"))+" "+Quote(index+".poe2tpc-sky-stage")+" "+Quote(bundle+".stage")+
+                    " "+distance.ToString(CultureInfo.InvariantCulture)+" "+level.ToString(CultureInfo.InvariantCulture)+" "+(fog?"1":"0")){
+                    UseShellExecute=false,CreateNoWindow=true,RedirectStandardOutput=true,RedirectStandardError=true};
+                using(var p=Process.Start(start)){
+                    var stdout=p.StandardOutput.ReadToEndAsync();var stderr=p.StandardError.ReadToEndAsync();p.WaitForExit();
+                    string report=stdout.Result.Trim(), error=stderr.Result.Trim();
+                    File.AppendAllText(log,report+Environment.NewLine+error+Environment.NewLine);
+                    if(p.ExitCode!=0)throw new IOException(error.Length>0?error:"Could not prepare the local map scenery.");
+                    status=report.Split(new[]{'\r','\n'},StringSplitOptions.RemoveEmptyEntries)[0];
                 }
-                Verify(index+".poe2tpc-sky-stage",h[1]); Verify(bundle+".stage",h[2]); Verify(index,h[0]);
+                string next=ReleaseFiles.HashFile(index+".poe2tpc-sky-stage"),assets=ReleaseFiles.HashFile(bundle+".stage");
+                Verify(index,original);
+                Durable(record+".next",original+"\n"+next+"\n"+assets+"\n");
+                File.Replace(record+".next",record,null);
                 File.Move(bundle+".stage",bundle);
                 File.Replace(index+".poe2tpc-sky-stage",index,index+".poe2tpc-sky-original");
-                Verify(index+".poe2tpc-sky-original",h[0]); Verify(index,h[1]);
+                Verify(index+".poe2tpc-sky-original",original); Verify(index,next); Verify(bundle,assets);
+                Durable(receipt,Settings(release,level,distance,fog));
+                File.AppendAllText(log,"Installed scenery index SHA-256: "+next+Environment.NewLine);
                 return true;
             } catch { Restore(root); throw; }
         }
 
         internal static void Restore(string root)
         {
-            string dir=Dir(root), index=Path.Combine(dir,"_.index.bin"), record=Path.Combine(dir,MarkerName);
+            string dir=Dir(root), index=Path.Combine(dir,"_.index.bin"),record=Path.Combine(dir,MarkerName);
             if(!File.Exists(record)) return;
             var h=ReadHashes(record);
             string original=index+".poe2tpc-sky-original",bundle=Path.Combine(dir,BundleName);
@@ -91,8 +98,9 @@ namespace Poe2Tpc
                 else if(live==h[0]) File.Delete(original);
                 else throw new IOException("Steam changed its asset index. Its backup is at "+original);
             } else Verify(index,h[0]);
-            if(File.Exists(bundle)) { Verify(bundle,h[2]); File.Delete(bundle); }
-            File.Delete(index+".poe2tpc-sky-stage"); File.Delete(bundle+".stage"); File.Delete(record);
+            if(File.Exists(bundle)){Verify(bundle,h[2]);File.Delete(bundle);}
+            File.Delete(index+".poe2tpc-sky-stage");File.Delete(bundle+".stage");
+            File.Delete(record+".next");File.Delete(Path.Combine(dir,ReceiptName));File.Delete(record);
         }
     }
 }

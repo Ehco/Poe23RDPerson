@@ -1,0 +1,4557 @@
+[
+  {
+    "name": "metadata/environmentsettings/1_1_1.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/1_3_14_1_prophecy.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/allblack_test.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/blightleagueencounter.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/characterselectoriath.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/designertest.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/designlite.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/designlitemorning.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/endgame/cleansedboss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/endgame/corruptedboss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/endgamebreachbosseventoverride.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/expedition_arenavorana.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/expeditionencounter.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/expeditionsaga.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_0_login_cataclysm.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_0_login_city.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_0_login_desert.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_0_login_forest.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_0_login_island.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_0_login_jungle.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_0_login.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_0_login2.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_0_login3.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_0_login3a.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_0_login3b.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_0_login4.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_1_boss_defeat.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_1_boss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_1_linear.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/terrain/doodads/woods/riverbed/newrainatteachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_1.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/terrain/doodads/woods/riverbed/newrainatteachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_10.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_11_dark.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_11.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/act1/huntingground/falling_wind.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_12_boss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_12.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g1_12/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_13_1_dark.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_13_1.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/act1/village_road/village_road_screenfog.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_13_hut.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_13.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/act1/village/village_embers.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_13fire.env",
+    "sky": "ash",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/act1/village_road/village_road_screenfog.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_14.env",
+    "sky": "night",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g1_14/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_15_arena.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_15_basement.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_15_mid.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_15_nolight.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_15_upper.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_15.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_2_boss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_2.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g1_4/clearfell_screenfogwithleaves.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_3_boss_defeat.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_3_boss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_3.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_4_linear.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g1_4/clearfell_screenfogwithleaves.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_4.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g1_4/clearfell_screenfogwithleaves.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_4a.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_5_boss_defeat.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_5_boss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_5_dark.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_5.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/act1/red_vale/red_vale.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_6.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_7_boss_defeat.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_7_boss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_7.env",
+    "sky": "night",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/act1/graveyard/graveyard_screenfog.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_8.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_9.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_town_happy.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_town_music_change.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_town_worldmap_underground.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_town_worldmap.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/1_town.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/terrain/doodads/woods/riverbed/fx/g1_town_fog.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_1_boss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_1_dark.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_1_music.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_1.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g2_town/weather_worship.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_10_1.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g2_10_1/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_10_2_boss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_10_2.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_11_boss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_11_dark.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_11.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g2_11/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_12_1_we.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g2_12_1/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_12_2_boss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_12_2_phase2.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g2_12_1/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_12_2_stop_scroll.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_12_2.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g2_12_1/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_13_death_zone.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_13.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_2_bigstatue.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_2_bigstatue2.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_2_boss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_2_boss2.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_2_dim.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_2_dungeon.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_2_rattlecage.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_2.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_3_boss.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_3_dark.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_3_ew.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g2_3/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_3_ns.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_3_path_ew.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_3_path_ns.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_3_path_sn.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_3_path_we.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_3_path.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_3_sn.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_3_we.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_3a.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g2_6/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_4_1_boss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_4_1_interior.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_4_1_intro_dark.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_4_1_intro.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g2_4_1/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_4_1.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_4_2_boss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_4_2.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_4_3_boss.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_5_2_arena.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g2_5/weather_attachment_bonepits.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_5_2.env",
+    "sky": "dreadnought",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_5_boss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_5.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g2_5/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_6_dark.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_6.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g2_6/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_7_boss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_7_entrance.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_7.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_8_alt.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_8_boss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_8_dark.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_8.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g2_8/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_9_1_alt.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_9_1.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g2_9/weather_attachment_path.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_9_2_boss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_9_2.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g2_9/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_marakethdesert.env",
+    "sky": "dreadnought",
+    "terrain": false,
+    "weather": "metadata/effects/weather_attachments/g2_town/skin/maraketh/weather.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_town_1_intro.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g2_town/weather_worship.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_town_10.env",
+    "sky": "dreadnought",
+    "terrain": false,
+    "weather": "metadata/effects/weather_attachments/g2_town/weather_worship.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_town_11.env",
+    "sky": "dreadnought",
+    "terrain": false,
+    "weather": "metadata/effects/weather_attachments/g2_town/weather_worship.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_town_12.env",
+    "sky": "dreadnought",
+    "terrain": false,
+    "weather": "metadata/effects/weather_attachments/g2_town/weather_worship.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_town_2.env",
+    "sky": "dreadnought",
+    "terrain": false,
+    "weather": "metadata/effects/weather_attachments/g2_town/weather_worship.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_town_3.env",
+    "sky": "dreadnought",
+    "terrain": false,
+    "weather": "metadata/effects/weather_attachments/g2_town/weather_worship.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_town_4.env",
+    "sky": "dreadnought",
+    "terrain": false,
+    "weather": "metadata/effects/weather_attachments/g2_town/weather_worship.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_town_5.env",
+    "sky": "dreadnought",
+    "terrain": false,
+    "weather": "metadata/effects/weather_attachments/g2_town/weather_worship.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_town_6.env",
+    "sky": "dreadnought",
+    "terrain": false,
+    "weather": "metadata/effects/weather_attachments/g2_town/weather_worship.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_town_8.env",
+    "sky": "dreadnought",
+    "terrain": false,
+    "weather": "metadata/effects/weather_attachments/g2_town/weather_worship.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_town_caravan.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_town_sandstorm.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/environment/act2/ancientgates/2_3_path_sand_wind_we.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_town_stop.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_town_worldmap_underground.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_town_worldmap.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_town_worship_indoor.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_town_worship.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g2_town/weather_worship.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_town.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g2_town/weather.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/2_whitesanddesert.env",
+    "sky": "dreadnought",
+    "terrain": false,
+    "weather": "metadata/effects/weather_attachments/g2_town/skin/maraketh/weather.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_1_ao.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_1_boss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_1_dark.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_1_exit.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_1.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g3_1/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_10_arena.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_10_boss_chimera_audio.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_10_boss_frog_audio.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_10_boss_owl_audio.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_10_boss.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_10_combat_encounter_audio.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_10_indoor_audio.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_10_owlboss_darkness.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_10.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_11_boss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_11_dark.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_11_outer.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_11.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_12_boss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_12_sun.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_12.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_13_sun.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_13.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_14_abyss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_14_boss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_14_indoor.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_14.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_15.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_16_abyss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_16_bleak.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_16_outer.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_16.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_17_boss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_17_uberboss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_17.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_2_1_dark.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_2_1_e3.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_2_1_indoor.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_2_1.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g3_3_new/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_2_2_dark.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_2_2.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g3_3_new/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_3_boss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_3_dark.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_3.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g3_3_new/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_4_storyroom.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_4.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_5_boss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_5_dark.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_5.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g3_5/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_6_1_boss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_6_1_landmark.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_6_1.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_6_2_boss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_6_2_generator.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_6_2.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_7_firephase.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_7_firstphase.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_7.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g3_7/clearfell_screenfog.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_8_indoor.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_8.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_9 _boss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_9_pulled.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_9.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_town_bottom.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_town_cataclysm_second.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g3_town_past/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_town_cataclysm.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g3_town_past/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_town_drained.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g3_town/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_town_past.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g3_town_past/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_town_timechamber_past.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_town_timechamber_present.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_town_worldmap_underground.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_town_worldmap.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/3_town.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g3_town/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_1_1_boat.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g4_1_1/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_1_1_boss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_1_1_dark.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_1_1_navali.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_1_1.env",
+    "sky": "ash",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g4_1_1/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_1_2_boss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_1_2_lava.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_1_2.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_10_1_ao.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_10_1_dark.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_10_1_exit.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_10_1.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_10_2.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_10_precursormusic.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_11_1a_boat.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g4_11_1/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_11_1a_insidehouse.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_11_1a.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_11_1b_alt.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_11_1b_boat.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g3_3_new/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_11_1b_insidehouse.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_11_1b.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_11_2_alt.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_11_2_tavakaialtroommusic.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_11_2.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_11_insidehouse.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_11_insidehouseboss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_13_boat.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g3_3/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_13.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g3_3/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_14_boat.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g4_14/rainatteachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_14_rain.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_14_storm.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_14_typhoon.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_14.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g4_14/rainatteachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_2_1_boat.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g4_2_1_boat/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_2_1_dark.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_2_1_indoor.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_2_1.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g4_2_1/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_2_2_boss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_2_2_dark.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_2_2_imposter.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_2_2.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_3_1_boat.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g3_3_new/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_3_1_boss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_3_1_dark.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_3_1.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g3_3_new/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_3_2_boss_song.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_3_2_boss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_3_2.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_4_1_boat.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_4_1_hinekora.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_4_1_intro_hole.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_4_1_intro_interior.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_4_1_intro.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_4_1_rakiata.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_4_1_sinkhole.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_4_1.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_4_2_boss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_4_2_darkness.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_4_2_hinekora.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_4_2_sinkhole.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_4_2.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_4_3.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_5_1_boat.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_5_1_chapel.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_5_1_outside_entrance_audio.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_5_1_outside.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_5_1.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_5_2_alt.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_5_2_alt2.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_5_2_arena_audio.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_5_2_arena_entrance_audio.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_5_2_boss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_5_2.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_6.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_7_boat.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g4_7/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_7_boss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_7_caves.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_7_dark.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_7.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g4_7/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_8_churchmusic.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_8a_boat.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_8a.env",
+    "sky": "night",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g4_8/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_8b_boat.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_8b_church.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_8b_dark.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_8b_hostile.env",
+    "sky": "night",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g4_8/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_8b_transition.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_8b.env",
+    "sky": "night",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g4_8/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_9_1_boat.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_9_1.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g3_3_new/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_town_boat.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_town_city_audio.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_town_dock.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_town_worldmap_underground.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_town_worldmap.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/4_town.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g4_town/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/5_14_boss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/5_7_boss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/6_town_worldmap.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/act4_intermission/p1_1_tostonecircle.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/act4_intermission/p1_1.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/p1_1/village_embers.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/act4_intermission/p1_2a.env",
+    "sky": "night",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/act1/graveyard/graveyard_screenfog.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/act4_intermission/p1_3.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/league_ritual/pitfightsmog.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/act4_intermission/p1_4_abyss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/act4_intermission/p1_4.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/act4_intermission/p1_5_abyss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/act4_intermission/p1_5_outdoor.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/act4_intermission/p1_5.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/act4_intermission/p1_6.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/act4_intermission/p1_town.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/terrain/doodads/woods/riverbed/fx/g1_town_fog.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/act4_intermission/p2_1_abyss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/act4_intermission/p2_1_landmark.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/act4_intermission/p2_1_subscene.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/p2_1_vista/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/act4_intermission/p2_1.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g3_3_new/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/act4_intermission/p2_2_abyss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/act4_intermission/p2_2_entrance.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/act4_intermission/p2_2.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/p2_2/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/act4_intermission/p2_3_arena.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/act4_intermission/p2_3.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/act4_intermission/p2_4.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g3_3_new/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/act4_intermission/p2_5_outdoor.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/act4_intermission/p2_5.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/act4_intermission/p2_6.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g2_6/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/act4_intermission/p2_7.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/act4_intermission/p2_town.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g3_3_new/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/act4_intermission/p3_1_abyss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/act4_intermission/p3_1.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g5_9/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/act4_intermission/p3_2_abyss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/act4_intermission/p3_2.env",
+    "sky": "alpine",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/map_azmerianranges/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/act4_intermission/p3_3_abyss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/act4_intermission/p3_3_boss_blizzard.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/act4_intermission/p3_3.env",
+    "sky": "alpine",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/map_frozenfalls/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/act4_intermission/p3_4.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/act4_intermission/p3_5_abyss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/act4_intermission/p3_5_landmark.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/act4_intermission/p3_5.env",
+    "sky": "alpine",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/map_alpine/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/act4_intermission/p3_6_abyss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/act4_intermission/p3_6.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/act4_intermission/p3_7_boss.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/act4_intermission/p3_7.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/act4_intermission/p3_town.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g5_9/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/boss_sectormusic.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/canopy_area_ritual.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/druidtrailer.env",
+    "sky": "night",
+    "terrain": true,
+    "weather": "metadata/cinematic/druid/depthbasedfog/depthbasedfog.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/druidtrailer2.env",
+    "sky": "night",
+    "terrain": true,
+    "weather": "metadata/cinematic/druid/depthbasedfog/depthbasedfog2.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/druidtrailer3.env",
+    "sky": "night",
+    "terrain": true,
+    "weather": "metadata/cinematic/druid/depthbasedfog/depthbasedfog3.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/druidtrailer4.env",
+    "sky": "night",
+    "terrain": true,
+    "weather": "metadata/cinematic/druid/depthbasedfog/depthbasedfog4.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/endgame_worldmap.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/endgame/deliriumpinnacle_darkness.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/endgame/deliriumpinnacle_entrance.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/endgame/deliriumpinnacle.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/endgame/deliriumpinnacleboss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/endgame/divinity.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/terrain/doodads/woods/riverbed/newrainatteachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/endgame/divinityboss_emergedarkness.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/endgame/divinityboss_emergedarknessbrighter.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/endgame/divinityboss.env",
+    "sky": "alpine",
+    "terrain": false,
+    "weather": "metadata/effects/microtransactions/hideout/summit/clouds.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/endgame/divinitycombinator.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/endgame/fallenstar_arena.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/endgame/fallenstar.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/terrain/doodads/woods/riverbed/newrainatteachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/endgame/precursorvault.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/endgame/ritualpinnacle_arena.env",
+    "sky": "alpine",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g5_3_1/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/endgame/ritualpinnacle_stage2.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/endgame/ritualpinnacle_stage3.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/endgame/ritualpinnacle_stage4.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/endgame/ritualpinnacle.env",
+    "sky": "alpine",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/uberboss_ritual/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/endgame/ritualpinnaclenoplayerlight.env",
+    "sky": "alpine",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/league_ritual/pitfightsmog.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/endgame/sacredflame_boss.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/endgame/sacredflame_comupter_room.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/endgame/sacredflame.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/hunting_grounds_ritual.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/abyss_abyssalcity_lightlessboss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/abyss_abyssalcity_lightlessboss2.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/abyss_abyssalcity.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/abyss_hub.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/abyss_intro.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/abyss_pinnacleboss.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/breachdomain_01_boss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/breachdomain_01_dark.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/league_beachdomain/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/breachdomain_01.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/league_beachdomain/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/breachdomain_hiveboss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/delirium_act1town_arena2.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/delirium_act1town_arena3.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/delirium_act1town_arena4.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/delirium_act1town_arena6.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/delirium_act1town_stagelight.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/delirium_act1town.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/delirium_act2reveal.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/delirium_act3town.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/delirium_hungerboss.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/delirium_vastirioutskirts.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/expedition_arenauhtred.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/expedition_atoll.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/expedition_basin.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/expedition_catacomb_subarea.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/expedition_cavern_subarea.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/expedition_digsite.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/expedition_farrow.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/expedition_farrowencounter_music.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/expedition_fissure_subarea.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/expedition_gully.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/expedition_heath.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g1_4/clearfell_screenfogwithleaves.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/expedition_kalguur_subarea_act1.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/expedition_kalguur_subarea_act1entrance.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/expedition_kalguur_subarea_act2.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/expedition_kalguur_subarea_act2entrance_surface.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/expedition_kalguur_subarea_act2entrance.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/expedition_kalguur_subarea_act3.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/expedition_kalguur_subarea_act3entrance.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/expedition_kalguur_subarea_act4.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/expedition_kalguur_subarea_arena.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/expedition_kalguur_subarea_blackknight.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/expedition_kalguur_subarea_boss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/expedition_kalguur_subarea_medved.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/expedition_kalguur_subarea_olroth.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/expedition_kalguur_subarea_uhtred.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/expedition_kalguur_subarea_vorana.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/expedition_kalguur_subarea.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/expedition_laboratory_subarea.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/expedition_lair_subarea.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/expedition_medved_entrance.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g4_11_1/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/expedition_olroth_entrance.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/kalguur/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/expedition_peninsula.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/expedition_peninsula/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/expedition_pond_subarea.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/expedition_prairie.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g3_3_new/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/expedition_precursor_subarea.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/expedition_reef.env",
+    "sky": "coast",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/expedition_sanctuary_subarea.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/expedition_siren_sidearea.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/expedition_tropical.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g3_3/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/expedition_tundra.env",
+    "sky": "alpine",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/expedition_atoll/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/expedition_uhtred_entrance_cave.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/expedition_uhtred_entrance.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/expedition_vein_subarea.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/expedition_volcano_subarea.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/expedition_vorana_entrance.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g4_8/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/expedition_wastes.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/act1/village/village_embers.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/incursion_architect.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/incursion_arena.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/incursion_barracks.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/incursion_garrison.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/incursion_hub_console.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/incursion_hub.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/incursion_main_atziriboss_cataclysm.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/incursion_main_atziriboss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/incursion_main_present.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/incursion_main.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/incursion_smithy.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/incursion_spy.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/incursion_templeunique.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/ritual_bossarena_entrance.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/ritual_bossarena.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/sanctum_airlock.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/sanctum_death.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/sanctum_encountertimed.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/sanctum_floor1_boss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/sanctum_floor1.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/sanctum_floor2_boss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/sanctum_floor2.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/sanctum_floor3_boss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/sanctum_floor3.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/sanctum_floor4_boss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/sanctum_floor4.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/sanctum_rewardroom_boss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/leagues/sanctum_rewardroom.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/pause.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/gallows/warzone_test.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/hellscapehideout.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/hellscapehideoutcloudy.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutarenablackstar.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutarenaeaterofworlds.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutarenaelder.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutarenagraveyardtrio.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutarenainfinitehunger.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutarenamaven.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutarenasearingexarch.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutatziriboss1.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutatziriboss2.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutatziriboss3.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutazuritecave.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutbeaconofsalvation_indoor.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutbeaconofsalvation.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutblankabyss.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutblankblack.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutblankcity.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutblankclouds.env",
+    "sky": "coast",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutblankdesert.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/act4/dried_lake.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutblankdirt.env",
+    "sky": "dreadnought",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutblankgrass.env",
+    "sky": "red-vale",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutblanksea.env",
+    "sky": "coast",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutblanksnow.env",
+    "sky": "alpine",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/act4/snow.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutcave.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutcaveshipwreck.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutchiyou.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutcosmicatlas.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutdaressoarena1.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutdaressoarena2.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutdark.env",
+    "sky": "night",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutdarkwood_cave.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutdarkwood.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutdominusarena.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutdoomguard.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutexilecon23_level1.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutexilecon23_level2.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutexilecon23_level3.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutfelledgrove.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/act1/clearfell/clearfell_screenfogwithleaves.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/hideouthasina.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideouthumanoidpet.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutinnocencearena.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutkaomarena1.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutkaomarena2.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutkitavaarenaact10.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutlight.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutlight2.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutlight3_2.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutlight3.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutlight4.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutlunariscelestial.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutlunarissolarisarena.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutmine.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutolrotharena.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutolrotharenaentrance.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutpietyarena.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutpillars.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutracetrack.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/hideout_racecourse/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutritual.env",
+    "sky": "red-vale",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideouts/hideoutarcaneisle.env",
+    "sky": "coast",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideouts/hideoutarenaincursion_arena.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/hideouts/hideoutarenaincursion.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideouts/hideoutarenakulemak.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideouts/hideoutblankcrypt.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideouts/hideoutblankdesert2.env",
+    "sky": "dreadnought",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideouts/hideoutblankfire.env",
+    "sky": "ash",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/act1/village/village_embers.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/hideouts/hideoutblankice.env",
+    "sky": "alpine",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/hideout_blankice/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/hideouts/hideoutblankjungle.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g3_3_new/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/hideouts/hideoutblankmountain.env",
+    "sky": "alpine",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideouts/hideoutblankurban.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideouts/hideoutblankvolcaniccave.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideouts/hideoutcanal.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideouts/hideoutcanopy.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/act1/canopy/oldforest_screenfog.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/hideouts/hideoutchaos_boss.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideouts/hideoutchaos.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideouts/hideoutcolossaltitan.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/hideout_colossaltitan/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/hideouts/hideoutdivine.env",
+    "sky": "alpine",
+    "terrain": true,
+    "weather": "metadata/effects/microtransactions/hideout/summit/clouds.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/hideouts/hideoutdreadnought.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/hideout_dreadnought/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/hideouts/hideoutexilecon26_level1.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideouts/hideoutexilecon26_level2.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideouts/hideoutexilecon26_level3.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideouts/hideoutgrinding.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideouts/hideouthourglass.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideouts/hideoutlimestone.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideouts/hideoutmaze_bottom.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/hideouts/hideoutmaze.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideouts/hideoutprison.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideouts/hideoutremidusmonastery.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideouts/hideoutsacrifice_indoor.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/hideouts/hideoutsacrifice.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/hideout_verdant/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/hideouts/hideoutship.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/league_deepwater/hub/d_fog.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/hideouts/hideoutshipinterior.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideouts/hideoutshipwreck.env",
+    "sky": "coast",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideouts/hideoutshoreline.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g3_3_new/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/hideouts/hideoutshrine.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideouts/hideoutsummit_indoor.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/hideouts/hideoutsummit.env",
+    "sky": "alpine",
+    "terrain": true,
+    "weather": "metadata/effects/microtransactions/hideout/summit/clouds.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/hideouts/hideoutsunkenpalace.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideouts/hideoutsunkenpalacelower.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideouts/hideouttranscendent.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideouts/hideouttwisted.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/league_beachdomain/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/hideouts/hideoutvampiremanor_indoor.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/hideouts/hideoutvampiremanor.env",
+    "sky": "night",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/map_derelictmansion/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/hideouts/hideoutverdant_indoor.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideouts/hideoutverdant.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/hideout_verdant/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/hideouts/monolith_boss.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideouts/monolith.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutshaperarena.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutsolariscelestial.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutspace.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutsunspire.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutsynthesishub.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutthaumatugy.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutveritaniaarena.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutyaochi_cave.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/hideoutyaochi.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/leagueaffliction_act4_musiconly.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/leagueaffliction_boss_musiconly.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/leagueafflictionencounter.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/leagueafflictiongigamirror.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/leaguebreach_monastery_indoor.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/leaguebreach_monastery_indoor2.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/leaguebreach_monastery.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/leaguebrequeldownstairs.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/leaguebrequelencounter_music.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/leaguebrequelencounter.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/leaguebrequelhiveencounter_music.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/leaguebrequelhiveencounter.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/leaguechayula_tower_enraged.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/leaguechayula_tower.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/leaguehellscape_02effect1.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/leaguehellscape_03.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/leaguehellscape_03effect1.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/leaguehellscape_03effect2.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/leagueritualchaos.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/leagueritualchaos2.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/leagueritualcold.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/leagueritualcold2.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/leagueritualfire.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/leagueritualfire2.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/leagueritualgeneric.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/leagueritualgolden.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/leagueritualgreenchaos.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/leaguerituallightning.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/leaguerituallightning2.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/leagueritualnecromantic.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/leagueritualphysicalblood.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/leagueritualphysicalblood2.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/leagueritualvaal.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/leagueultimatum_challenge.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/leagueultimatum_completed.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/leagueultimatum_timeneutral.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/legionleagueworld.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/legionleagueworldbattle.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/legionleagueworldpostbattle.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/mapbreach.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/alpineridge_abyss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/alpineridge_boss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/alpineridge_top.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/alpineridge.env",
+    "sky": "alpine",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/map_alpineridge/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/antnest_abyss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/antnest.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/aridplains.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/map_district/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/arroyo.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g4_7/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/augury_boss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/augury.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/azmerianranges_abyss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/azmerianranges_indoors.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/azmerianranges.env",
+    "sky": "alpine",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/map_azmerianranges/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/bastille_abyss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/bastille_outdoor.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/bastille.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/bayou_abyss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/bayou.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g3_3/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/bazaar_arena.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/bazaar.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/bloodclot.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g3_6_2/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/bloomingfield_abyss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/bloomingfield.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/act1/huntingground/falling_wind.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/bluff_abyss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/bluff_cave.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/bluff.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/map_bluff/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/burialbog.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/map_burial_bog/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/caldera.env",
+    "sky": "ash",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g4_1_1/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/canyon_outdoor.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g2_6/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/canyon.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g2_6/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/caverncity.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/cenotes_abyss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/cenotes.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/channel.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/chasm_audio.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/chasm.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/cliffside.env",
+    "sky": "night",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g4_8/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/creek_abyss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/creek.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/act1/canopy/oldforest_screenfog.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/crimsonshores_abyss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/crimsonshores.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g2_town/weather_worship.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/crucible.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/decay.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/deforestation.env",
+    "sky": "red-vale",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/derelictmansion_outdoor.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/derelictmansion.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/deserted.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g2_8/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/epitaph.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/excavation.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/flotsam.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g4_2_2/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/freight.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/frozenfalls_arena.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/frozenfalls.env",
+    "sky": "alpine",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/map_frozenfalls/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/geode.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/gothic_city.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/terrain/doodads/woods/riverbed/rainatteachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/greenhouse.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/grove.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/hildacamp.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g5_9/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/holodeck_fadeout.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/holodeck_inner.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/holodeck_outer.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/icecave.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/jungleinferno.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/act1/village/village_embers.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/karst.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/kethfort_interior.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/kethfort.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/lake.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g4_7/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/loftysummit_abyss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/loftysummit.env",
+    "sky": "alpine",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/map_alpine/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/losttowers_abyss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/losttowers.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/marrow.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/mesa_abyss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/mesa_outer.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/mesa_peak.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/mesa.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/map_mesa/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/mezzanine.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/mineshaft.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/mire_abyss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/mire.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g3_3_new/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/monument.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/mortuary.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/mothersoul_boss_female.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/mothersoul_boss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/mothersoul.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/mudflats_abyss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/mudflats.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g3_3_alt/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/murky.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/necropolis_underground.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/necropolis.env",
+    "sky": "night",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/act1/graveyard/graveyard_screenfog.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/orbalascrossing.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/map_crosing/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/ornatechambers.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/outlands.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g2_5/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/overgrown_abyss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/overgrown.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g3_5/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/penitentiary.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/pit.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/plantation.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g3_3_new/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/port.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g4_2_2/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/precipice.env",
+    "sky": "ash",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/act1/village/village_embers.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/precursortower_boss.env",
+    "sky": "alpine",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/precursortower_desert_boss.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/map_precursortower/weather_attachment_desert.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/precursortower_desert_inside.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/precursortower_desert_outside.env",
+    "sky": "dreadnought",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/precursortower_desert.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/map_precursortower/weather_attachment_loweredclouds_desert.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/precursortower_forest_boss.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/map_precursortower/weather_attachment_forest.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/precursortower_forest_inside.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/precursortower_forest_outside.env",
+    "sky": "red-vale",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/precursortower_forest.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/map_precursortower/weather_attachment_loweredclouds_forest.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/precursortower_grass_boss.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/precursortower_grass_inside.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/precursortower_grass_outside.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/precursortower_grass.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/map_precursortower/weather_attachment_loweredclouds_grass.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/precursortower_mountain_boss.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/precursortower_mountain_inside.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/precursortower_mountain_out.env",
+    "sky": "alpine",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/precursortower_mountain.env",
+    "sky": "alpine",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/precursortower_swamp_boss.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/map_precursortower/weather_attachment_swamp.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/precursortower_swamp_inside.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/precursortower_swamp_outside.env",
+    "sky": "coast",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/precursortower_swamp.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/map_precursortower/weather_attachment_loweredclouds_swamp.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/precursortower.env",
+    "sky": "alpine",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/ravine.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/map_ravine/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/razedfields.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/p1_1/village_embers.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/reservoir.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/terrain/doodads/woods/riverbed/newrainatteachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/riverhold.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/riverside.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/terrain/doodads/woods/riverbed/rainatteachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/rockpools_abyss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/rockpools.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/map_rockpool/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/roots.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/rugosa.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/rustbowl.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g2_12_1/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/sanctuary.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/sandspit_abyss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/sandspit.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g3_3/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/savannah_abyss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/savannah.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/act1/clearfell/mild_wind.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/seepage.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/sevenwaters.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g2_6/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/sinkhole.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/sinterrift.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/slash.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/slick_boss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/slick.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/act1/clearfell/mild_wind.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/snowfall_arena.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/snowfall.env",
+    "sky": "alpine",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g3_3_new/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/spiderwoods_abyss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/spiderwoods.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/act1/clearfell/clearfell_screenfogwithleaves.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/spring.env",
+    "sky": "coast",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/steamingsprings_abyss.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/steamingsprings.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/map_steamingsprings/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/steppe_abyss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/steppe.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/act1/village_road/village_road_screenfog.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/stronghold_abyss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/stronghold.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/sump.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/swamptower_apex.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/map_swamptower/weather_attachment_apex.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/swamptower_level2.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/map_swamptower/weather_attachment_level2.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/swamptower_level3.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/map_swamptower/weather_attachment_level3.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/swamptower.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/map_swamptower/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/swarm.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/terraces.env",
+    "sky": "red-vale",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/trenches.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/terrain/doodads/woods/riverbed/rainatteachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/ubercount_arena.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/ubercount_hole.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/ubercount.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/uberdoryani_holodeck.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/uberdoryani.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/uberperennialking_we.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/uberperennialking.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/ubertavakai.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g3_1/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/uniquecastaway.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/environment/endgame/castaway/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/uniquemegalith_2.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/uniquemegalith_3.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/uniquemegalith_4.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/uniquemegalith_5.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/uniquemegalith.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/terrain/doodads/woods/riverbed/newrainatteachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/uniquemerchant01_chimeral.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g3_3/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/uniquemerchant01_oasis.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g2_11/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/uniquemerchant01_sandswept.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g3_1/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/uniquemerchant02_crimson.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g2_town/weather_worship.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/uniquemerchant02_farmland.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/act1/village_road/village_road_screenfog.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/uniquemerchant03_beach.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g3_3/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/uniquemerchant03_raft.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g3_3/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/uniquemerchant03_tropical.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g3_3/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/uniquereactor01_entrance.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/uniquereactor01_tower.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/uniquereactor01.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/uniquereactor02_entrance.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/uniquereactor02_tower.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/uniquereactor02.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/uniquereactor03_entrance.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/uniquereactor03_tower.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/uniquereactor03.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/uniquereactor04_entrance.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/uniquereactor04.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/uniqueselenite.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/uniqueuntaintedparadise.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g3_3/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/uniquevault.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/uniquevoidreliquary.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/uniquewildwood.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/league_ritual/pitfightsmog.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/vaalcity_abyss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/vaalcity.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/vaalvault_boss.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/vaalvault.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/vaalvillage.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/terrain/doodads/woods/riverbed/rainatteachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/waterfront_abyss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/waterfront.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/map_headlands/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/waywardisle_abyss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/waywardisle.env",
+    "sky": "dreadnought",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g4_11_1/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/willow.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/terrain/doodads/woods/riverbed/rainatteachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/woodland_abyss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/woodland.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g5_9/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/microtransactionequipscene_act1.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/microtransactionequipscene_act2.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/microtransactionequipscene_act3.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/microtransactionequipscene_act4.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/microtransactionequipscene_poem.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/no_music.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/poem_charactercreate.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/poem_characterselect.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/timestop.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/timestopsanctum.env",
+    "sky": "",
+    "terrain": false
+  }
+]

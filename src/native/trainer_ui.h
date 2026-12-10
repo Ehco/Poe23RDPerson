@@ -12,6 +12,7 @@ namespace poe2tpc
 {
 namespace trainer_ui
 {
+bool take_view_switch() noexcept;
 // Create/show/hide the trainer window. `client_w/client_h` position it inside the
 // game client rect. Returns the open state after the toggle.
 bool toggle(std::uintptr_t game_hwnd, int client_w, int client_h) noexcept;
@@ -28,6 +29,6 @@ HWND hwnd() noexcept;
 // refreshes the address read-out on a slow cadence and re-syncs slider positions
 // when a preset hotkey moved a value underneath the panel. `third_person` paints
 // the status chip in the title bar.
-void tick(float cam_view_yaw, float cam_view_elev, bool third_person) noexcept;
+void tick(float cam_view_yaw, float cam_view_elev, bool third_person, float uphill_grade, float ground_offset) noexcept;
 }
 }

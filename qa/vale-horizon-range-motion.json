@@ -1,0 +1,26 @@
+[
+  {
+    "from": 1200,
+    "to": 3000,
+    "landmarks": 25,
+    "background_drop_px_at_1080p": -167.12
+  },
+  {
+    "from": 3000,
+    "to": 3600,
+    "landmarks": 298,
+    "background_drop_px_at_1080p": 16.62
+  },
+  {
+    "from": 3600,
+    "to": 4800,
+    "landmarks": 202,
+    "background_drop_px_at_1080p": 182.84
+  },
+  {
+    "from": 1200,
+    "to": 4800,
+    "landmarks": 44,
+    "background_drop_px_at_1080p": 23.44
+  }
+]

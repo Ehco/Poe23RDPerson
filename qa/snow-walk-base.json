@@ -1,0 +1,90 @@
+[
+  {
+    "key": "W",
+    "yaw": 0.0,
+    "heading_delta": 0.0,
+    "travel_angle_relative": -6.83,
+    "distance": 568.2,
+    "ws_metric": [
+      1.47,
+      527.5
+    ]
+  },
+  {
+    "key": "S",
+    "yaw": 0.0,
+    "heading_delta": 0.0,
+    "travel_angle_relative": 169.1,
+    "distance": 581.1,
+    "ws_metric": [
+      -2.55,
+      529.8
+    ]
+  },
+  {
+    "key": "A",
+    "yaw": 0.0,
+    "heading_delta": 0.0,
+    "travel_angle_relative": 79.15,
+    "distance": 574.2,
+    "ws_metric": [
+      -2.55,
+      529.8
+    ]
+  },
+  {
+    "key": "D",
+    "yaw": 0.0,
+    "heading_delta": 0.0,
+    "travel_angle_relative": -97.61,
+    "distance": 561.6,
+    "ws_metric": [
+      -2.55,
+      529.8
+    ]
+  },
+  {
+    "key": "W",
+    "yaw": 90.0,
+    "heading_delta": 0.0,
+    "travel_angle_relative": -7.46,
+    "distance": 578.5,
+    "ws_metric": [
+      -3.54,
+      530.8
+    ]
+  },
+  {
+    "key": "S",
+    "yaw": 90.0,
+    "heading_delta": 0.0,
+    "travel_angle_relative": 176.18,
+    "distance": 581.9,
+    "ws_metric": [
+      0.17,
+      534.1
+    ]
+  },
+  {
+    "key": "A",
+    "yaw": 90.0,
+    "heading_delta": 0.0,
+    "travel_angle_relative": 82.37,
+    "distance": 568.9,
+    "ws_metric": [
+      0.17,
+      534.1
+    ]
+  },
+  {
+    "key": "D",
+    "yaw": 90.0,
+    "heading_delta": 0.0,
+    "travel_angle_relative": -93.44,
+    "distance": 580.8,
+    "ws_metric": [
+      0.17,
+      534.1
+    ]
+  }
+]

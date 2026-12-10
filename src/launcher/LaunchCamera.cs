@@ -17,6 +17,14 @@ namespace Poe2Tpc
         readonly Func<bool> confirmRestart;
         readonly CancellationToken cancel;
         internal volatile bool PlayerConfirmedWorld;
+        int sessionPid;
+        long sessionTicks;
+        internal bool GameSessionEnded()
+        {
+            if(sessionPid==0)return false;
+            try {using(var p=Process.GetProcessById(sessionPid)) return p.HasExited || p.StartTime.ToUniversalTime().Ticks!=sessionTicks;}
+            catch(ArgumentException){return true;} catch(InvalidOperationException){return true;}
+        }
         static readonly string[] GameNames = { "PathOfExile_x64Steam.exe", "PathOfExileSteam.exe" };
 
         internal LaunchCamera(Action<string> status, Func<bool> confirmRestart, CancellationToken cancel)
@@ -174,12 +182,11 @@ namespace Poe2Tpc
             Process running=SteamLibrary.RunningGame();
             bool stagedScenery=false, watcherStarted=false;
             int sceneryLevel=SceneryFiles.Preference(settings), terrainDistance=SceneryFiles.TerrainPreference(settings);
-            bool wantsScenery=sceneryLevel>0 || terrainDistance>0;
+            bool fog=SceneryFiles.FogPreference(settings);
+            string stagedRoot=root;
             string sceneryInfo="";
             try {
-                bool skiesInGame=running!=null && AreaSkyFiles.HasSession(root);
-                if(running!=null && skiesInGame && CameraAlreadyLoaded(running))
-                    return "A camera is already loaded in this game session. F8 switches the view.";
+                bool skiesInGame=running!=null && AreaSkyFiles.Active(root,release,sceneryLevel,terrainDistance,fog);
                 string ini=CameraPreferences.PathOnThisComputer;
                 if(running!=null && (!skiesInGame || CameraPreferences.RequiresChange(ini))) {
                     if(!confirmRestart()) return "The game is still open. Run the camera after you next quit to finish setup.";
@@ -190,18 +197,12 @@ namespace Poe2Tpc
                     CameraPreferences.Apply(ini);
                     try {
                         status("Preparing area skies and map view distances…");
-                        stagedScenery=SceneryFiles.Prepare(root,release,sceneryLevel,terrainDistance);
-                        if(AreaSkyFiles.HasSession(root)) {
-                            File.AppendAllText(report,"Area skies active."+Environment.NewLine);
-                            sceneryInfo=" Area skies active.";
-                        } else {
-                            File.AppendAllText(report,"Area skies unavailable on this asset index."+Environment.NewLine);
-                            sceneryInfo=" This asset revision uses the game's original sky.";
-                        }
-                        if(wantsScenery && !stagedScenery) sceneryInfo=" Scenery uses the game distance on this archive revision.";
+                        stagedRoot=root;
+                        stagedScenery=SceneryFiles.Prepare(root,release,sceneryLevel,terrainDistance,fog,report,out sceneryInfo);
+                        sceneryInfo=" "+sceneryInfo;
                     } catch(Exception e) {
                         File.AppendAllText(report,"Scenery: "+e.Message+Environment.NewLine);
-                        sceneryInfo=" Scenery uses the game distance; see the launcher log.";
+                        sceneryInfo=" Original scenery. "+e.Message;
                     }
                     status("Starting Path of Exile 2 through Steam…");
                     StartGame(root);
@@ -210,13 +211,29 @@ namespace Poe2Tpc
                         if(wait.Elapsed.TotalMinutes>5) throw new InvalidOperationException("Steam has not opened the game yet. Finish any Steam update or sign-in, then open the camera again.");
                         if(cancel.WaitHandle.WaitOne(350)) cancel.ThrowIfCancellationRequested();
                     }
-                    root=Path.GetDirectoryName(running.MainModule.FileName);
+                    string actual=Path.GetDirectoryName(running.MainModule.FileName);
+                    if(!string.Equals(Path.GetFullPath(root),Path.GetFullPath(actual),StringComparison.OrdinalIgnoreCase)) {
+                        File.AppendAllText(report,"Steam launched a different install: "+actual+Environment.NewLine);
+                        if(stagedScenery){SceneryFiles.Restore(stagedRoot);stagedScenery=false;}
+                        CheckSupportedGame(release,actual);
+                        if(!confirmRestart()) return "Steam opened a different copy. Quit and open the camera again to finish scenery setup.";
+                        CloseForSettings(running);running.Dispose();running=null;root=actual;stagedRoot=actual;
+                        stagedScenery=SceneryFiles.Prepare(root,release,sceneryLevel,terrainDistance,fog,report,out sceneryInfo);
+                        sceneryInfo=" "+sceneryInfo;
+                        StartGame(root);wait.Restart();
+                        while((running=SteamLibrary.RunningGame())==null){
+                            if(wait.Elapsed.TotalMinutes>5) throw new InvalidOperationException("Steam did not reopen Path of Exile 2.");
+                            if(cancel.WaitHandle.WaitOne(350)) cancel.ThrowIfCancellationRequested();
+                        }
+                        if(!string.Equals(root,Path.GetDirectoryName(running.MainModule.FileName),StringComparison.OrdinalIgnoreCase))
+                            throw new IOException("Steam switched game libraries again. See the launcher log.");
+                    }
+                    root=actual;
                     CheckSupportedGame(release,root);
                 }
+                sessionPid=running.Id; sessionTicks=running.StartTime.ToUniversalTime().Ticks;
                 status("In the game, choose Log In, then Play. The camera starts when your character enters the world.");
                 if(stagedScenery) { SceneryFiles.Watch(root,running); watcherStarted=true; }
-                else if(wantsScenery && sceneryInfo.Length==0 && !SceneryFiles.HasBackup(root))
-                    sceneryInfo=" Scenery distance applies when the launcher starts the game.";
                 var world=new WorldLog(root,running);
                 while(!world.Ready() && !PlayerConfirmedWorld) {
                     if(running.HasExited) throw new InvalidOperationException("Path of Exile 2 closed before your character entered the world.");
@@ -234,7 +251,7 @@ namespace Poe2Tpc
             } finally {
                 if(stagedScenery && !watcherStarted) {
                     using(Process live=SteamLibrary.RunningGame()) {
-                        if(live==null) SceneryFiles.Restore(root); else SceneryFiles.Watch(root,live);
+                        if(live==null || !string.Equals(stagedRoot,Path.GetDirectoryName(live.MainModule.FileName),StringComparison.OrdinalIgnoreCase)) SceneryFiles.Restore(stagedRoot); else SceneryFiles.Watch(stagedRoot,live);
                     }
                 }
                 if(running!=null) running.Dispose();

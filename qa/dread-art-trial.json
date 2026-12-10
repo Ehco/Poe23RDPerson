@@ -1,0 +1,146 @@
+[
+  {
+    "place": "pad",
+    "xy": [
+      6632.37,
+      6196.69
+    ],
+    "yaw": -180,
+    "image": "dread-art-trial-pad--180"
+  },
+  {
+    "place": "pad",
+    "xy": [
+      6632.37,
+      6196.69
+    ],
+    "yaw": -135,
+    "image": "dread-art-trial-pad--135"
+  },
+  {
+    "place": "pad",
+    "xy": [
+      6632.37,
+      6196.69
+    ],
+    "yaw": -90,
+    "image": "dread-art-trial-pad--90"
+  },
+  {
+    "place": "pad",
+    "xy": [
+      6632.37,
+      6196.69
+    ],
+    "yaw": -45,
+    "image": "dread-art-trial-pad--45"
+  },
+  {
+    "place": "pad",
+    "xy": [
+      6632.37,
+      6196.69
+    ],
+    "yaw": 0,
+    "image": "dread-art-trial-pad-0"
+  },
+  {
+    "place": "pad",
+    "xy": [
+      6632.37,
+      6196.69
+    ],
+    "yaw": 45,
+    "image": "dread-art-trial-pad-45"
+  },
+  {
+    "place": "pad",
+    "xy": [
+      6632.37,
+      6196.69
+    ],
+    "yaw": 90,
+    "image": "dread-art-trial-pad-90"
+  },
+  {
+    "place": "pad",
+    "xy": [
+      6632.37,
+      6196.69
+    ],
+    "yaw": 135,
+    "image": "dread-art-trial-pad-135"
+  },
+  {
+    "place": "deck",
+    "xy": [
+      6990.32,
+      5808.45
+    ],
+    "yaw": -180,
+    "image": "dread-art-trial-deck--180"
+  },
+  {
+    "place": "deck",
+    "xy": [
+      6990.32,
+      5808.45
+    ],
+    "yaw": -135,
+    "image": "dread-art-trial-deck--135"
+  },
+  {
+    "place": "deck",
+    "xy": [
+      6990.32,
+      5808.45
+    ],
+    "yaw": -90,
+    "image": "dread-art-trial-deck--90"
+  },
+  {
+    "place": "deck",
+    "xy": [
+      6990.32,
+      5808.45
+    ],
+    "yaw": -45,
+    "image": "dread-art-trial-deck--45"
+  },
+  {
+    "place": "deck",
+    "xy": [
+      6990.32,
+      5808.45
+    ],
+    "yaw": 0,
+    "image": "dread-art-trial-deck-0"
+  },
+  {
+    "place": "deck",
+    "xy": [
+      6990.32,
+      5808.45
+    ],
+    "yaw": 45,
+    "image": "dread-art-trial-deck-45"
+  },
+  {
+    "place": "deck",
+    "xy": [
+      6990.32,
+      5808.45
+    ],
+    "yaw": 90,
+    "image": "dread-art-trial-deck-90"
+  },
+  {
+    "place": "deck",
+    "xy": [
+      6990.32,
+      5808.45
+    ],
+    "yaw": 135,
+    "image": "dread-art-trial-deck-135"
+  }
+]

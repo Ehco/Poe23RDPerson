@@ -1,0 +1,35 @@
+[
+  {
+    "label": "dx12-far",
+    "character_follow": [
+      3645.6,
+      4189.9,
+      -250.0
+    ],
+    "radius": 1021.0,
+    "native_zoom": "+0x260 dist in =   200.00   +0x254 dist out =    2.667",
+    "trees": null
+  },
+  {
+    "label": "dx12-near",
+    "character_follow": [
+      4056.9,
+      4142.2,
+      -250.0
+    ],
+    "radius": 1021.0,
+    "native_zoom": "+0x260 dist in =   200.00   +0x254 dist out =    2.667",
+    "trees": null
+  },
+  {
+    "label": "dx12-return",
+    "character_follow": [
+      3617.3,
+      4163.0,
+      -250.0
+    ],
+    "radius": 1021.0,
+    "native_zoom": "+0x260 dist in =   200.00   +0x254 dist out =    2.667",
+    "trees": null
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "label": "grelwood-60",
+  "frames": 357,
+  "intervals_ms": [
+    16.64,
+    23.56,
+    25.04
+  ],
+  "over_33ms": 1,
+  "duration": 5.99
+}

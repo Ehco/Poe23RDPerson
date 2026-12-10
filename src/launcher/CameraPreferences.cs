@@ -38,7 +38,9 @@ namespace Poe2Tpc
             string nl = text.Contains("\r\n") || !text.Contains("\n") ? "\r\n" : "\n";
             text = Set(text, "UI", "mouse_wheel_zoom", "false", nl);
             text = Set(text, "UI", "use_wasd_to_move", "true", nl);
-            text = Set(text, "UI", "precise_projectile_cursor_targeting", "1", nl);
+            // The shoulder view already has parallax. The native ground pick
+            // preserves the bearing to the terrain beneath its crosshair.
+            text = Set(text, "UI", "precise_projectile_cursor_targeting", "0", nl);
             return Set(text, "GENERAL", "user_input_mode", "wasd", nl);
         }
 

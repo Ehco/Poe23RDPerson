@@ -1,0 +1,71 @@
+{
+  "reference": "5 area \"G1_5\" with seed 3712964741",
+  "position": [
+    11744.57,
+    5755.43
+  ],
+  "base_distance": 19800,
+  "control_zoom": 650,
+  "pairs": [
+    {
+      "view": "-420--90",
+      "stable_matches": 117,
+      "matches": 127,
+      "median_displacement_px": 0.552
+    },
+    {
+      "view": "-420-0",
+      "stable_matches": 97,
+      "matches": 111,
+      "median_displacement_px": 0.812
+    },
+    {
+      "view": "-420-90",
+      "stable_matches": 54,
+      "matches": 77,
+      "median_displacement_px": 0.853
+    },
+    {
+      "view": "-1021--90",
+      "stable_matches": 140,
+      "matches": 160,
+      "median_displacement_px": 0.588
+    },
+    {
+      "view": "-1021-0",
+      "stable_matches": 112,
+      "matches": 120,
+      "median_displacement_px": 0.729
+    },
+    {
+      "view": "-1021-90",
+      "stable_matches": 101,
+      "matches": 113,
+      "median_displacement_px": 0.45
+    },
+    {
+      "view": "-2000--90",
+      "stable_matches": 80,
+      "matches": 111,
+      "median_displacement_px": 0.868
+    },
+    {
+      "view": "-2000-0",
+      "stable_matches": 174,
+      "matches": 183,
+      "median_displacement_px": 0.442
+    },
+    {
+      "view": "-2000-90",
+      "stable_matches": 131,
+      "matches": 141,
+      "median_displacement_px": 0.439
+    },
+    {
+      "view": "-native",
+      "stable_matches": 26,
+      "matches": 27,
+      "median_displacement_px": 0.13
+    }
+  ]
+}

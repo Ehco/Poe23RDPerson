@@ -1,0 +1,58 @@
+{
+  "area": "65 area \"HideoutBlankMountain\" with seed 1",
+  "radius": 2000,
+  "sweeps_per_run": 6,
+  "relative_counts_per_sweep": 1290,
+  "runs": [
+    {
+      "run": 1,
+      "start": [
+        3940.38,
+        3982.48
+      ],
+      "end": [
+        3897.82,
+        3747.47
+      ],
+      "frames": 934,
+      "frame_ms": {
+        "p50": 8.34,
+        "p95": 11.03,
+        "p99": 11.15
+      },
+      "display_ms": {
+        "p50": 8.34,
+        "p95": 11.13,
+        "p99": 11.14
+      },
+      "over_25_ms": 0,
+      "over_33_ms": 0,
+      "input_ticks_over_10_ms_late": 0
+    },
+    {
+      "run": 2,
+      "start": [
+        3934.36,
+        3956.23
+      ],
+      "end": [
+        3910.88,
+        3753.04
+      ],
+      "frames": 936,
+      "frame_ms": {
+        "p50": 8.33,
+        "p95": 9.37,
+        "p99": 9.56
+      },
+      "display_ms": {
+        "p50": 8.33,
+        "p95": 11.12,
+        "p99": 11.14
+      },
+      "over_25_ms": 0,
+      "over_33_ms": 0,
+      "input_ticks_over_10_ms_late": 0
+    }
+  ]
+}

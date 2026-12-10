@@ -1,0 +1,50 @@
+{
+  "stage": "restored",
+  "scratch": "G:\\Codex\\Poe2Tpc-v90\\qa\\fresh-install-verified-b6a71aj2",
+  "directories": [
+    {
+      "original": "D:\\Steam\\steamapps\\common\\Path of Exile 2",
+      "private": "G:\\Codex\\Poe2Tpc-v90\\qa\\fresh-install-verified-b6a71aj2\\Steam game"
+    },
+    {
+      "original": "C:\\Users\\ashma\\AppData\\Local\\Poe2Tpc",
+      "private": "G:\\Codex\\Poe2Tpc-v90\\qa\\fresh-install-verified-b6a71aj2\\New camera profile"
+    },
+    {
+      "original": "C:\\Users\\ashma\\AppData\\Local\\Path of Exile 2",
+      "private": "G:\\Codex\\Poe2Tpc-v90\\qa\\fresh-install-verified-b6a71aj2\\New game cache"
+    }
+  ],
+  "backed_up": [
+    "D:\\Steam\\steamapps\\common\\Path of Exile 2",
+    "C:\\Users\\ashma\\AppData\\Local\\Poe2Tpc",
+    "C:\\Users\\ashma\\AppData\\Local\\Path of Exile 2"
+  ],
+  "junctions": [
+    "D:\\Steam\\steamapps\\common\\Path of Exile 2",
+    "C:\\Users\\ashma\\AppData\\Local\\Poe2Tpc",
+    "C:\\Users\\ashma\\AppData\\Local\\Path of Exile 2"
+  ],
+  "preferences": [
+    "C:\\Users\\ashma\\Documents\\My Games\\Path of Exile 2\\poe2_production_Config.ini"
+  ],
+  "originals_sha256": {
+    "C:\\Users\\ashma\\AppData\\Local\\Poe2Tpc\\settings\\presets.ini": "c8e48ed62189cc93c6fb93db835fbd503043890d63e189b6701466e8affadf59",
+    "C:\\Users\\ashma\\AppData\\Local\\Poe2Tpc\\settings\\runtime.ini": "88cdc2a1b13c373802cf999c653a6478e598cbf0f602af4eeef394fe9863d922",
+    "C:\\Users\\ashma\\Documents\\My Games\\Path of Exile 2\\poe2_production_Config.ini.before-poe2tpc.bak": "",
+    "D:\\Steam\\steamapps\\common\\Path of Exile 2\\Bundles2\\_.index.bin": "47c172b3aa044ce79409f5b719d57e9048e6f6ae1368f34a3ea6e583a1c94402",
+    "C:\\Users\\ashma\\Documents\\My Games\\Path of Exile 2\\poe2_production_Config.ini": "48f91c71f6c14d95b7990c3de352263016ebbc9971207d525d788c18af5afb90"
+  },
+  "steam_was_open": false,
+  "started": "2026-12-08T14:17:46.5933915-08:00",
+  "error": "",
+  "clean_camera_settings": true,
+  "clean_game_preferences": true,
+  "clean_game_shader_cache": true,
+  "launcher_pid": 7380,
+  "clean_copy_index_after_exit": "47c172b3aa044ce79409f5b719d57e9048e6f6ae1368f34a3ea6e583a1c94402",
+  "clean_copy_scenery_restored": true,
+  "originals_restored": true,
+  "path_is_original": true,
+  "finished": "2026-12-08T14:26:14.1239791-08:00"
+}

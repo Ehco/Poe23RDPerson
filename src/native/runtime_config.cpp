@@ -224,24 +224,6 @@ bool validate_runtime_config(const RuntimeConfig& config, wchar_t* error_text, s
             return false;
         }
     }
-    if (config.witness_enabled)
-    {
-        // The witness block must be reachable and ordered inside WorldData, and
-        // its chain must resolve: the same fail-closed rule the rig chain follows.
-        const WorldWitnessLayout witness_layout{
-            config.witness_corners_offset, config.witness_planes_offset,
-            config.witness_plane_stride, config.witness_matrix_offset,
-            config.layout.object_guard_max};
-        if (config.witness_chain_game_state_rva == 0 ||
-            config.witness_worlddata_offset == 0 ||
-            (config.witness_worlddata_offset & 0x3) != 0 ||
-            config.witness_worlddata_offset >= config.layout.object_guard_max ||
-            !witness_layout.valid())
-        {
-            fail(error_text, capacity, L"witness chain/block offsets invalid");
-            return false;
-        }
-    }
     if (config.mouse_look_enabled && !config.third_person_enabled)
     {
         fail(error_text, capacity, L"mouse look requires third person");
@@ -351,7 +333,6 @@ bool load_runtime_config(const wchar_t* path, RuntimeConfig& config, wchar_t* er
     get_float(f, L"presets", L"p3_orbit", parsed.preset3_orbit);
     get_bool(f, L"third_person", L"use_hook", parsed.use_hook);
     get_bool(f, L"third_person", L"write_fields", parsed.third_person.write_fields);
-    get_bool(f, L"mouse", L"alt_cursor_toggle", parsed.alt_cursor_toggle);
     // v77 rig orbit (optional section; absent keys keep the defaults).
     get_bool(f, L"rig", L"enabled", parsed.rig_enabled);
     get_bool(f, L"rig", L"use_chain", parsed.rig_use_chain);
@@ -362,6 +343,7 @@ bool load_runtime_config(const wchar_t* path, RuntimeConfig& config, wchar_t* er
     get_float(f, L"rig", L"elevation_deg", parsed.rig_elevation_deg);
     get_float(f, L"rig", L"yaw_deg", parsed.rig_yaw_deg);
     get_float(f, L"rig", L"follow_lag", parsed.rig_follow_lag);
+    get_bool(f,L"culling",L"remove_fog",parsed.remove_fog);
     get_float(f,L"culling",L"terrain_distance",parsed.terrain_distance);
     if (!(parsed.terrain_distance >= 0.0F && parsed.terrain_distance <= 19800.0F)) { fail(error_text,capacity,L"Invalid terrain distance"); return false; }
     get_float(f,L"culling",L"decoration_level",parsed.decoration_level);
@@ -378,6 +360,14 @@ bool load_runtime_config(const wchar_t* path, RuntimeConfig& config, wchar_t* er
     get_float(f, L"rig", L"reticle_colour", parsed.rig_reticle_colour);
     get_float(f, L"rig", L"strafe_face", parsed.rig_strafe_face);
     get_float(f, L"rig", L"elevation_min_deg", parsed.rig_elevation_min_deg);
+    get_float(f, L"rig", L"ground_aim_reach", parsed.rig_ground_aim_reach);
+    get_bool(f, L"rig", L"projectile_aim", parsed.rig_projectile_aim);
+    parsed.rig_ground_aim_reach = std::isfinite(parsed.rig_ground_aim_reach)
+        ? std::clamp(parsed.rig_ground_aim_reach,shortest_ground_aim,longest_ground_aim) : default_ground_aim;
+    std::uint32_t pitch_revision{};
+    if (!get_u32(f, L"rig", L"pitch_limit_revision", pitch_revision) &&
+        parsed.rig_elevation_min_deg == -5.0F)
+        parsed.rig_elevation_min_deg = minimum_orbit_degrees;
     get_float(f, L"rig", L"elevation_max_deg", parsed.rig_elevation_max_deg);
     get_float(f, L"rig", L"lookup_floor", parsed.rig_lookup_floor);
     get_float(f, L"rig", L"swing_rate", parsed.rig_swing_rate);
@@ -393,6 +383,7 @@ bool load_runtime_config(const wchar_t* path, RuntimeConfig& config, wchar_t* er
     get_bool(f, L"rig", L"reticle_lock", parsed.rig_reticle_lock);
     get_bool(f, L"rig", L"hold_unfocused", parsed.rig_hold_unfocused);
     get_bool(f, L"rig", L"reticle_follow", parsed.rig_reticle_follow);
+    get_bool(f, L"mouse", L"alt_cursor_toggle", parsed.alt_cursor_toggle);
     get_bool(f, L"rig", L"reticle_warp_cursor", parsed.rig_reticle_warp_cursor);
     get_bool(f, L"rig", L"follow_player", parsed.rig_follow_player);
     get_float(f, L"rig", L"strafe_smooth", parsed.rig_strafe_smooth);
@@ -420,16 +411,6 @@ bool load_runtime_config(const wchar_t* path, RuntimeConfig& config, wchar_t* er
     if (get_u32(f, L"rig", L"offset_z", rig_z)) { parsed.rig_offset_z = rig_z; }
     if (get_u32(f, L"rig", L"chain_game_state_rva", chain_rva)) { parsed.rig_chain_game_state_rva = chain_rva; }
     if (get_u32(f, L"rig", L"chain_camera_offset", chain_off)) { parsed.rig_chain_camera_offset = chain_off; }
-    // WorldData witness (optional section; absent keys keep the workbench's 0.5.5
-    // defaults — an ini without [witness] still gets the drift alarm).
-    get_bool(f, L"witness", L"enabled", parsed.witness_enabled);
-    std::uint32_t w_rva{}, w_wd{}, w_corners{}, w_planes{}, w_stride{}, w_matrix{};
-    if (get_u32(f, L"witness", L"chain_game_state_rva", w_rva)) { parsed.witness_chain_game_state_rva = w_rva; }
-    if (get_u32(f, L"witness", L"worlddata_offset", w_wd)) { parsed.witness_worlddata_offset = w_wd; }
-    if (get_u32(f, L"witness", L"corners_offset", w_corners)) { parsed.witness_corners_offset = w_corners; }
-    if (get_u32(f, L"witness", L"planes_offset", w_planes)) { parsed.witness_planes_offset = w_planes; }
-    if (get_u32(f, L"witness", L"plane_stride", w_stride)) { parsed.witness_plane_stride = w_stride; }
-    if (get_u32(f, L"witness", L"matrix_offset", w_matrix)) { parsed.witness_matrix_offset = w_matrix; }
     if (!need_float(L"mouse", L"yaw_radians_per_pixel", parsed.mouse.yaw_radians_per_pixel) ||
         !need_float(L"mouse", L"pitch_radians_per_pixel", parsed.mouse.pitch_radians_per_pixel) ||
         !need_float(L"mouse", L"pitch_min", parsed.mouse.pitch_min) ||

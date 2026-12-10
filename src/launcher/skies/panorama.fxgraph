@@ -1,0 +1,22 @@
+{
+  "version": 6,
+  "shader_group": ["Material"],
+  "overriden_lighting_model": "SpecGlossPbrMaterial",
+  "nodes": [
+    {"type": "InputUV", "index": 0, "stage": "Texturing_Init", "ui_position": [0, 0]},
+    {"type": "UV", "index": 0, "stage": "Texturing_Init", "ui_position": [660, 0]},
+    {"type": "InputTexture", "index": 0, "parameters": [{"path": "panorama.dds", "srgb": true}], "ui_position": [0, 130]},
+    {"type": "ConstantFloat", "index": 0, "parameters": [{"value": 0.0}], "ui_position": [0, 240]},
+    {"type": "SampleInputTextureLod", "index": 0, "parameters": [{}], "ui_position": [320, 130]},
+    {"type": "InputAlbedoColor", "index": 0, "stage": "Texturing_Init", "ui_position": [320, 310]},
+    {"type": "AlbedoColor", "index": 0, "stage": "Texturing_Init", "ui_position": [660, 160]}
+  ],
+  "links": [
+    {"src": {"type": "InputUV", "index": 0, "stage": "Texturing_Init", "variable": "output"}, "dst": {"type": "UV", "index": 0, "stage": "Texturing_Init", "variable": "input"}},
+    {"src": {"type": "InputUV", "index": 0, "stage": "Texturing_Init", "variable": "output"}, "dst": {"type": "SampleInputTextureLod", "index": 0, "variable": "uv"}},
+    {"src": {"type": "InputTexture", "index": 0, "variable": "out_texture"}, "dst": {"type": "SampleInputTextureLod", "index": 0, "variable": "in_texture"}},
+    {"src": {"type": "ConstantFloat", "index": 0, "variable": "output"}, "dst": {"type": "SampleInputTextureLod", "index": 0, "variable": "lod"}},
+    {"src": {"type": "SampleInputTextureLod", "index": 0, "variable": "color", "swizzle": "xyz"}, "dst": {"type": "AlbedoColor", "index": 0, "stage": "Texturing_Init", "variable": "input", "swizzle": "xyz"}},
+    {"src": {"type": "InputAlbedoColor", "index": 0, "stage": "Texturing_Init", "variable": "output", "swizzle": "w"}, "dst": {"type": "AlbedoColor", "index": 0, "stage": "Texturing_Init", "variable": "input", "swizzle": "w"}}
+  ]
+}

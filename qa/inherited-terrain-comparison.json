@@ -1,0 +1,27 @@
+{
+  "seed": 1005865302,
+  "pose": {
+    "position": [
+      9494.57,
+      5755.43
+    ],
+    "pitch": 8,
+    "radius": 1021,
+    "instance": "5 area \"G1_5\" with seed 1005865302"
+  },
+  "headings": [
+    -90,
+    135
+  ],
+  "conditions": {
+    "vale-inherited-camera": "Inherited distance",
+    "vale-native-floor": "3,400 units",
+    "vale-explicit-camera": "19,800 units"
+  },
+  "crop_pixels": [
+    110,
+    35,
+    810,
+    294
+  ]
+}

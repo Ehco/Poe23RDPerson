@@ -1,0 +1,7 @@
+poe2-pixel-bearing.cpp
+1280x720 cases 37800 no selectable ground 0 ideal max 0.000022 degrees, pixel p99 0.083539 max 0.130227 degrees
+1920x1080 cases 37800 no selectable ground 0 ideal max 0.000022 degrees, pixel p99 0.059301 max 0.080514 degrees
+2560x1440 cases 37800 no selectable ground 0 ideal max 0.000022 degrees, pixel p99 0.045512 max 0.070050 degrees
+3440x1440 cases 37800 no selectable ground 0 ideal max 0.000027 degrees, pixel p99 0.044769 max 0.067471 degrees
+3840x2160 cases 37800 no selectable ground 0 ideal max 0.000022 degrees, pixel p99 0.028085 max 0.047013 degrees
+Total 189000, missing 0, outside 0.01/0.25 degree tolerance 0
