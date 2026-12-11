@@ -75,7 +75,6 @@ See [docs/INDEX.md](docs/INDEX.md) — the player guide, build guide, changelog
 - **Ehco** — author: reverse engineering, camera runtime, launcher, sky pipeline.
 - **Bordddd** — release packaging and documentation polish.
 - **ashtonkstehenson-ui** — contributions and support.
-- **Astra (ChatGPT)** — the v90 camera line and the scene-catalog sky system.
 
 Developed with **Codex**; sky artworks generated with **OpenAI ImageGen**; client
 reverse-engineered with **Ghidra**; camera logic measured against the
