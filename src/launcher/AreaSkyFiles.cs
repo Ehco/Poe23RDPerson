@@ -39,16 +39,30 @@ namespace Poe2Tpc
             }
         }
 
-        internal static bool Active(string root,string release,int level,int distance,bool fog)
+        // Preview and installation use the same generator. The preview supplies a separate
+        // output folder and never opens a game file for writing.
+        internal static string Generate(string root,string release,int level,int distance,bool fog,
+            string indexOut,string bundleOut,string viewArguments)
         {
-            string dir=Dir(root), receipt=Path.Combine(dir,ReceiptName);
-            if(!HasSession(root) || !File.Exists(receipt) || File.ReadAllText(receipt)!=Settings(release,level,distance,fog))return false;
-            var hashes=ReadHashes(Path.Combine(dir,MarkerName));
-            return File.Exists(Path.Combine(dir,BundleName)) && File.Exists(Path.Combine(dir,"_.index.bin")) &&
-                ReleaseFiles.HashFile(Path.Combine(dir,BundleName))==hashes[2] && ReleaseFiles.HashFile(Path.Combine(dir,"_.index.bin"))==hashes[1];
+            var start=new ProcessStartInfo(Path.Combine(release,"bin","poe2-scenery.exe"),
+                "view "+Quote(Dir(root))+" "+Quote(Path.Combine(release,"skies"))+" "+
+                Quote(indexOut)+" "+Quote(bundleOut)+" "+distance.ToString(CultureInfo.InvariantCulture)+" "+
+                level.ToString(CultureInfo.InvariantCulture)+" "+(fog?"1":"0")+" "+viewArguments){
+                UseShellExecute=false,CreateNoWindow=true,RedirectStandardOutput=true,RedirectStandardError=true};
+            using(var p=Process.Start(start)){
+                var stdout=p.StandardOutput.ReadToEndAsync();var stderr=p.StandardError.ReadToEndAsync();
+                p.WaitForExit();
+                string report=stdout.Result.Trim(), error=stderr.Result.Trim();
+                if(p.ExitCode!=0 || report.Length==0)
+                    throw new IOException(error.Length>0?error:"Could not prepare the local map scenery.");
+                if(!report.StartsWith("Camera: ",StringComparison.Ordinal))
+                    throw new IOException("The helper did not confirm the camera settings.");
+                return report;
+            }
         }
 
-        internal static bool Apply(string root,string release,int level,int distance,bool fog,string log,out string status)
+        internal static bool Apply(string root,string release,int level,int distance,bool fog,string log,out string status,
+            string viewArguments,Action beforeInstall=null)
         {
             string dir=Dir(root),index=Path.Combine(dir,"_.index.bin"),bundle=Path.Combine(dir,BundleName);
             string record=Path.Combine(dir,MarkerName), receipt=Path.Combine(dir,ReceiptName);
@@ -62,25 +76,18 @@ namespace Poe2Tpc
             string zeros=new string('0',64);
             Durable(record,original+"\n"+zeros+"\n"+zeros+"\n");
             try {
-                var start=new ProcessStartInfo(Path.Combine(release,"bin","poe2-scenery.exe"),
-                    "scenes "+Quote(dir)+" "+Quote(Path.Combine(release,"skies"))+" "+Quote(index+".poe2tpc-sky-stage")+" "+Quote(bundle+".stage")+
-                    " "+distance.ToString(CultureInfo.InvariantCulture)+" "+level.ToString(CultureInfo.InvariantCulture)+" "+(fog?"1":"0")){
-                    UseShellExecute=false,CreateNoWindow=true,RedirectStandardOutput=true,RedirectStandardError=true};
-                using(var p=Process.Start(start)){
-                    var stdout=p.StandardOutput.ReadToEndAsync();var stderr=p.StandardError.ReadToEndAsync();p.WaitForExit();
-                    string report=stdout.Result.Trim(), error=stderr.Result.Trim();
-                    File.AppendAllText(log,report+Environment.NewLine+error+Environment.NewLine);
-                    if(p.ExitCode!=0)throw new IOException(error.Length>0?error:"Could not prepare the local map scenery.");
-                    status=report.Split(new[]{'\r','\n'},StringSplitOptions.RemoveEmptyEntries)[0];
-                }
+                string report=Generate(root,release,level,distance,fog,index+".poe2tpc-sky-stage",bundle+".stage",viewArguments);
+                File.AppendAllText(log,report+Environment.NewLine);
+                status=report.Split(new[]{'\r','\n'},StringSplitOptions.RemoveEmptyEntries)[0];
                 string next=ReleaseFiles.HashFile(index+".poe2tpc-sky-stage"),assets=ReleaseFiles.HashFile(bundle+".stage");
+                if(beforeInstall!=null) beforeInstall();
                 Verify(index,original);
                 Durable(record+".next",original+"\n"+next+"\n"+assets+"\n");
                 File.Replace(record+".next",record,null);
                 File.Move(bundle+".stage",bundle);
                 File.Replace(index+".poe2tpc-sky-stage",index,index+".poe2tpc-sky-original");
                 Verify(index+".poe2tpc-sky-original",original); Verify(index,next); Verify(bundle,assets);
-                Durable(receipt,Settings(release,level,distance,fog));
+                Durable(receipt,Settings(release,level,distance,fog)+" "+viewArguments);
                 File.AppendAllText(log,"Installed scenery index SHA-256: "+next+Environment.NewLine);
                 return true;
             } catch { Restore(root); throw; }

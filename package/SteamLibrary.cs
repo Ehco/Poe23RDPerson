@@ -2,12 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
-using System.Runtime.InteropServices;
 using System.Security;
-using System.Text;
 using System.Text.RegularExpressions;
-using System.Threading;
-using System.Threading.Tasks;
 using Microsoft.Win32;
 
 namespace Poe2Tpc
@@ -15,33 +11,14 @@ namespace Poe2Tpc
     public static class SteamLibrary
     {
         public const string AppId = "2694490";
-        static readonly string[] GameProcesses = { "PathOfExileSteam", "PathOfExile_x64Steam" };
         static readonly StringComparer Paths = StringComparer.OrdinalIgnoreCase;
         static readonly Regex Pair = new Regex(
             @"""(?<key>[^""\r\n]+)""\s+""(?<value>(?:\\.|[^""\\\r\n])*)""",
             RegexOptions.CultureInvariant);
-        static string portableSteam;
-        [DllImport("kernel32.dll", CharSet=CharSet.Unicode)]
-        static extern bool GetVolumeNameForVolumeMountPoint(string path, StringBuilder name, int size);
-
         public static bool IsGame(string root)
         {
             return !String.IsNullOrEmpty(root) &&
                 File.Exists(Path.Combine(root, "PathOfExile_x64Steam.exe"));
-        }
-
-        public static Process RunningGame()
-        {
-            foreach (string name in GameProcesses)
-                foreach (Process process in Process.GetProcessesByName(name))
-                {
-                    try {
-                        if (IsGame(Path.GetDirectoryName(process.MainModule.FileName))) return process;
-                    } catch (System.ComponentModel.Win32Exception) { }
-                      catch (InvalidOperationException) { }
-                    process.Dispose();
-                }
-            return null;
         }
 
         static string Read(string file)
@@ -91,7 +68,6 @@ namespace Poe2Tpc
                         }
                     } catch (SecurityException) { }
                 }
-            Add(found, portableSteam);
             return found.ToArray();
         }
 
@@ -144,85 +120,6 @@ namespace Poe2Tpc
                 if (game != null) return game;
             }
             return null;
-        }
-
-        public static string Find()
-        {
-            using (Process live = RunningGame())
-                if (live != null) return Path.GetDirectoryName(live.MainModule.FileName);
-            return FromRoots(SteamRoots());
-        }
-
-        // Used for portable Steam installations with no registry or protocol registration.
-        // Search each filesystem concurrently so an unavailable share cannot delay a match on another volume.
-        public static string SearchDrives(IEnumerable<string> driveRoots, CancellationToken cancel)
-        {
-            string result = null;
-            using (var done = CancellationTokenSource.CreateLinkedTokenSource(cancel))
-            {
-                var tasks = new List<Task>();
-                foreach (string root in driveRoots)
-                {
-                    string volume = root;
-                    tasks.Add(Task.Run(delegate {
-                        var queue = new Queue<string>();
-                        var mounts = new HashSet<string>(Paths);
-                        var quick = new List<string>();
-                        foreach (string relative in new[] { "", "Steam", "SteamLibrary", @"Games\Steam",
-                            @"Program Files\Steam", @"Program Files (x86)\Steam" })
-                            quick.Add(Path.Combine(volume, relative));
-                        string fast = FromRoots(quick);
-                        if (fast != null) {
-                            foreach (string candidate in quick) if (File.Exists(Path.Combine(candidate,"steam.exe")))
-                                Interlocked.CompareExchange(ref portableSteam,candidate,null);
-                            Interlocked.CompareExchange(ref result,fast,null);
-                            return;
-                        }
-                        queue.Enqueue(volume);
-                        while (queue.Count != 0 && !done.IsCancellationRequested) {
-                            string dir = queue.Dequeue();
-                            try {
-                                bool steam = File.Exists(Path.Combine(dir,"steam.exe"));
-                                if (steam) Interlocked.CompareExchange(ref portableSteam,dir,null);
-                                if (steam || File.Exists(Path.Combine(dir, @"steamapps\appmanifest_" + AppId + ".acf"))) {
-                                    string game = FromRoots(new[] { dir });
-                                    if (game != null) {
-                                        Interlocked.CompareExchange(ref result, game, null);
-                                        return;
-                                    }
-                                }
-                                foreach (string sub in Directory.GetDirectories(dir)) {
-                                    string n = Path.GetFileName(sub);
-                                    if (Paths.Equals(n,"Windows") || Paths.Equals(n,"$Recycle.Bin") ||
-                                        Paths.Equals(n,"System Volume Information") || Paths.Equals(n,".git") ||
-                                        Paths.Equals(n,"steamapps") || Paths.Equals(n,"node_modules")) continue;
-                                    if ((File.GetAttributes(sub) & FileAttributes.ReparsePoint) != 0) {
-                                        var guid = new StringBuilder(64);
-                                        if (!GetVolumeNameForVolumeMountPoint(sub+Path.DirectorySeparatorChar,guid,guid.Capacity) ||
-                                            !mounts.Add(guid.ToString())) continue;
-                                    }
-                                    queue.Enqueue(sub);
-                                }
-                            } catch (IOException) { }
-                              catch (UnauthorizedAccessException) { }
-                              catch (SecurityException) { }
-                        }
-                    }));
-                }
-                while (Volatile.Read(ref result) == null && tasks.Exists(delegate(Task t) { return !t.IsCompleted; }))
-                {
-                    if (cancel.WaitHandle.WaitOne(60)) break;
-                }
-                done.Cancel();
-                return Volatile.Read(ref result);
-            }
-        }
-
-        public static string[] Drives()
-        {
-            var roots = new List<string>();
-            foreach (DriveInfo d in DriveInfo.GetDrives()) roots.Add(d.RootDirectory.FullName);
-            return roots.ToArray();
         }
     }
 }

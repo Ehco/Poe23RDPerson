@@ -22,7 +22,7 @@ namespace Poe2Tpc
             using (var input = File.OpenRead(file)) return Hash(input);
         }
 
-        // The release index is compiled into this executable, including hashes for its private .NET runtime.
+        // The embedded index identifies each helper, recipe, artwork and license file.
         internal static string Prepare(string home, CancellationToken cancel)
         {
             Assembly assembly = typeof(ReleaseFiles).Assembly;
@@ -52,7 +52,7 @@ namespace Poe2Tpc
                 {
                     cancel.ThrowIfCancellationRequested();
                     var entry = zip.GetEntry(item.Key);
-                    if (entry==null) throw new InvalidDataException("The download is incomplete.");
+                    if (entry==null) throw new InvalidDataException("The embedded payload is incomplete.");
                     string final = Path.Combine(directory,item.Key);
                     Directory.CreateDirectory(Path.GetDirectoryName(final));
                     string temp = final+"."+Guid.NewGuid().ToString("N")+".tmp";
@@ -60,7 +60,7 @@ namespace Poe2Tpc
                         using (var from=entry.Open())
                         using (var to=new FileStream(temp,FileMode.CreateNew,FileAccess.Write,FileShare.None))
                             from.CopyTo(to);
-                        if (HashFile(temp)!=item.Value) throw new InvalidDataException("Download integrity check failed.");
+                        if (HashFile(temp)!=item.Value) throw new InvalidDataException("Embedded file integrity check failed.");
                         if (File.Exists(final)) File.Replace(temp,final,null);
                         else File.Move(temp,final);
                     } finally { if (File.Exists(temp)) File.Delete(temp); }

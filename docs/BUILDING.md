@@ -1,50 +1,76 @@
-# Building Poe2Tpc on Windows
+# Building the Steam 1.0.0 release
 
-## Build from the editable ZIP
+Run commands from the repository root in a Windows PowerShell session.
+The project includes the artwork, scene catalog and assignment report.
+You can build from a clean checkout or the source ZIP.
 
-Extract the entire source ZIP to a writable folder. Install Visual Studio Build Tools with Desktop development with C++, the Windows SDK, the x64 .NET 10 SDK and runtime, Rust with its MSVC toolchain, and Python 3. The build discovers the C++ toolchain with Microsoft's vswhere. Cargo fetches the dependencies pinned in Cargo.lock on its first build.
+## Requirements
 
-Run **BUILD.cmd** in the extracted folder. It builds the camera DLL and managed loader, updates the local camera manifest, compiles the scenery helper, and runs the Steam discovery and preferences tests. It writes the single-file player launcher and these two sharing archives beside BUILD.cmd.
+- Windows x64 with the .NET Framework 4.x compiler at
+  `%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe`.
+- Python 3.9 or later. The build uses the standard library.
+  Set `POE2TPC_PYTHON` to the full path of your interpreter if needed.
+- Rust stable for `x86_64-pc-windows-msvc` with Cargo and the Windows MSVC
+  linker and SDK. The first build may need to download the locked Rust dependencies.
+- The optional catalog tests use Node.js 22 or later, npm and the
+  original files from Steam build 27353744.
 
-| Output | Contents |
-| --- | --- |
-| Poe2Tpc-Friends-0.5.5h.zip | The player launcher, quick start and change list |
-| Poe2Tpc-Source-0.5.5h.zip | Editable code, camera and art inputs, documentation and tests. DEVELOPER-START.txt identifies the matching player ZIP by SHA-256 |
+## Build
 
-Package paths are relative to the source folder. Steam paths are discovered on the player's computer. The player launcher includes its own .NET runtime.
+The standalone 1.0 checkout has one build entry point. Run `BUILD.cmd`.
 
-## Iterate on the camera or launcher
+```powershell
+.\BUILD.cmd
+```
 
-From a Developer Command Prompt or ordinary terminal at the project root, run the following commands after a camera change.
+This runs the locked Rust tests, builds the helper, validates the catalog and
+art hashes, tests C# input, geometry, reticle drawing and recovery, and embeds the
+helper, assets, release index and dependency notices in `build\Poe2Tpc-1.0.exe`.
+Cargo writes to `build\cargo` unless `CARGO_TARGET_DIR` is set.
 
-~~~bat
-src\native\build_dll.bat
-python src\launcher\build_portable.py --stage-built --output-dir qa\staging
-~~~
+With the game closed, check the resulting launcher against the installed build.
 
-Open qa\staging\Poe2Tpc.exe to test the changes in the game. The output directory lets two local builds coexist for comparisons. After changing only the C# launcher or the scenery recipe, the second command is sufficient. To make a matching preview pair in that directory, add --friend-zip --source-zip.
+```powershell
+.\BUILD.cmd --check
+```
 
-## Verify changes
+The check prepares a disposable preview. It does not start the game or replace
+the Steam index. The standalone launcher also accepts `--check`. PowerShell
+users can use `Start-Process -Wait -PassThru` to read its exit code.
 
-~~~bat
-tools\test_camera.cmd
-cargo test --locked --manifest-path src\launcher\scenery\Cargo.toml
-~~~
+## Extended offline verification
 
-The native tests cover camera geometry, both shoulders, zoom, the upward stop, input arbitration and culling state. The Rust tests cover environment edits, preserving a map's longer clipping distance, fog, and client scenery. The portable build checks Steam library discovery and preferences in temporary fixtures on two volumes when available.
+Keep the game closed and the original index restored. Replace the example
+path with the Steam installation on the test machine.
 
-AGENTS.md maps the camera, menu, assets, installer and tests to their source files. It also covers live verification and the separate stock and repacked scenery fixtures. Normal builds use the six included panoramas and recipe. To regenerate the area assignments for a new game version, check the table layouts in tools/area_environments.mjs against the public poe-tool-dev/dat-schema. The player launcher uses the prebuilt recipe offline.
+```powershell
+npm ci --prefix tools --ignore-scripts
+python tools\verify_steam.py --game 'D:\SteamLibrary\steamapps\common\Path of Exile 2' --scratch 'D:\Temp'
+```
 
-## Prerequisites BUILD.cmd does not install
+Use an existing temporary directory outside the installation on the game
+volume. The system temp directory is the default. `POE2_FILES` can supply
+the game path. `--module` can point to an existing `pathofexile-dat` module.
+The verifier rebuilds the 1.0.0 catalog, art and report outside the checkout
+and compares all three byte for byte. The fixture hard-links read-only input
+archives to save space. It writes its own separate index and output files.
 
-- **minhook.lib** — `src/native/build_obj/minhook.lib` is a local prerequisite (gitignored):
-  clone TsudaKageyu/minhook (master), then `cl /c /O2 /I include /I src src\buffer.c
-  src\hook.c src\trampoline.c src\hde\hde64.c` and `lib` the four objects into it.
-- **dlltool** — when `windows-sys` recompiles, prepend `C:\msys64\mingw64\bin` to PATH so
-  cargo's cc finds `dlltool.exe`.
-- **Node tools** — `cd tools && npm install` (pathofexile-dat + ooz-wasm, pinned in the
-  lockfile) before the scene-catalog or area tools.
-- **Python imaging** — `uv pip install numpy opencv-python-headless Pillow` for
-  `build_sky_panoramas.py` / `build_sky_textures.py`.
-- **Both runtime.ini copies** — `config/` and `package/config/` hold different user tunings;
-  patch both (see HANDOFF.md).
+## Package
+
+```powershell
+python tools\package_steam.py --check
+```
+
+Omit `--check` to build on a machine without the game. The script rebuilds
+the launcher, packs only the listed files, checks every ZIP entry against its
+source and writes three files under `dist\`.
+
+- `Poe2Tpc-Steam-1.0.0.zip` contains a portable launcher, start script,
+  controls guide and notices.
+- `Poe2Tpc-Steam-1.0.0-source.zip` contains an independent project with
+  build scripts, source, original art and tests.
+- `SHA256SUMS.txt` lists both archive hashes.
+
+Review [the test plan](TESTING.md) and the staged Git changes before a release.
+Keep `build/`, `dist/`, local dependencies, Steam files and logs out of Git.
+The package script never commits, tags, uploads or pushes.

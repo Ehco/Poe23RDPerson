@@ -1,27 +1,50 @@
-// Named columns from the community dat-schema for PoE2 0.5.5h. These tables
+// Named columns from poe-tool-dev/dat-schema, checked against Steam 1.0.0. These tables
 // join the area's displayed name and Atlas terrain to its local lighting file.
 // They are read only while rebuilding the recipe, never during a player launch.
 const table = name => 'data/balance/' + name + '.datc64';
 export const areaTables = ['worldareas', 'environments', 'endgamemaps', 'endgamemapbiomes',
     'endgamemaplocations'].map(table);
 
+// The two Atlas tables grew together in 1.0. Their leading keys stayed put.
+// Match a complete layout before decoding a column, including variable-length arrays.
+const layouts = new Map([
+    ['736/117/249/164/72', '1.0.0']
+]);
+
+export function areaVersion(widths) {
+    const version = layouts.get(widths.join('/'));
+    if (!version) throw Error('Unknown area schema. Row sizes in bytes: ' +
+        areaTables.map((file, i) => file.split('/').at(-1) + '=' + widths[i]).join(', '));
+    return version;
+}
+
 export async function readAreaEnvironments(load, asset) {
     const {readDatFile, readColumn} = await load('dat.js');
     const string = {string: {}}, foreign = {key: {foreign: true}};
-    function columns(name, rowSize, fields) {
-        const file = table(name);
-        const dat = readDatFile(file, asset(file).bytes);
-        if (dat.rowLength !== rowSize) throw Error('Update the asset schema for ' + file);
+    const tables = new Map(areaTables.map(file => [file, readDatFile(file, asset(file).bytes)]));
+    const version = areaVersion([...tables.values()].map(dat => dat.rowLength));
+    function columns(name, fields) {
+        const dat = tables.get(table(name));
         return fields.map(([offset, type]) => readColumn({offset, type}, dat));
     }
-    const [areaIds, areaNames, environments] = columns('worldareas', 736,
+    const [areaIds, areaNames, environments] = columns('worldareas',
         [[0, string], [8, string], [440, foreign]]);
-    const [base, variants] = columns('environments', 117,
+    const [base, variants] = columns('environments',
         [[8, string], [16, {...string, array: true}]]);
-    const [world] = columns('endgamemaps', 241, [[0, foreign]]);
-    const [biomeIds] = columns('endgamemapbiomes', 160, [[0, string]]);
-    const [map, biomes] = columns('endgamemaplocations', 72,
+    const [world] = columns('endgamemaps', [[0, foreign]]);
+    const [biomeIds] = columns('endgamemapbiomes', [[0, string]]);
+    const [map, biomes] = columns('endgamemaplocations',
         [[0, foreign], [20, {...foreign, array: true}]]);
+    function checkKeys(keys, target, field) {
+        for (const key of keys) {
+            if (key !== null && (!Number.isInteger(key) || key < 0 || key >= target.length))
+                throw Error(field + ' points outside the target table at row ' + key);
+        }
+    }
+    checkKeys(environments, base, 'WorldAreas.Environment');
+    checkKeys(world, areaIds, 'EndgameMaps.WorldArea');
+    checkKeys(map, world, 'EndgameMapLocations.Map');
+    checkKeys(biomes.flat(), biomeIds, 'EndgameMapLocations.Biomes');
     const byArea = new Map();
     for (let i = 0; i < map.length; ++i) {
         const area = world[map[i]];
@@ -44,7 +67,7 @@ export async function readAreaEnvironments(load, asset) {
             for (const biome of byArea.get(area) ?? []) entry.biomes.add(biome);
         }
     }
-    return byFile;
+    return {version, areas: byFile};
 }
 
 export function atlasLandscape(area) {

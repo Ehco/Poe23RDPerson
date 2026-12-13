@@ -1,42 +1,30 @@
-# Build artifacts (regenerate: BUILD.cmd / build_dll.bat / cargo)
-src/native/build_obj/
+# Build products and local packages
+/build/
+/dist/
 **/target/
-**/__pycache__/
-*.pyc
-*.o
-*.rlib
-*.rmeta
+**/node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+*.exe
+*.dll
 *.pdb
-*.timestamp
-*.d
-*_log.txt
-build_out.txt
-build_log.txt
-build_obj_testcl_asc.txt
-d3dscan2_out.txt
-node_modules/
-dist/
-
-# Probe scratch + telemetry (regenerable; originals live in the project dir)
-tools/*.png
-logs/
-
-# Old release archives (regenerate via build_portable / source_release)
-Poe2Tpc-Friends-*.zip
-Poe2Tpc-Source-*.zip
-Poe2Tpc-v90-*.zip
-
-# dotnet build outputs
-src/Poe2Tpc.Injector/bin/
-src/Poe2Tpc.Injector/obj/
-src/Poe2Tpc.ValidateBuild/bin/
-src/Poe2Tpc.ValidateBuild/obj/
-# native test binaries + scan/debug dumps
-src/native/tests/*.exe
-src/native/*.cod
-src/native/err.txt
-src/native/out.txt
-src/native/sd.txt
-src/native/trace.txt
-src/native/stub.bin
-src/native/testbuf.bin
+*.obj
+*.log
+*.tmp
+*.zip
+# Session and test files
+*.bundle.bin
+_.index.bin*
+*.poe2tpc*
+*.session
+view.txt
+qa/work/
+# Local editor state
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+Thumbs.db
+.DS_Store

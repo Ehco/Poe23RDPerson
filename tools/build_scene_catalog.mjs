@@ -23,8 +23,9 @@ const propNames=['tileupperdoodad','tileupperdoodad_extenddistance','animatedtil
     .map(s=>'metadata/miscellaneousobjects/'+s+'.ot');
 const namespace='metadata/poe2tpcskies';
 const unpack=bytes=>{const raw=Buffer.alloc(decompressedBundleSize(bytes));decompressSliceInBundle(bytes,0,raw);return raw;};
-function stock(file,suffixes) { return [ ...suffixes.map(s=>file+s),file ].find(p=>fs.existsSync(p)); }
-const original=fs.readFileSync(stock(path.join(root,'_.index.bin'),['.poe2tpc-sky-original']));
+const original=fs.readFileSync(path.join(root,'_.index.bin'));
+assert.equal(sha(original),'c64db2d2c98d8fa6e4353eace74dce3afe68dbdeeb15bd34f46f28cbe70c8ec0',
+    'A clean Steam 1.0.0 index is required. Close the game and restore files first.');
 const index=readIndexBundle(unpack(original)), dirs=Buffer.from(index.dirsInfo), reps=unpack(index.pathRepsBundle);
 const names=new Set(),fogCandidates=new Set();
 for(let off=0;off<dirs.length;off+=20) {
@@ -35,7 +36,8 @@ for(let off=0;off<dirs.length;off+=20) {
         if(name.startsWith('metadata/environmentsettings/') && name.endsWith('.env')) names.add(name);
     }
 }
-const requested=[...names,...fogCandidates,...propNames,...areaTables,mesh,mesh+'.header',material,deco];
+const character='metadata/characters/character.ao';
+const requested=[...names,...fogCandidates,...propNames,...areaTables,mesh,mesh+'.header',material,deco,character];
 const wanted=new Set(requested.map(name=>BigInt('0x'+id(name))));
 const entries=new Map(),bundles=[],info=Buffer.from(index.bundlesInfo),files=Buffer.from(index.filesInfo);
 for(let at=0;at<info.length;) {
@@ -51,12 +53,13 @@ function asset(name) {
     if(!cache.has(rec.archive)) {
         if(cache.size>=4)cache.delete(cache.keys().next().value);
         const file=path.join(root,rec.archive);
-        cache.set(rec.archive,fs.readFileSync(stock(file,['.poe2tpc-original','.poe2tpc-terrain-original'])));
+        cache.set(rec.archive,fs.readFileSync(file));
     }
     const bytes=Buffer.alloc(rec.length);decompressSliceInBundle(cache.get(rec.archive),rec.off,bytes);return {key,bytes};
 }
 const envText=bytes=>bytes.toString(bytes[0]===255||bytes[1]===0?'utf16le':'utf8').replace(/^\uFEFF/,'');
-const areas=await readAreaEnvironments(load,asset);
+const {version,areas}=await readAreaEnvironments(load,asset);
+assert.equal(version,'1.0.0');
 const excluded=/charactercreate|characterselect|charactercreation|characterselection|login|worldmap|microtransaction|mtxpreview|cinematic|cutscene|showcase|(?:^|[/_])test(?:[_./]|area)|designlite|designertest/i;
 const enclosed=/cave|cavern|grotto|tunnel|crypt|tomb|cellar|basement|interior|inside|dungeon|vault|catacomb|sanctum|temple|laboratory|prison|sewer|mausoleum|boss.?room|story.?room|monastery|cathedral|barracks|chamber|stronghold|underground|undercity|manor|trial|halls|confinement|machinarium|warrens|burrow|foundry|factory|library|workshop|basilica|sanctuary|hideoutvillagehut|grim.?tangle|mine.?shaft|cistern|oubliette|subarea|simulacrum|delirium|incursion/i;
 function skyFor(name,env,area) {
@@ -74,6 +77,14 @@ function skyFor(name,env,area) {
     if (area?.ids.has('MapPrecipice') && /village_embers/.test(native)) return 'ash';
     if (area?.ids.has('MapTerrace') && native.includes('the_village_road')) return 'red-vale';
     if (area?.ids.has('MapUniqueMerchant03_Raft')) return 'coast';
+    // Only base exteriors. The tower, dream introductions and transitions
+    // have authored vistas, and subscenes inherit their own atmosphere.
+    if (area?.isBase) {
+        if (area.ids.has('G5_2')) return 'coast';
+        if (area.ids.has('G5_9') || area.ids.has('G5_10')) return 'red-vale';
+        if (area.ids.has('G5_15') || area.ids.has('G5_16')) return 'night';
+        if (area.ids.has('G6_6_2') || area.ids.has('G6_7')) return '';
+    }
     if(/\/hideoutblank(?:grass|clouds)\.env$/.test(name))return name.endsWith('grass.env')?'red-vale':'coast';
     if(name.endsWith('/hideoutblanksea.env'))return 'coast';
     if(name.endsWith('/gallows/1_13fire.env'))return 'ash';
@@ -165,7 +176,15 @@ assert(scenes.some(s=>s.name.endsWith('/gallows/1_5.env')&&s.sky==='red-vale'&&s
 assert(scenes.some(s=>s.name.includes('hideoutblankmountain')&&s.sky==='alpine'));
 assert(scenes.some(s=>s.name.endsWith('/gallows/2_3_boss.env')&&s.terrain),'Zoom-only camera overrides must receive the terrain setting');
 assert.deepEqual(scenes.filter(s=>s.inherited_terrain).map(s=>s.name.split('/').at(-1)).sort(),
-    ['hideoutatziriboss1.env','hideoutcave.env','hideoutolrotharena.env','slick.env']);
+    ['hideoutarenagraveyardtrio.env','slick.env']);
+{
+    for (const [file,sky] of [['5_1','coast'],['5_2','coast'],['5_5','red-vale'],['5_9','red-vale'],
+        ['5_10','red-vale'],['5_10_indoor',''],['5_12',''],['5_13',''],['5_15','night'],
+        ['5_15_inside',''],['5_16','night'],['5_16_boss',''],['5_town_worldmap',''],
+        ['6_1',''],['6_5','night'],['6_5_intro',''],['6_6_2',''],['6_7','']]) {
+        assert.equal(scenes.find(s=>s.name.endsWith('/gallows/'+file+'.env'))?.sky,sky,file);
+    }
+}
 for(const [suffix,expected] of [['expedition_reef.env','coast'],['expedition_tundra.env','alpine'],
     ['expedition_prairie.env','red-vale'],['expedition_laboratory_subarea.env',''],['gallows/1_9.env',''],
     ['hideoutblankice.env','alpine'],['hideoutship.env','coast'],['hideoutshipinterior.env',''],
@@ -199,9 +218,17 @@ const props=propNames.map(name=>{
     assert(text.includes('no_serialise = true') && text.includes('blocking = false') && text.includes('Render'),name);
     return {name,id:id(name),sha256:sha(bytes)};
 });
-const catalog={fog_weather,sources:[...inputs.values()],assets,scenes,props,decoration:{id:id(deco),sha256:sha(decoration)}};
-fs.writeFileSync(path.join(output,'scenes.json'),JSON.stringify(catalog));
+const catalog={version,fog_weather,sources:[...inputs.values()],assets,scenes,props,decoration:{id:id(deco),sha256:sha(decoration)}};
+// A camera recipe contains only asset identity, never game content.
+{
+    const {key,bytes}=asset(character);
+    assert.equal(sha(bytes),'0a55da3a84822bd6bb48a4bd429f3ad57042b09e0b63833c4d9274a67e037480',
+        'The installed character template differs from the Steam 1.0.0 template');
+    catalog.camera={name:character,id:key,sha256:sha(bytes)};
+}
+const suffix='-'+version;
+fs.writeFileSync(path.join(output,'scenes'+suffix+'.json'),JSON.stringify(catalog));
 fs.writeFileSync(path.join(output,'scene-art.bin'),Buffer.concat(chunks));
 fs.mkdirSync(path.join(project,'qa'),{recursive:true});
-fs.writeFileSync(path.join(project,'qa/scene-assignments.json'),JSON.stringify(scenes.map(({name,sky,terrain,weather})=>({name,sky,terrain,weather})),null,2));
-console.log(names.size,'environments examined;',scenes.filter(s=>s.terrain).length,'terrain definitions;',fog_weather.length,'screen-fog attachments;',counts);
+fs.writeFileSync(path.join(project,'qa','scene-assignments'+suffix+'.json'),JSON.stringify(scenes.map(({name,sky,terrain,weather})=>({name,sky,terrain,weather})),null,2));
+console.log('PoE2',version,names.size,'environments examined;',scenes.filter(s=>s.terrain).length,'terrain definitions;',fog_weather.length,'screen-fog attachments;',counts);

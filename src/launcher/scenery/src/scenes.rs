@@ -1,4 +1,6 @@
 use crate::scene_index::{Index, Result};
+mod pointer;
+mod view;
 use crate::skies::emit;
 use serde::Deserialize;
 use serde_json::{json, Value};
@@ -8,6 +10,7 @@ use std::{
     fs,
     path::Path,
 };
+pub use view::View;
 
 #[derive(Deserialize)]
 struct Source {
@@ -53,6 +56,8 @@ struct Weather {
 }
 #[derive(Deserialize)]
 struct Recipe {
+    version: Option<String>,
+    camera: Option<Source>,
     sources: Vec<Source>,
     assets: Vec<Asset>,
     scenes: Vec<Scene>,
@@ -276,7 +281,8 @@ fn configure(
     if let Some(camera) = view.get_mut("camera").and_then(Value::as_object_mut) {
         // This is the lowest explicit distance compared with the inherited
         // camera in the same Red Vale instance. Lower settings keep inheritance.
-        if inherited && distance >= 3400
+        if inherited
+            && distance >= 3400
             && !camera.contains_key("far_plane")
             && !camera.contains_key("far_plane_zoomed")
         {
@@ -370,11 +376,13 @@ pub fn build(
     distance: u32,
     decoration: u8,
     clear_fog: bool,
+    view: View,
 ) -> Result<()> {
     if distance > 19800 || decoration > 5 {
         return Err("Invalid scenery preferences".into());
     }
-    let mut recipe: Recipe = serde_json::from_slice(&fs::read(recipe_dir.join("scenes.json"))?)?;
+    let filename = "scenes-1.0.0.json";
+    let mut recipe: Recipe = serde_json::from_slice(&fs::read(recipe_dir.join(filename))?)?;
     let mut wanted = HashSet::new();
     for id in recipe
         .sources
@@ -386,24 +394,34 @@ pub fn build(
         .chain(recipe.scenes.iter().filter_map(|s| s.wrapped_id.as_ref()))
         .chain(recipe.fog_weather.iter().map(|s| &s.id))
         .chain(recipe.props.iter().map(|s| &s.id))
+        .chain(recipe.camera.iter().map(|s| &s.id))
         .chain([&recipe.decoration.id])
     {
         wanted.insert(key(id)?);
     }
+    if view.reticle {
+        wanted.extend(pointer::ids());
+    }
     let mut index = Index::open(root, &wanted)?;
     let mut warnings = Vec::new();
-    let mut out = match render_skies(
-        &mut index,
-        &recipe,
-        &fs::read(recipe_dir.join("scene-art.bin"))?,
-    ) {
-        Ok(v) => v,
-        Err(e) => {
-            warnings.push(e.to_string());
-            Overlay::default()
+    let mut out = if !view.skies {
+        Overlay::default()
+    } else {
+        match render_skies(
+            &mut index,
+            &recipe,
+            &fs::read(recipe_dir.join("scene-art.bin"))?,
+        ) {
+            Ok(v) => v,
+            Err(e) => {
+                warnings.push(e.to_string());
+                Overlay::default()
+            }
         }
     };
     let sky_resources = !out.offsets.is_empty();
+    view.apply(&recipe, &mut index, &mut out)?;
+    let camera_changed = view.enabled();
     let mut cleared_weather = HashMap::new();
     if clear_fog {
         for asset in &recipe.fog_weather {
@@ -464,7 +482,7 @@ pub fn build(
     for s in &recipe.scenes {
         let id = key(&s.id)?;
         let redvale = s.name == "metadata/environmentsettings/gallows/1_5.env";
-        if !clear_fog && s.sky.is_empty() && (!s.terrain || distance == 0) {
+        if !clear_fog && (s.sky.is_empty() || !sky_resources) && (!s.terrain || distance == 0) {
             continue;
         }
         if !index.exists(id) {
@@ -579,7 +597,13 @@ pub fn build(
             }
         }
     }
-    if distances == 0 && skies.is_empty() && !decorated && extended_props == 0 && fog_count == 0 {
+    if distances == 0
+        && skies.is_empty()
+        && !decorated
+        && extended_props == 0
+        && fog_count == 0
+        && !camera_changed
+    {
         return Err(format!(
             "No compatible scenery assets. Red Vale: {red}. {}",
             warnings.join(" | ")
@@ -668,7 +692,10 @@ mod tests {
             let mut view = json!({"camera": {"near_plane": 200}});
             let result = configure(&mut view, distance, None, true).unwrap();
             assert_eq!(result, (true, Some(f64::from(distance))));
-            assert_eq!(view["camera"], json!({"near_plane": 200, "far_plane": distance}));
+            assert_eq!(
+                view["camera"],
+                json!({"near_plane": 200, "far_plane": distance})
+            );
         }
         let mut newer = json!({"camera": {"far_plane": 26000}});
         assert!(!configure(&mut newer, 19800, None, true).unwrap().0);
@@ -682,8 +709,8 @@ mod tests {
     #[test]
     fn indoor_and_long_authored_distances_are_preserved() {
         let mut phase = json!({"camera":{"far_plane_zoomed":9000}});
-        assert!(configure(&mut phase,19800,None,false).unwrap().0);
-        assert_eq!(phase,json!({"camera":{"far_plane_zoomed":19800}}));
+        assert!(configure(&mut phase, 19800, None, false).unwrap().0);
+        assert_eq!(phase, json!({"camera":{"far_plane_zoomed":19800}}));
         let mut data = json!({"camera":{"far_plane":25000,"far_plane_zoomed":3000},"area":{"wind_speed":1},"unrelated":[1,2,3]});
         let (changed, far) = configure(&mut data, 19800, None, false).unwrap();
         assert!(changed);

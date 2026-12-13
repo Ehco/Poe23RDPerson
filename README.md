@@ -1,94 +1,67 @@
-# Poe2Tpc — third-person camera + area skies for Path of Exile 2
+# Poe23RDPerson for Steam 1.0.0
 
-[![Release](https://img.shields.io/github/v/release/Ehco/Poe23RDPerson?label=release)](https://github.com/Ehco/Poe23RDPerson/releases/tag/v0.5.5h)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Windows x64](https://img.shields.io/badge/platform-Windows%20x64-lightgrey)]()
-[![PoE2 0.5.5h](https://img.shields.io/badge/game-PoE2%200.5.5h-orange)]()
+A third-person camera for Path of Exile 2 on Windows x64. This experimental
+branch targets **Steam build 27353744**. Run it from its own folder. The
+0.5.5 project and its configuration are independent.
 
-![Poe2Tpc — third-person camera and area skies for Path of Exile 2. Community note, GGG disclaimer, and a strip of the six sky panoramas.](docs/readme-notes.png)
+> **Online use can put your account at risk.** The launcher temporarily
+> replaces the local asset index. Orbit also reads the running client and
+> writes the mod's camera settings in that process. [Grinding Gear Games'
+> terms, section 7](https://www.pathofexile.com/legal/terms-of-use-and-privacy-policy)
+> restrict client and data modifications without prior written approval.
+> Use only where authorized. The version checks cannot remove these risks.
 
-Poe2Tpc is a **research-only injectable** for Path of Exile 2 (Steam 0.5.5h, Windows x64): a
-third-person camera reverse-engineered from the client with Ghidra, plus a six-sky area pack
-that repaints the game's outdoor environments. It ships as one self-contained launcher exe and
-pairs with [LocalExile2](https://github.com/Ehco/LocalExile2) — the offline local-server project.
+## Start here
 
-## Quick start — download and play
-
-1. Download **Poe2Tpc.exe** from the [releases page](https://github.com/Ehco/Poe23RDPerson/releases/tag/v0.5.5h) —
-   one file with everything baked in. (Or grab **Poe2Tpc-Friends-0.5.5h.zip** for the exe plus the
-   quick start and changelog.)
-2. Run it. The launcher finds your Steam library, prepares the skies and camera, and starts the
-   game. Choose **Log In**, pick your character, press **Play**.
-3. Third person engages in the world. Exit the game normally and the original asset index is
-   restored. Settings and logs live in `%LOCALAPPDATA%\Poe2Tpc`.
-
-### Controls
+1. Extract the full player archive outside the game. From source, see
+   [Building and packaging](docs/BUILDING.md).
+2. Close Path of Exile 2. Run **`run.bat`** and choose **Check files**.
+   This checks the Steam build and prepares a disposable preview.
+3. For an authorized session, choose **Start via Steam**. Keep the launcher
+   open until it confirms restoration after the game closes.
+4. Use **WASD** in the game's input settings. The camera starts over the
+   right shoulder, looking down 22°, with a 65% zoom limit. The player sits
+   left of the center line. The aim diamond stays on that line.
 
 | Control | Action |
 | --- | --- |
-| F8 | Shoulder camera ↔ the game's native camera |
-| F10 → Camera → Switch view | Switch cameras from the menu (F8 also opens PoE's screenshot bin) |
-| F10 | Camera settings, presets, controls |
-| F4 | Ease across to the other shoulder (rebind under F10 → Controls) |
-| Mouse / wheel | Orbit, pitch, zoom |
-| W A S D | Move relative to the camera |
-| Left Alt | Tap to free the pointer, tap again to aim (Hold mode under F10 → Controls) |
+| W, A, S, D | Move on the game's camera-relative axes |
+| Mouse | Turn and change pitch independently |
+| Left Alt | Tap to free the pointer, then tap again to resume orbit |
+| Escape | Release the pointer for the game menu |
+| F4 | Swap shoulders without changing the heading |
+| Wheel | Zoom normally. Continue outward at the far stop to extend the range with raw input |
+| Page Up / Page Down | Decrease / increase the zoom limit by 10 percentage points |
+| F10 | Show or minimize live camera settings |
 
-F10 → Camera also exposes **Look-up reach** (default 3,600; with Distant projectile aim at
-4,800 forward-firing skills can aim two degrees above the horizon) and **Reset framing**.
-F10 → Advanced: terrain distance (up to 19,800), decoration distance, remove environmental fog.
+The shoulder is a sideways camera translation. It never steers the player.
+With a relative mouse, the Windows pointer follows the diamond as you look
+up and down. The game's own ground targeting still determines the result
+of a click or skill. See [Controls and recovery](docs/STEAM_1_0.md) for
+adjustments, device limits and interrupted sessions.
 
-## Area skies — six original panoramas
+## What runs
 
-Every supported outdoor environment is repainted with one of six original skies — woodlands,
-deserts, mountains, coasts, night and volcanic — through a scene catalog (870 environment
-records plus terrain, props and decoration) built from your own Steam install. The panoramas
-are native 4096×2048 BC1/DXT1 with full 13-mip chains; every sky id is a content hash, so the
-pack resolves on any 0.5.5h install without regeneration. Enclosed and fog-only areas keep
-their authored atmosphere.
+The launcher verifies the Steam manifest, both executables and the original
+index, then generates a temporary bundle from the local installation. It
+backs up the asset index for a session and verifies the restored file on exit.
+Orbit updates four local camera settings while the game has focus. It leaves
+the executables on disk and the game's key bindings unchanged.
 
-## Build from source
-
-Run **BUILD.cmd** (Visual Studio Build Tools + .NET 10 + Rust + Python; full prerequisite list
-in [docs/BUILDING.md](docs/BUILDING.md)). It builds the camera DLL, the managed loader, the
-scenery helper and the portable launcher, runs the portable tests, and writes the Friends +
-Source sharing zips beside it.
+This is a port of the shoulder and orbit controls. Native follow, collision,
+targeting and movement can feel different from 0.5.5. See [Camera design and
+reference notes](docs/CAMERA.md) and the [test plan](docs/TESTING.md).
 
 ## Repository layout
 
-| Path | Role |
+| Location | Contents |
 | --- | --- |
-| `src/native/` | C++ camera runtime (Ghidra-derived; `FUN_`/`DAT_` names are Ghidra artifacts) |
-| `src/launcher/` | C# launcher + Rust scenery helper + the scene catalog |
-| `src/launcher/skies/` | Sky art, panoramas, scene recipe, custom sky materials |
-| `tools/` | Scene catalog, sky encoders, area tools, RE probes |
-| `config/`, `package/` | Runtime settings (both tunings), player package inputs |
-| `docs/`, `qa/` | Documentation + quality captures |
+| `src/launcher/steam10/` | Windows launcher, Steam lifecycle, camera math, input and reticle |
+| `src/launcher/scenery/` | Rust scene generator and initial camera transform |
+| `src/launcher/skies/` | Art, graphs and the Steam 1.0.0 catalog |
+| `package/SteamLibrary.cs` | Steam library discovery |
+| `src/launcher/tests/` and `qa/` | Launcher checks and scene assignments |
+| `tools/` | Catalog generation, integration tests and packaging |
+| `build/` and `dist/` | Generated local files excluded from Git |
 
-## Documentation
-
-See [docs/INDEX.md](docs/INDEX.md) — the player guide, build guide, changelog
-(`CAMERA-CHANGES.txt`), handoff notes, plan, status history and the camera research docs.
-
-## Credits
-
-- **Ehco** — author: reverse engineering, camera runtime, launcher, sky pipeline.
-- **Bordddd** — release packaging and documentation polish.
-- **ashtonkstehenson-ui** — contributions and support.
-
-Developed with **Codex**; sky artworks generated with **OpenAI ImageGen**; client
-reverse-engineered with **Ghidra**; camera logic measured against the
-[PoEformance2](https://github.com/imm0r/PoEformance2) workbench; API hooking by
-[MinHook](https://github.com/TsudaKageyu/minhook); bundle indexing by
-[pathofexile-dat](https://github.com/SnosMe/poe-dat-viewer); ooz/oozextract decompression.
-Third-party notices: [NOTICE.md](NOTICE.md).
-
-## License
-
-MIT — see [LICENSE](LICENSE).
-
-Path of Exile 2 is a work of [Grinding Gear Games](https://www.grindinggear.com/); this is a
-fan project, not affiliated with or endorsed by GGG, and it ships no GGG game files — the
-panoramas are original artwork and the asset tables are derived from the client's own bundle
-data. Not made with GGG's permission, and no safety is promised to anyone who uses it — but we
-use it ourselves, if that says anything.
+See [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md) for credits.
