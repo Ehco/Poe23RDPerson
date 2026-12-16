@@ -1,10 +1,11 @@
-"""Build and test the standalone Steam 1.0.0 camera launcher on Windows x64."""
+"""Build and test the standalone Steam 1.0 camera launcher on Windows x64."""
 import argparse
 from hashlib import sha256
 import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import zipfile
 
@@ -19,6 +20,7 @@ EXE = "Poe2Tpc-1.0.exe"
 
 SHARED = [ROOT / "package/SteamLibrary.cs", HERE / "ReleaseFiles.cs", HERE / "AreaSkyFiles.cs",
           HERE / "steam10/ViewSettings.cs", HERE / "steam10/SteamSession.cs",
+          HERE / "steam10/SteamPatch.cs", HERE / "steam10/ClientLayout.cs",
           HERE / "steam10/OrbitController.cs", HERE / "steam10/OrbitMotion.cs",
           HERE / "steam10/CameraPose.cs", HERE / "steam10/SceneOrbit.cs"]
 COMMON = [str(CSC), "/nologo", "/platform:x64", "/optimize+", "/utf8output", "/codepage:65001",
@@ -104,7 +106,8 @@ def main():
                         *map(str, SHARED), str(HERE / "steam10/PointerDisplay.cs"), str(HERE / "steam10/SceneCamera.cs")], check=True)
         if args.check:
             result = subprocess.run([str(built), "--check"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-            print(result.stdout.decode(errors="replace"))
+            sys.stdout.reconfigure(errors="backslashreplace")
+            print(result.stdout.decode("utf-8", errors="replace"))
             result.check_returncode()
         final = dest / EXE
         os.replace(built, final)

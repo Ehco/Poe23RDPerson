@@ -31,7 +31,7 @@ namespace Poe2Tpc
         [DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();
         [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr window,out int id);
 
-        internal SceneOrbit(string root,int gameId,DateTime opened,string receipt)
+        internal SceneOrbit(string root,int gameId,DateTime opened,string receipt,SteamPatch patch)
         {
             if (!AreaSkyFiles.HasSession(root) ||
                 File.ReadAllText(Path.Combine(root,"Bundles2","poe2tpc-scenes.settings"))!=receipt ||
@@ -41,9 +41,9 @@ namespace Poe2Tpc
                 if (game.StartTime.ToUniversalTime()<opened ||
                     !String.Equals(game.MainModule.FileName,Path.Combine(root,"PathOfExileSteam.exe"),StringComparison.OrdinalIgnoreCase))
                     throw new InvalidDataException("Orbit requires the Steam client started by this launcher.");
-                SteamSession.VerifyGameFile(root);
+                patch.VerifyGame(root);
                 pid=game.Id;
-                viewManager=game.MainModule.BaseAddress.ToInt64()+0x4c13080;
+                viewManager=checked(game.MainModule.BaseAddress.ToInt64()+patch.CameraRva);
                 const uint read=0x10,write=0x20,operation=0x8;
                 client=OpenProcess(read|write|operation,false,pid);
                 if (client.IsInvalid || game.HasExited) {

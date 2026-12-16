@@ -107,6 +107,11 @@ pub struct Index {
 impl Index {
     pub fn open(root: &Path, wanted: &HashSet<u64>) -> Result<Self> {
         let mut disk = Bundle::open(&root.join("_.index.bin"))?;
+        // Patched indexes are identified by their contents, not by one release hash.
+        // Cap the decoded input before allocating from an archive header.
+        if disk.length > 512 * 1024 * 1024 {
+            return Err("Unsupported Steam asset index size".into());
+        }
         let raw = disk.read(0, disk.length)?;
         let header = disk.header;
         drop(disk);
@@ -120,6 +125,9 @@ impl Index {
         for _ in 0..n {
             let len = word(&raw, at)?;
             at += 4;
+            if len > 4096 {
+                return Err("Unsupported bundle name length".into());
+            }
             let name = std::str::from_utf8(raw.get(at..at + len).ok_or("Short archive path")?)?;
             let rel = PathBuf::from(format!("{name}.bundle.bin"));
             if name.is_empty()
@@ -148,19 +156,20 @@ impl Index {
         let mut entries = HashMap::new();
         for (i, row) in raw[at..end].chunks_exact(20).enumerate() {
             let key = u64::from_be_bytes(row[..8].try_into()?);
-            if !wanted.contains(&key) {
-                continue;
-            }
             let entry = Entry {
                 group: word(row, 8)?,
                 offset: word(row, 12)?,
                 length: word(row, 16)?,
                 row: at + i * 20,
             };
-            if entry.group >= n
-                || entry.offset + entry.length > dimensions[entry.group]
-                || entries.insert(key, entry).is_some()
-            {
+            // Preserve unmodified rows only when their ranges are valid too.
+            if entry.group >= n || entry.offset + entry.length > dimensions[entry.group] {
+                return Err("An asset range is outside its installed bundle".into());
+            }
+            if !wanted.contains(&key) {
+                continue;
+            }
+            if entry.length > 64 * 1024 * 1024 || entries.insert(key, entry).is_some() {
                 return Err("Invalid or duplicate requested asset in the local index".into());
             }
         }

@@ -1,7 +1,7 @@
 # Attribution
 
 Poe2Tpc is an independent fan project for Path of Exile 2 by Grinding Gear Games.
-The Steam 1.0.0 port is based on [Ehco's Poe23RDPerson](https://github.com/Ehco/Poe23RDPerson).
+The Steam 1.0 port is based on [Ehco's Poe23RDPerson](https://github.com/Ehco/Poe23RDPerson).
 The project is distributed under the MIT license. See [LICENSE](LICENSE).
 
 The original six panoramas are credited to the Poe2Tpc project and OpenAI ImageGen.

@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
 import {areaTables, atlasLandscape, readAreaEnvironments} from './area_environments.mjs';
-const [root, project, moduleRoot] = process.argv.slice(2);
+const [root, project, moduleRoot, expectedIndex] = process.argv.slice(2);
 if (!root || !project || !moduleRoot) throw Error('Expected Bundles2, project and pathofexile-dat module directories');
 const load = file => import(pathToFileURL(path.join(moduleRoot,'dist',file)).href);
 const {decompressedBundleSize,decompressSliceInBundle,readIndexBundle}=await load('bundles.js');
@@ -24,8 +24,10 @@ const propNames=['tileupperdoodad','tileupperdoodad_extenddistance','animatedtil
 const namespace='metadata/poe2tpcskies';
 const unpack=bytes=>{const raw=Buffer.alloc(decompressedBundleSize(bytes));decompressSliceInBundle(bytes,0,raw);return raw;};
 const original=fs.readFileSync(path.join(root,'_.index.bin'));
-assert.equal(sha(original),'c64db2d2c98d8fa6e4353eace74dce3afe68dbdeeb15bd34f46f28cbe70c8ec0',
-    'A clean Steam 1.0.0 index is required. Close the game and restore files first.');
+assert.equal(sha(original),expectedIndex ?? 'c64db2d2c98d8fa6e4353eace74dce3afe68dbdeeb15bd34f46f28cbe70c8ec0',
+    'The asset index differs from the expected input. Run verify_steam.py on a newer Steam build.');
+assert(!fs.existsSync(path.join(root,'poe2tpc-skies.session')));
+assert(!fs.existsSync(path.join(root,'_.index.bin.poe2tpc-sky-original')));
 const index=readIndexBundle(unpack(original)), dirs=Buffer.from(index.dirsInfo), reps=unpack(index.pathRepsBundle);
 const names=new Set(),fogCandidates=new Set();
 for(let off=0;off<dirs.length;off+=20) {

@@ -28,6 +28,7 @@ namespace Poe2Tpc
         static void Settings(string dir)
         {
             string file = Path.Combine(dir, "settings");
+            Reject<InvalidDataException>(delegate { ClientLayout.VerifyPublisher(typeof(Steam10Tests).Assembly.Location); }, "unsigned client");
             var pref = ViewSettings.Load(file);
             Assert(pref.Arguments() == "22 0 65 1 orbit-reticle" && pref.Fog && pref.Terrain == 19800 && pref.Props == 5, "default");
             Assert(pref.Auto && pref.Sensitivity == 100,"default capture");
@@ -527,12 +528,40 @@ namespace Poe2Tpc
 
         static void Manifest()
         {
-            string text = "\"AppState\"\n{\n\t\"appid\" \"2694490\"\r\n\t\"StateFlags\"\t\"4\"\r\n\t\"buildid\"\t\"27353744\"\n}\n";
-            SteamSession.VerifyManifest(text);
-            Reject<InvalidDataException>(delegate { SteamSession.VerifyManifest(text.Replace("2694490","1")); }, "app");
-            Reject<InvalidDataException>(delegate { SteamSession.VerifyManifest(text.Replace("27353744","27353745")); }, "version");
-            Reject<IOException>(delegate { SteamSession.VerifyManifest(text.Replace("\"4\"","\"1026\"")); }, "update");
-            Reject<InvalidDataException>(delegate { SteamSession.VerifyManifest(text.Replace("buildid","TargetBuildID")); }, "target only");
+            const string game="PoE Test";
+            const string tail="\"InstalledDepots\"\n{ \"2694492\" { \"manifest\" \"1\" } }\n}\n";
+            string data="\"AppState\"\n{\n\t\"appid\" \"2694490\"\r\n\t\"StateFlags\"\t\"4\"\r\n"+
+                "\"installdir\" \"PoE Test\"\n\"buildid\" \"27353744\"\n";
+            Func<string,uint> build = delegate(string acf) { return SteamManifest.Read(acf,game); };
+            Assert(build(data+tail)==SteamPatch.OriginalBuild,"released manifest");
+            string update=data.Replace("27353744","27404403");
+            Assert(build(update+tail)==27404403,"updated manifest");
+            Assert(build(update+"\"TargetBuildID\" \"27404403\"\n"+tail)==27404403,"matching target");
+            Assert(build(update+"\"TargetBuildID\" \"0\"\n"+tail)==27404403,"no target");
+            Assert(build(update.Replace("27404403","28000000")+tail)==28000000,"future candidate");
+            Reject<IOException>(delegate { build(update+"\"TargetBuildID\" \"28000000\"\n"+tail); },"pending patch");
+            Reject<IOException>(delegate { build((data+tail).Replace("\"4\"","\"1026\"")); },"Steam busy");
+            Assert(build(update+"\"BytesToStage\" \"8000000000\" \"BytesStaged\" \"8000000000\" "+tail)==27404403,"complete large update");
+            Reject<IOException>(delegate { build(update+"\"BytesToDownload\" \"1024\" \"BytesDownloaded\" \"512\" "+tail); },"partial download");
+            Reject<IOException>(delegate { build(update+"\"BytesToStage\" \"512\" \"BytesStaged\" \"0\" "+tail); },"partial install");
+            Reject<IOException>(delegate { build(update+"\"BytesToStage\" \"512\" "+tail); },"incomplete metadata");
+            foreach (string bad in new[] { data.Replace("2694490","1")+tail, data.Replace("27353744","27353743")+tail,
+                    data.Replace("27353744","027353744")+tail, data.Replace("27353744","27404403b")+tail,
+                    data.Replace("installdir","game_path")+tail, data.Replace("PoE Test","Other")+tail,
+                    data.Replace("buildid","TargetBuildID")+tail, data+"\"buildID\" \"27404403\"\n"+tail,
+                    data+"\"buildid\" { }\n"+tail, data, data+tail+"extra", data+tail+data+tail,
+                    data.Replace("buildid","TargetBuildID")+tail.Replace("manifest","buildid").Replace("\"1\"","\"27353744\""),
+                    "", "\"AppState\" { }" })
+                Reject<InvalidDataException>(delegate { build(bad); },"ambiguous or invalid install");
+            foreach (string tag in new[] {"1.0.0","1.0.0b","1.0.0c","1.0.1","1.0.12a"})
+                Assert(ClientLayout.ReadVersion(" tags/1.0.0\0/tags/"+tag+"\0 Windows x64\0")==tag,"exact signed release marker");
+            foreach (string tag in new[] { "1.0.0", " tags/1.0.0\0", "/tags/1.0.0b", "/tags/1.0.0b\0/tags/1.1.0\0",
+                "/tags/1.0.0beta\0","/tags/1.0.01\0","/tags/1.0.0b-test\0","/tags/1.1.0\0","/tags/2.0.0\0","/tags/0.5.5h\0" })
+                Reject<InvalidDataException>(delegate { ClientLayout.ReadVersion(tag); },"unexpected release marker");
+            Reject<InvalidDataException>(delegate {
+                string tag;
+                ClientLayout.Camera(new MemoryStream(new byte[63]),out tag);
+            }, "truncated client");
         }
 
         static void Waits()
@@ -564,20 +593,26 @@ namespace Poe2Tpc
             string receipt = Path.Combine(bundleDir,"poe2tpc-scenes.settings");
             File.WriteAllText(index, "stock");
             string before = ReleaseFiles.HashFile(index);
-            Reject<InvalidDataException>(delegate { SteamSession.Verify(index,SteamSession.OriginalIndex); }, "unknown hash");
+            Reject<IOException>(delegate { SteamPatch.Verify(index,SteamPatch.OriginalIndex); }, "unknown hash");
             File.WriteAllText(record,"truncated");
             Reject<InvalidDataException>(delegate { AreaSkyFiles.Restore(root); }, "bad record");
             Assert(File.ReadAllText(index)=="stock" && File.Exists(record),"bad record untouched");
             File.WriteAllText(index+".poe2tpc-sky-stage","partial");
             File.WriteAllText(bundle+".stage","partial");
-            File.WriteAllLines(record,new[] {before,new string('0',64),new string('0',64)});
+            string zeros=new string('0',64);
+            File.WriteAllLines(record,new[] {before,zeros,zeros});
+            Reject<InvalidDataException>(delegate { AreaSkyFiles.Restore(root); },"unrelated legacy session");
+            File.WriteAllText(record,AreaSkyFiles.Record(before,zeros,zeros,27404403).Replace("Steam-1.0","Steam-2.0"));
+            Reject<InvalidDataException>(delegate { AreaSkyFiles.Restore(root); },"unknown session format");
+            File.WriteAllText(record,AreaSkyFiles.Record(before,zeros,zeros,27404403));
+            Reject<IOException>(delegate { AreaSkyFiles.RequireClean(root); },"prevent second session");
             AreaSkyFiles.Restore(root);
             Assert(Directory.GetFiles(bundleDir).Length==1,"interrupted preparation");
             File.Copy(index,original);
             File.WriteAllText(index,"modified");
             File.WriteAllText(bundle,"temporary");
             File.WriteAllText(receipt,"receipt");
-            File.WriteAllLines(record,new[] {before,ReleaseFiles.HashFile(index),ReleaseFiles.HashFile(bundle)});
+            File.WriteAllText(record,AreaSkyFiles.Record(before,ReleaseFiles.HashFile(index),ReleaseFiles.HashFile(bundle),27404403));
             File.WriteAllText(index,"steam update");
             Reject<IOException>(delegate { AreaSkyFiles.Restore(root); }, "preserve user changes");
             Assert(File.ReadAllText(index)=="steam update" && File.Exists(original),"update preserved");
@@ -599,25 +634,103 @@ namespace Poe2Tpc
                 throw new Exception("Expected an isolated fixture");
             string log = Path.Combine(root, "fixture.log"), index = SteamSession.IndexPath(root);
             var settings = new ViewSettings();
-            string status;
-            SteamSession.Verify(index,SteamSession.OriginalIndex);
+            string original=ReleaseFiles.HashFile(index);
+            const uint build=27404403;
             Reject<OperationCanceledException>(delegate {
-                AreaSkyFiles.Apply(root,release,5,19800,false,log,out status,settings.Arguments(),
-                    delegate { throw new OperationCanceledException(); });
-            }, "cancel after staging");
-            Assert(!AreaSkyFiles.HasSession(root) && ReleaseFiles.HashFile(index)==SteamSession.OriginalIndex,"cancel restores index");
-            Assert(AreaSkyFiles.Apply(root,release,5,19800,false,log,out status,settings.Arguments()), "apply");
-            Assert(AreaSkyFiles.HasSession(root) && ReleaseFiles.HashFile(index)!=SteamSession.OriginalIndex,"active overlay");
-            Assert(status.StartsWith("Camera: WASD mouse orbit."),"camera acknowledgement");
+                AreaSkyFiles.Apply(root,release,5,19800,false,log,settings.Arguments(),build,original,
+                    delegate { Assert(!AreaSkyFiles.HasSession(root),"no session before validation"); throw new OperationCanceledException(); });
+            }, "cancel after preparation");
+            Assert(!AreaSkyFiles.HasSession(root) && ReleaseFiles.HashFile(index)==original,"cancel preserves index");
+            // Simulate Steam replacing the index during preparation. The only
+            // writable file here is a private copy, never a linked archive.
+            string previous=index+".fixture";
+            Reject<IOException>(delegate {
+                AreaSkyFiles.Apply(root,release,5,19800,false,log,settings.Arguments(),build,original,
+                    delegate { File.Move(index,previous); File.WriteAllText(index,"update"); });
+            },"patch interrupt");
+            Assert(!AreaSkyFiles.HasSession(root) && File.ReadAllText(index)=="update","no rollback over Steam");
+            File.Replace(previous,index,null);
+            AreaSkyFiles.RequireClean(root);
+            AreaSkyFiles.Apply(root,release,5,19800,false,log,settings.Arguments(),build,original,delegate {});
+            Assert(AreaSkyFiles.HasSession(root) && ReleaseFiles.HashFile(index)!=original,"active overlay");
+            Assert(File.ReadAllText(log).Contains("Camera: WASD mouse orbit."),"camera acknowledgement");
             Assert(File.ReadAllText(Path.Combine(root,"Bundles2","poe2tpc-scenes.settings")).EndsWith(" "+settings.Arguments(),StringComparison.Ordinal), "receipt identifies this camera mode");
             AreaSkyFiles.Restore(root);
-            SteamSession.Verify(index,SteamSession.OriginalIndex);
+            SteamPatch.Verify(index,original);
             Assert(!AreaSkyFiles.HasSession(root),"restored");
+        }
+
+        static void Client(string root)
+        {
+            AreaSkyFiles.RequireClean(root);
+            var patch=SteamPatch.Detect(root);
+            Console.WriteLine(patch.Label);
+            patch.VerifyUnchanged(root);
+            Assert(patch.CameraRva>0 && patch.CameraRva%8==0,"aligned camera identity");
+            if (patch.Build==SteamPatch.OriginalBuild) {
+                Assert(patch.CameraRva==0x4c13080 && patch.IndexHash==SteamPatch.OriginalIndex,"original release");
+                return;
+            }
+            if (patch.Build==27404403) Assert(patch.CameraRva==0x4c16280 && patch.Version=="1.0.0b","December hotfix");
+            byte[] image=File.ReadAllBytes(Path.Combine(root,"PathOfExileSteam.exe"));
+            Func<int> layout=delegate {
+                string version;
+                using (var s=new MemoryStream(image,false)) return ClientLayout.Camera(s,out version);
+            };
+            Assert(layout()==patch.CameraRva,"independent file check");
+            // These negative cases change a private array, never the installed file.
+            int pe=BitConverter.ToInt32(image,60);
+            foreach (int at in new[] {0,pe,pe+4,pe+24,pe+164,pe+264}) {
+                image[at]^=1;
+                Reject<InvalidDataException>(delegate { layout(); },"incompatible PE header");
+                image[at]^=1;
+            }
+            int section=pe+264, table=0, text=0, textRva=0;
+            for(int i=0; i<BitConverter.ToUInt16(image,pe+6); ++i,section+=40) {
+                string name=System.Text.Encoding.ASCII.GetString(image,section,8).TrimEnd('\0');
+                if(name==".pdata") table=BitConverter.ToInt32(image,section+20);
+                if(name==".text") {
+                    text=BitConverter.ToInt32(image,section+20);
+                    textRva=BitConverter.ToInt32(image,section+12);
+                }
+            }
+            int entry=0;
+            for(int offset=0;offset<=BitConverter.ToInt32(image,pe+164)-72;offset+=12) {
+                int addr=BitConverter.ToInt32(image,table+offset);
+                if(BitConverter.ToInt32(image,table+offset+4)!=addr+23 ||
+                    BitConverter.ToInt32(image,table+offset+64)!=addr+501) continue;
+                int start=addr+text-textRva;
+                if (start>0 && start+501<image.Length && addr+17+BitConverter.ToInt32(image,start+13)==patch.CameraRva)
+                    entry=table+offset;
+            }
+            Assert(entry>0,"camera metadata entry");
+            int block=BitConverter.ToInt32(image,entry)+text-textRva;
+            // Simulate another link of the exact same camera layout without
+            // modifying any PE file, loading the game or using a live process.
+            var layoutBytes=new byte[501];
+            Array.Copy(image,block,layoutBytes,0,layoutBytes.Length);
+            int location=BitConverter.ToInt32(image,entry);
+            foreach (int shift in new[] {-8192, 0, 4096, 12288, 65536}) {
+                int expected=patch.CameraRva+shift;
+                Assert(ClientLayout.VerifyOwner(layoutBytes,location+shift,expected-16,expected+32)==expected,"moved camera layout");
+            }
+            Reject<InvalidDataException>(delegate { ClientLayout.VerifyOwner(layoutBytes,location,patch.CameraRva+8,patch.CameraRva+32); },"below data bounds");
+            Reject<InvalidDataException>(delegate { ClientLayout.VerifyOwner(layoutBytes,location,patch.CameraRva,patch.CameraRva+8); },"truncated pair");
+            foreach (int at in new[] {entry+4,block+1,block+13,block+357,block+380,block+474,block+484}) {
+                image[at]^=1;
+                Reject<InvalidDataException>(delegate { layout(); },"incompatible camera data");
+                image[at]^=1;
+            }
+            Array.Copy(image,entry,image,table,72);
+            Reject<InvalidDataException>(delegate { layout(); },"duplicate layout");
+            patch.VerifyUnchanged(root);
+            Console.WriteLine("Verified client signatures, layout checks and original file hashes.");
         }
 
         public static int Main(string[] args)
         {
-            if (args.Length == 2) Integration(args[0], args[1]);
+            if (args.Length == 2 && args[0]=="--client") Client(args[1]);
+            else if (args.Length == 2) Integration(args[0], args[1]);
             else {
                 string temp = Path.Combine(Path.GetTempPath(),"Poe2Tpc-tests-"+Guid.NewGuid().ToString("N"));
                 Directory.CreateDirectory(temp);

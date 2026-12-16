@@ -1,8 +1,8 @@
-# Steam 1.0.0 verification
+# Steam hotfix verification
 
-Use [Building and packaging](BUILDING.md) for commands. The launcher targets
-Steam build 27353744. Repeat these checks before distributing a changed build.
-See [Camera behavior](CAMERA.md) for expected geometry and input conventions.
+Use [Building and packaging](BUILDING.md) for commands. Check each new
+launcher against the original release or a compatible signed Steam 1.0.x
+client. See [Camera behavior](CAMERA.md) for the input conventions.
 
 ## Offline checks
 
@@ -13,16 +13,20 @@ See [Camera behavior](CAMERA.md) for expected geometry and input conventions.
 2. Run the C# tests included in the build. These exercise coordinate transforms,
    capture and release, raw and absolute pointing, inversion, repeated samples,
    hotkeys, all 42 sight combinations and the launcher's recovery paths.
-3. With the game closed, run `BUILD.cmd --check`. Check both executables
-   and the asset index against the constants in `SteamSession.cs`.
-4. Run `tools/verify_steam.py`. It checks the area layout, rejects unknown
-   layouts, rebuilds the catalog and compares the generated artwork and
-   assignment report byte for byte with the checked-in files.
-5. Review all 12 integration cases. They cover normal and reordered indexes,
-   fog, missing sky material, native distance, wrong template, wrong version,
-   missing camera, fixed view, orbit, orbit with reticle and a complete
-   apply/restore cycle. Orbit with a sight and no scenery changes must have
-   one local player template and nine generated cursor bitmaps.
+3. With the game closed, run `BUILD.cmd --check`. Confirm that the displayed
+   build matches the installed Steam app manifest. A pending download, a
+   conflicting target build, an unsigned program or an ambiguous camera layout
+   must stop the check before the game files change.
+4. Run `tools/verify_steam.py`. It verifies the client again, tests a moved
+   layout and damaged input in memory, and checks the regenerated catalog,
+   artwork and area assignments. Inspect any optional fog omissions.
+5. Review all 15 integration cases. They cover normal and reordered indexes,
+   invalid entries, changed camera and cursor assets, fog, missing sky material,
+   native distance, incompatible recipes, fixed view, orbit, the reticle and
+   session recovery. Cancelling or replacing the index during preparation
+   must leave no active session. A completed session must restore its exact
+   input hash. Orbit with a sight and no scenery changes needs one local
+   player template and nine generated cursor bitmaps.
 6. Extract the source and player packages into new folders. Verify the hashes
    against `dist/SHA256SUMS.txt`, run the player executable with `--check`
    and rebuild the source from the extracted folder with a fresh Cargo target.
@@ -61,7 +65,17 @@ a diagonal. A shoulder change moves the image sideways, never the forward
 axis. Check strafe and diagonal keys separately. Remove obstacles and nearby
 targets as confounding factors before comparing.
 
-## Observations on the test installation
+## Offline hotfix results
+
+On Steam 1.0.0b, build 27404403, the signed programs passed the layout and
+publisher checks. The camera and all nine default cursors matched. All 1,069
+area assignments matched the original report. The test installation had
+one altered optional fog effect, which the generator skipped. The private
+fixture passed the 15 integration cases and restored its starting index.
+These checks cover preparation and recovery. They cannot establish how
+movement and mouse input feel during play on a new build.
+
+## Original 27353744 gameplay observations
 
 These results apply to one installation. Hardware, client updates and area
 geometry can change them.

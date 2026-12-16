@@ -8,9 +8,9 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-[assembly: AssemblyTitle("Poe2Tpc • Steam 1.0.0")]
+[assembly: AssemblyTitle("Poe2Tpc • Steam 1.0")]
 [assembly: AssemblyDescription("Third-person WASD camera and area skies")]
-[assembly: AssemblyVersion("1.0.0.5")]
+[assembly: AssemblyVersion("1.0.1.0")]
 
 namespace Poe2Tpc
 {
@@ -113,7 +113,7 @@ namespace Poe2Tpc
         internal SceneCamera()
         {
             SuspendLayout();
-            Text = "Poe2Tpc  |  Steam 1.0.0";
+            Text = "Poe2Tpc  |  Steam 1.0  •  Automatic patch detection";
             Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
@@ -124,7 +124,7 @@ namespace Poe2Tpc
             BackColor = Back;
             ForeColor = Ink;
             Font = new Font("Segoe UI",9.5f);
-            TextAt(this,"POE2TPC      /      STEAM  1.0.0      /      EXPERIMENTAL",24,18,585,22,Accent,9f,FontStyle.Bold);
+            TextAt(this,"POE2TPC      /      STEAM  1.0      /      EXPERIMENTAL",24,18,585,22,Accent,9f,FontStyle.Bold);
             TextAt(this,"Third-person camera",22,41,460,43,Ink,21f,FontStyle.Regular,"Georgia");
             reset = ActionAt(this,"Defaults",521,38,108,33);
             reset.Click += delegate {
@@ -193,7 +193,8 @@ namespace Poe2Tpc
             try {
                 string root = SteamSession.Find();
                 if (AreaSkyFiles.HasSession(root)) status.Text = "Previous session found. Close the game, then choose Restore files.";
-                else status.Text = "Steam installation found. Check files tests your settings without starting the game.\r\n" + root;
+                else status.Text = "Steam build " + SteamManifest.Installed(root) +
+                    " found. Check files and Start via Steam both check patch compatibility automatically.";
             } catch (Exception e) { status.Text = e.Message; }
             FormClosing += delegate(object sender, FormClosingEventArgs e) {
                 if (cancel == null || e.CloseReason == CloseReason.WindowsShutDown) return;
@@ -425,9 +426,9 @@ namespace Poe2Tpc
                 string result = await Task.Run(delegate { return SteamSession.Run(job, values, Progress, cancel.Token, live); });
                 if (job == Job.Check) {
                     string[] lines = result.Split(new[] {'\n','\r'},StringSplitOptions.RemoveEmptyEntries);
-                    status.Text = "Offline check passed. Steam files are unchanged.\r\n" + lines[0] +
-                        (lines.Length > 1 ? "\r\n" + lines[1] : "");
-                    if (result.Contains("Scenery note:")) status.Text = "Check completed with scenery warnings. See launcher.log in\r\n" + SteamSession.Home;
+                    status.Text = lines[0] + "  •  Check passed." +
+                        (lines.Length > 1 ? "\r\n" + lines[1] : "") +
+                        (result.Contains("Scenery note:") ? "\r\nSome optional scenery was skipped. See launcher.log for details." : "");
                 } else status.Text = result;
             } catch (OperationCanceledException) {
                 status.Text = "Cancelled. Check files is available without starting the game.";
@@ -465,9 +466,13 @@ namespace Poe2Tpc
         {
             try {
                 if (args.Length == 1 && args[0] == "--check") {
+                    // WinExe has no console code page. Write UTF-8 directly to redirected handles.
+                    var utf8 = new System.Text.UTF8Encoding(false);
+                    Console.SetOut(new StreamWriter(Console.OpenStandardOutput(),utf8) { AutoFlush = true });
+                    Console.SetError(new StreamWriter(Console.OpenStandardError(),utf8) { AutoFlush = true });
                     var values = ViewSettings.Load(Path.Combine(SteamSession.Home,"view.txt"));
                     Console.WriteLine(SteamSession.Run(Job.Check,values,Console.WriteLine,CancellationToken.None));
-                    Console.WriteLine("Offline check passed. The original Steam index is unchanged.");
+                    Console.WriteLine("Offline check passed. The installed asset index is unchanged.");
                     return 0;
                 }
                 if (args.Length != 0) { Console.Error.WriteLine("Only --check is supported."); return 2; }

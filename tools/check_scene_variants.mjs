@@ -5,7 +5,7 @@ import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
-const [game, recipeDir, helper, moduleRoot, scratchBase, reportFile, version, launcherTests]=process.argv.slice(2);
+const [game, recipeDir, helper, moduleRoot, scratchBase, reportFile, version, launcherTests, expectedIndex]=process.argv.slice(2);
 assert.equal(version,'1.0.0','Expected a Steam 1.0.0 recipe');
 const filename='scenes-1.0.0.json';
 const {murmur64a}=await import(pathToFileURL(path.join(moduleRoot,'dist/utils/murmur2.js')));
@@ -22,8 +22,8 @@ const digest=b=>createHash('sha256').update(b).digest('hex');
 const parse=b=>{const out=Buffer.alloc(decompressedBundleSize(b));decompressSliceInBundle(b,0,out);return out;};
 const stockIndex=path.join(game,'_.index.bin');
 const stock=fs.readFileSync(stockIndex);
-assert.equal(digest(stock),'c64db2d2c98d8fa6e4353eace74dce3afe68dbdeeb15bd34f46f28cbe70c8ec0',
-    'Use a restored Steam 1.0.0 installation');
+assert.equal(digest(stock),expectedIndex ?? 'c64db2d2c98d8fa6e4353eace74dce3afe68dbdeeb15bd34f46f28cbe70c8ec0',
+    'The input index changed during the offline checks');
 assert(!fs.existsSync(stockIndex+'.poe2tpc-sky-original'));
 assert(!fs.existsSync(path.join(game,'poe2tpc-skies.session')));
 const pristine=parse(stock), catalog=JSON.parse(fs.readFileSync(path.join(recipeDir,filename)));
@@ -75,13 +75,22 @@ for(const [suffix] of releaseCases){
     sample.push(scene);
 }
 const table=[];
+// Archives are read-only. Sandboxed Windows sessions and some file systems
+// restrict hard links. A private copy has the same isolation in that case.
+function shareArchive(source,destination) {
+    try { fs.linkSync(source,destination); }
+    catch (e) {
+        if (!['EPERM','EACCES','EXDEV','ENOTSUP'].includes(e.code)) throw e;
+        fs.copyFileSync(source,destination,fs.constants.COPYFILE_EXCL);
+    }
+}
 const scratch=fs.mkdtempSync(path.join(path.resolve(scratchBase),'poe2-scene-qa-'));
 try {
     for(const i of new Set([...before.records.values()].map(r=>r.group))){
         const rel=before.names[i],source=path.join(game,rel),to=path.join(scratch,rel);
         assert(rel.endsWith('.bundle.bin') && !path.isAbsolute(rel) && !rel.split(/[\\/]/).includes('..'));
         fs.mkdirSync(path.dirname(to),{recursive:true});
-        fs.linkSync(source,to);
+        shareArchive(source,to);
     }
     const redRef=before.records.get(red.id);
     const redOrg=Buffer.alloc(redRef.length);decompressSliceInBundle(fs.readFileSync(path.join(scratch,before.names[redRef.group])),redRef.offset,redOrg);
@@ -205,6 +214,33 @@ try {
         for(const name of [inputPath,outIndex,outBundle])fs.unlinkSync(name);
     }
     assert.notEqual(table[0].inputSha256,table[1].inputSha256);
+    for(const mode of ['invalid-unrelated-row','changed-camera','changed-cursor']){
+        const raw=Buffer.from(pristine), first=before.firstFile;
+        let expected;
+        if(mode==='invalid-unrelated-row'){
+            let at=first;
+            while(wanted.has(raw.readBigUInt64BE(at)))at+=20;
+            assert(at<first+before.filesLength);
+            raw.writeUInt32LE(before.names.length,at+8);
+            expected=/asset range is outside/;
+        }else{
+            // Substitute another valid archive entry in the disposable index
+            // so the identity check sees different input with a legal range.
+            const key=mode==='changed-camera'?catalog.camera.id:cursors.keys().next().value;
+            const src=first+redRef.row+8, to=first+before.records.get(key).row+8;
+            raw.copy(raw,to,src,src+12);
+            expected=mode==='changed-camera'?/character template differs/:/Default cursor differs/;
+        }
+        const input=path.join(scratch,'_.index.bin'), idx=path.join(scratch,'bad.index'), bundle=path.join(scratch,'bad.bundle');
+        const bytes=store(raw);
+        fs.writeFileSync(input,bytes,{flag:'wx'});
+        const test=spawnSync(helper,['view',scratch,recipeDir,idx,bundle,'0','0','0','22','0','65','0','orbit-reticle'],{encoding:'utf8'});
+        assert.equal(test.status,1,test.stderr);assert.match(test.stderr,expected);
+        assert(!fs.existsSync(idx)&&!fs.existsSync(bundle));
+        assert.equal(digest(fs.readFileSync(input)),digest(bytes));
+        table.push({mode,log:test.stderr.trim()});console.log(mode,'rejected');
+        fs.unlinkSync(input);
+    }
     {
         const input=path.join(scratch,'_.index.bin'), idx=path.join(scratch,'view.index'), bundle=path.join(scratch,'view.bundle');
         fs.writeFileSync(input,stock,{flag:'wx'});
@@ -284,7 +320,7 @@ try {
             for(const i of new Set([...before.records.values()].map(r=>r.group))){
                 const rel=before.names[i],dest=path.join(archives,rel);
                 fs.mkdirSync(path.dirname(dest),{recursive:true});
-                fs.linkSync(path.join(scratch,rel),dest);
+                shareArchive(path.join(scratch,rel),dest);
             }
             const localIndex=path.join(archives,'_.index.bin');
             fs.writeFileSync(localIndex,stock,{flag:'wx'});

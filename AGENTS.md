@@ -1,14 +1,15 @@
-# Working on the Steam 1.0.0 branch
+# Working on the Steam 1.0 branch
 
 Read README.md, docs/STEAM_1_0.md and docs/BUILDING.md. Run BUILD.cmd --check
 with Steam's game client closed. Keep generated packages, diagnostic captures,
 runtime settings, game files and build products out of source control.
 
-SteamSession.cs checks the supported build and restores the asset index on exit.
+SteamPatch.cs and ClientLayout.cs check patch compatibility. SteamSession.cs
+restores the pre-session asset index on exit.
 The client scene code is in src/launcher/scenery/src/scenes/view.rs. Only the
 local player's camera should change. The launcher must release mouse control on
 focus loss. Test each axis separately before diagonal input and player movement.
 
-Keep the original asset index intact after every test. Test abnormal termination
+Keep the pre-session asset index intact after every test. Test abnormal termination
 and recovery on an isolated fixture. Check a clean build and a source export
 before publishing a release.

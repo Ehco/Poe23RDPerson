@@ -410,9 +410,11 @@ namespace Poe2Tpc
         readonly LiveControls live;
         ViewSettings current;
         readonly string log, root, receipt;
+        readonly SteamPatch patch;
         readonly DateTime opened;
-        internal OrbitController(string root, string log, ViewSettings settings, Action<string> progress, LiveControls live)
+        internal OrbitController(string root, string log, ViewSettings settings, Action<string> progress, LiveControls live, SteamPatch patch)
         {
+            this.patch = patch;
             this.log = log;
             this.root = root;
             opened=DateTime.UtcNow;
@@ -541,7 +543,7 @@ namespace Poe2Tpc
                                 cursor.X-origin.X,cursor.Y-origin.Y,true,alt<0,(alt & 1)!=0,cancel,relative,dx,dy,
                                 pointer!=null && pointer.RawAvailable);
                             if (move==OrbitModel.Motion.Aim && GetForegroundWindow()==window && !done.WaitOne(0)) {
-                                if (scene==null) scene=new SceneOrbit(root,client,opened,receipt);
+                                if (scene==null) scene=new SceneOrbit(root,client,opened,receipt,patch);
                                 if (!scene.Present(model.View,window)) {
                                     if (now>=allowUntil || engaged) {
                                         model.Blur();

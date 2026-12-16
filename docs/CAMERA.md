@@ -1,6 +1,6 @@
 # Camera behavior and reference notes
 
-The Steam 1.0.0 camera uses the local player's native follow and movement.
+The Steam 1.0 camera uses the local player's native follow and movement.
 The launcher supplies heading, pitch, zoom and a translation for framing.
 It never sends movement commands. All angles below describe the camera.
 

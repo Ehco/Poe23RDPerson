@@ -1,4 +1,4 @@
-"""Build 1.0.0 and export portable and source archives from explicit file lists."""
+"""Build 1.0.1 and export portable and source archives from explicit file lists."""
 import argparse
 from hashlib import sha256
 import os
@@ -10,7 +10,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
-NAME = "Poe2Tpc-Steam-1.0.0"
+NAME = "Poe2Tpc-Steam-1.0.1"
 EXE = "Poe2Tpc-1.0.exe"
 ART = "src/launcher/skies"
 THEMES = ("alpine", "ash", "coast", "dreadnought", "night", "red-vale")
@@ -21,7 +21,8 @@ SOURCES = (
     "package/SteamLibrary.cs", "qa/scene-assignments-1.0.0.json",
     "src/launcher/ReleaseFiles.cs", "src/launcher/AreaSkyFiles.cs", "src/launcher/build_steam10.py",
     "src/launcher/camera.ico", "src/launcher/launcher.manifest", "src/launcher/tests/Steam10Tests.cs",
-    "src/launcher/steam10/SteamSession.cs", "src/launcher/steam10/SceneCamera.cs",
+    "src/launcher/steam10/SteamSession.cs",
+    "src/launcher/steam10/SteamPatch.cs", "src/launcher/steam10/ClientLayout.cs", "src/launcher/steam10/SceneCamera.cs",
     "src/launcher/steam10/ViewSettings.cs", "src/launcher/steam10/OrbitController.cs",
     "src/launcher/steam10/CameraPose.cs", "src/launcher/steam10/SceneOrbit.cs",
     "src/launcher/steam10/OrbitMotion.cs", "src/launcher/steam10/PointerDisplay.cs",
