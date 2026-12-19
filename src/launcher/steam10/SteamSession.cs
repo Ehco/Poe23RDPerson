@@ -44,6 +44,26 @@ namespace Poe2Tpc
             if (GameState() != 0) throw new IOException("Close Path of Exile 2 before changing the camera or restoring files.");
         }
 
+        // The launcher owns the whole cycle: close a running client, patch it,
+        // then relaunch. Graceful close first; kill only if the window ignores it.
+        static void CloseRunning(Action<string> progress)
+        {
+            if (GameState() == 0) return;
+            progress("Closing the running Path of Exile 2 before patching...");
+            foreach (var process in Process.GetProcessesByName("PathOfExileSteam")) {
+                try { process.CloseMainWindow(); } catch (InvalidOperationException) { }
+                process.Dispose();
+            }
+            for (int i = 0; i < 30 && GameState() != 0; ++i) Thread.Sleep(500);
+            if (GameState() == 0) return;
+            foreach (var process in Process.GetProcessesByName("PathOfExileSteam")) {
+                try { process.Kill(); } catch (InvalidOperationException) { }
+                process.Dispose();
+            }
+            for (int i = 0; i < 10 && GameState() != 0; ++i) Thread.Sleep(500);
+            if (GameState() != 0) throw new IOException("Path of Exile 2 did not close. Close it and run the launcher again.");
+        }
+
         static void StartSteam()
         {
             foreach (string directory in SteamLibrary.SteamRoots()) {
@@ -104,7 +124,7 @@ namespace Poe2Tpc
             Directory.CreateDirectory(home);
             string log = Path.Combine(home, "launcher.log");
             File.AppendAllText(log, DateTime.Now.ToString("s") + " " + job + " " + root + Environment.NewLine);
-            RequireClosed();
+            if (job == Job.Play) CloseRunning(progress); else RequireClosed();
             if (job == Job.Restore) {
                 if (!AreaSkyFiles.HasSession(root)) return "No active camera session was found.";
                 Recover(root);

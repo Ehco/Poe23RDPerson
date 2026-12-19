@@ -40,8 +40,9 @@ enable.
 4. Keep **Third person**, **WASD mouse orbit**, **Auto capture** and **Raw mouse**
    on. Choose **Diamond** and **Blue-white**. Leave **Hold Alt to free** off for
    tap-to-toggle. **Defaults** restores this profile, including scenery options.
-5. Choose **Start via Steam**. Leave the launcher running. Set the game's own
-   input mode to **WASD**. The launcher leaves key bindings alone.
+5. The launcher closes a running game, patches it and relaunches it when it
+   opens. Keep it running until it confirms restoration after the game exits.
+   Set the game's own input mode to **WASD**. The launcher leaves key bindings alone.
 6. Enter an area and put the pointer inside the game. The diamond appears
    at the center when orbit engages. If the pointer stays free, tap **Left Alt**.
 

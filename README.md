@@ -20,8 +20,9 @@ build 27491293**. Any other build stops with a reviewed-launcher message.
    choose **Check files**. The result shows the pinned version and Steam
    build. A build outside the pinned releases stops with a reviewed-launcher
    message.
-3. For an authorized session, choose **Start via Steam**. Keep the launcher
-   open until it confirms restoration after the game closes.
+3. For an authorized session, open the launcher: it closes a running game,
+   patches it and relaunches it automatically. Keep it open until it confirms
+   restoration after the game closes. **Start via Steam** remains a manual retry.
 4. Use **WASD** in the game's input settings. The camera starts over the
    right shoulder, looking down 22°, with a 65% zoom limit. The player sits
    left of the center line. The aim diamond stays on that line.

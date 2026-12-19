@@ -31,7 +31,7 @@ namespace Poe2Tpc
         LiveControls live;
         readonly Panel diagram;
         CancellationTokenSource cancel;
-        bool playing, filling;
+        bool playing, filling, autoStarted;
 
         static Label TextAt(Control owner, string value, int x, int y, int w, int h, Color color,
             float size = 9.5f, FontStyle style = FontStyle.Regular, string face = "Segoe UI")
@@ -194,8 +194,11 @@ namespace Poe2Tpc
                 string root = SteamSession.Find();
                 if (AreaSkyFiles.HasSession(root)) status.Text = "Previous session found. Close the game, then choose Restore files.";
                 else status.Text = "Steam build " + SteamManifest.Installed(root) +
-                    " found. Check files and Start via Steam both verify the pinned release files.";
+                    " found. Opening the launcher closes a running game, patches it and relaunches it automatically.";
             } catch (Exception e) { status.Text = e.Message; }
+            Shown += delegate {
+                if (cancel == null && !autoStarted) { autoStarted = true; Run(Job.Play); }
+            };
             FormClosing += delegate(object sender, FormClosingEventArgs e) {
                 if (cancel == null || e.CloseReason == CloseReason.WindowsShutDown) return;
                 e.Cancel = true;
