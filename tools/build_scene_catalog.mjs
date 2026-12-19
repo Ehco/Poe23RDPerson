@@ -201,11 +201,13 @@ for(const [suffix,expected] of [['expedition_reef.env','coast'],['expedition_tun
     ['gallows/2_9_1.env','dreadnought'],['gallows/2_9_2.env','dreadnought'],['gallows/2_9_1_alt.env',''],
     ['gallows/1_5_boss.env',''],['gallows/1_town_music_change.env',''],['maps/rustbowl.env','dreadnought'],
     ['maps/orbalascrossing.env','dreadnought'],['maps/rockpools.env','coast'],
-    ['maps/steamingsprings.env','red-vale'],['maps/precipice.env','ash'],
+    ['maps/steamingsprings.env','red-vale'],
     ['maps/terraces.env','red-vale'],['maps/uniquemerchant02_farmland.env','red-vale'],
     ['maps/uniquemerchant03_raft.env','coast']]) {
     assert.equal(scenes.find(s=>s.name.endsWith('/'+suffix))?.sky,expected,suffix);
 }
+// Steam 1.0.0c removed the precipice env and added ten new maps.
+assert(!scenes.some(s=>s.name.endsWith('/maps/precipice.env')),'precipice removed in 1.0.0c');
 const fog_weather=[];
 for(const name of [...fogCandidates].sort((a,b)=>entries.get(BigInt('0x'+id(a)))?.archive.localeCompare(entries.get(BigInt('0x'+id(b)))?.archive)||a.localeCompare(b))) {
     const text=envText(asset(name).bytes).toLowerCase();

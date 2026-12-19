@@ -1,8 +1,9 @@
-# Steam hotfix verification
+# Steam pinned release verification
 
 Use [Building and packaging](BUILDING.md) for commands. Check each new
-launcher against the original release or a compatible signed Steam 1.0.x
-client. See [Camera behavior](CAMERA.md) for the input conventions.
+launcher against the two pinned releases: the original build 27353744 and
+Steam 1.0.0c build 27491293. See [Camera behavior](CAMERA.md) for the input
+conventions.
 
 ## Offline checks
 
@@ -15,8 +16,8 @@ client. See [Camera behavior](CAMERA.md) for the input conventions.
    hotkeys, all 42 sight combinations and the launcher's recovery paths.
 3. With the game closed, run `BUILD.cmd --check`. Confirm that the displayed
    build matches the installed Steam app manifest. A pending download, a
-   conflicting target build, an unsigned program or an ambiguous camera layout
-   must stop the check before the game files change.
+   conflicting target build, an unsigned program or a build outside the
+   pinned releases must stop the check before the game files change.
 4. Run `tools/verify_steam.py`. It verifies the client again, tests a moved
    layout and damaged input in memory, and checks the regenerated catalog,
    artwork and area assignments. Inspect any optional fog omissions.
@@ -65,15 +66,16 @@ a diagonal. A shoulder change moves the image sideways, never the forward
 axis. Check strafe and diagonal keys separately. Remove obstacles and nearby
 targets as confounding factors before comparing.
 
-## Offline hotfix results
+## Offline pinned release results
 
-On Steam 1.0.0b, build 27404403, the signed programs passed the layout and
-publisher checks. The camera and all nine default cursors matched. All 1,069
-area assignments matched the original report. The test installation had
-one altered optional fog effect, which the generator skipped. The private
-fixture passed the 15 integration cases and restored its starting index.
-These checks cover preparation and recovery. They cannot establish how
-movement and mouse input feel during play on a new build.
+On Steam 1.0.0c, build 27491293, the signed programs passed the publisher
+checks and the pinned file hashes matched. The camera owner at 0x4c1e380 and
+all nine default cursors matched. All 1,068 area assignments matched the
+regenerated 1.0.0c report. The test installation had one altered optional fog
+effect, which the generator skipped. The private fixture passed the 15
+integration cases and restored its starting index. These checks cover
+preparation and recovery. They cannot establish how movement and mouse input
+feel during play on a new build.
 
 ## Original 27353744 gameplay observations
 

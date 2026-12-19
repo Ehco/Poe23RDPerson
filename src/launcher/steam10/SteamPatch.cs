@@ -102,9 +102,15 @@ namespace Poe2Tpc
     internal sealed class SteamPatch
     {
         internal const uint OriginalBuild = 27353744;
+        internal const uint CurrentBuild = 27491293;
         internal const string OriginalIndex = "c64db2d2c98d8fa6e4353eace74dce3afe68dbdeeb15bd34f46f28cbe70c8ec0";
         const string OriginalGame = "42a4b820cfee1edddbd9492c120773afd16da1b727a7d34d0e960dd7dd64dd1e";
         const string OriginalStub = "8f3f62552a1fc3056fcf43276a82bc3553b2a19be03b551e3171c55cf64194e0";
+        // Pinned Steam 1.0.0c release: verified file hashes and camera owner.
+        const string CurrentGame = "e2631a38d0f60bf6b09a65322fe89832e179e72bc1446be235a2bed27292cb8e";
+        const string CurrentStub = "45e1c5eb8ce560f0d70be7bb9d65e094464088f681405e3c9128c9c46a68cdbd";
+        internal const string CurrentIndex = "7f9e74da96d6ca37e0fcab6d83533922e81158fb7f089a9d62bd285bdbcc1703";
+        const int CurrentCamera = 0x4c1e380;
         const string Game = "PathOfExileSteam.exe", Stub = "PathOfExile_x64Steam.exe";
 
         internal readonly uint Build;
@@ -140,13 +146,16 @@ namespace Poe2Tpc
                         throw new InvalidDataException("The original Steam 27353744 files differ from the verified release. Check the installed files.");
                     return new SteamPatch(build, "1.0.0", gameHash, stubHash, index, 0x4c13080);
                 }
+                if (build != CurrentBuild)
+                    throw new InvalidDataException("Steam build " + build.ToString(CultureInfo.InvariantCulture) +
+                        " is not a pinned, verified release (27353744 or 27491293). A reviewed launcher update is required.");
+                if (gameHash != CurrentGame || stubHash != CurrentStub || index != CurrentIndex)
+                    throw new InvalidDataException("The pinned Steam 1.0.0c build 27491293 files differ from the verified release. Check the installed files.");
                 ClientLayout.VerifyPublisher(stub);
                 ClientLayout.VerifyPublisher(game);
                 ClientLayout.VerifyBootstrapper(boot);
-                string version;
-                int camera = ClientLayout.Camera(main, out version);
                 if (SteamManifest.Installed(root) != build) throw Changed();
-                return new SteamPatch(build, version, gameHash, stubHash, index, camera);
+                return new SteamPatch(build, "1.0.0c", gameHash, stubHash, index, CurrentCamera);
             }
         }
 

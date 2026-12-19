@@ -12,9 +12,8 @@ namespace Poe2Tpc
     // downloaded rules, process search, guessed deltas or user-supplied addresses.
     internal static class ClientLayout
     {
-        // Digest of the DER leaf certificate on the signed 1.0.0b Steam files.
+        // Digest of the DER leaf certificate on the signed Steam files.
         const string Certificate = "1d568780fef115f0183d3e7958e9b43c1ce7a13337dcd763b0e0bbe98264912b";
-        const string CameraLayout = "83837f40904a10308dd4fe01d138be0a2c77539e0c113163eaa77aa164ce1e13";
 
         [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
         struct TrustFile {
@@ -64,21 +63,6 @@ namespace Poe2Tpc
         static InvalidDataException Unsupported()
         {
             return new InvalidDataException("This Steam client has a different camera layout. A compatible launcher update is required.");
-        }
-
-        internal static string ReadVersion(string data)
-        {
-            const string marker = "/tags/";
-            int at = data.IndexOf(marker, StringComparison.Ordinal);
-            if (at < 0 || data.IndexOf(marker, at + marker.Length, StringComparison.Ordinal) >= 0)
-                throw Unsupported();
-            at += marker.Length;
-            int end = data.IndexOf('\0', at);
-            if (end < at || end - at > 12) throw Unsupported();
-            string tag = data.Substring(at, end - at);
-            if (!Regex.IsMatch(tag, @"\A1\.0\.(?:0|[1-9][0-9]{0,2})[a-z]{0,2}\z", RegexOptions.CultureInvariant))
-                throw new InvalidDataException("Only compatible Steam 1.0.x clients are supported. This game version needs a launcher update.");
-            return tag;
         }
 
         sealed class Section {
@@ -147,51 +131,6 @@ namespace Poe2Tpc
                 throw new InvalidDataException("The Steam startup program has changed. Check for a compatible launcher update.");
         }
 
-        // Six contiguous x64 unwind ranges cover the 1.0.0b camera owner.
-        // Only accept the complete, unique layout. Hash all 501 bytes except
-        // the linker's relative displacements. Those referencing the owner
-        // must agree independently on one aligned pair in the data section.
-        static readonly int[] Boundaries = { 0, 23, 33, 389, 443, 467, 501 };
-        static readonly int[] RelativeFields = { 13, 19, 44, 56, 85, 101, 173, 183, 193, 296, 306, 345, 357, 368, 380, 446, 474, 484 };
-
-        internal static int Camera(Stream stream, out string version)
-        {
-            var sections = Sections(stream);
-            Section names = sections[".rdata"], code = sections[".text"], vars = sections[".data"], unwind = sections[".pdata"];
-            version = ReadVersion(Encoding.ASCII.GetString(Read(stream, names.Start, names.Size)));
-            byte[] entries = Read(stream, unwind.Start, unwind.Size);
-            int found = -1;
-            for (int i = 0; i <= entries.Length - 6 * 12; i += 12) {
-                int start = BitConverter.ToInt32(entries, i);
-                if (start < code.Address || start - code.Address > Math.Min(code.Size, code.Length) - 501) continue;
-                int j = 0;
-                for (; j < 6; ++j)
-                    if (BitConverter.ToInt32(entries, i + 12*j) != start + Boundaries[j] ||
-                        BitConverter.ToInt32(entries, i + 12*j + 4) != start + Boundaries[j + 1]) break;
-                if (j != 6) continue;
-                if (found != -1) throw Unsupported();
-                found = start;
-            }
-            if (found < 0) throw Unsupported();
-            byte[] layout = Read(stream, code.Start + (long)found - code.Address, 501);
-            return VerifyOwner(layout, found, vars.Address + vars.Length, vars.Address + vars.Size);
-        }
-
-        internal static int VerifyOwner(byte[] layout, int found, int first, int end)
-        {
-            if (layout.Length != 501 || found < 0 || first <= 0 || end <= first) throw Unsupported();
-            long camera = (long)found + 17 + BitConverter.ToInt32(layout, 13);
-            if ((camera & 7) != 0 || camera < first || camera + 16 > end) throw Unsupported();
-            foreach (int field in new[] { 13, 357, 368, 380, 446, 474, 484 }) {
-                int member = field == 13 || field == 380 || field == 474 ? 0 : 8;
-                if (found + (long)field + 4 + BitConverter.ToInt32(layout, field) != camera + member)
-                    throw Unsupported();
-            }
-            layout = (byte[])layout.Clone();
-            foreach (int field in RelativeFields) Array.Clear(layout, field, 4);
-            using (var data = new MemoryStream(layout, false))
-                if (ReleaseFiles.Hash(data) != CameraLayout) throw Unsupported();
-            return (int)camera;
-        }
+        // The pinned release camera owner is recorded in SteamPatch.CurrentCamera.
     }
 }

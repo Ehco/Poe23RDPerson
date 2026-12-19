@@ -4219,11 +4219,6 @@
     "terrain": false
   },
   {
-    "name": "metadata/environmentsettings/maps/academy.env",
-    "sky": "",
-    "terrain": true
-  },
-  {
     "name": "metadata/environmentsettings/maps/alpineridge_abyss.env",
     "sky": "",
     "terrain": false
@@ -4395,6 +4390,11 @@
     "weather": "metadata/effects/weather_attachments/map_burial_bog/weather_attachment.ao"
   },
   {
+    "name": "metadata/environmentsettings/maps/cabaret.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
     "name": "metadata/environmentsettings/maps/caldera.env",
     "sky": "ash",
     "terrain": true,
@@ -4469,6 +4469,16 @@
     "weather": "metadata/effects/weather_attachments/g4_8/weather_attachment.ao"
   },
   {
+    "name": "metadata/environmentsettings/maps/cloister_boss.env",
+    "sky": "",
+    "terrain": false
+  },
+  {
+    "name": "metadata/environmentsettings/maps/cloister.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
     "name": "metadata/environmentsettings/maps/creek_abyss.env",
     "sky": "",
     "terrain": false
@@ -4528,17 +4538,6 @@
     "weather": "metadata/effects/weather_attachments/g2_8/weather_attachment.ao"
   },
   {
-    "name": "metadata/environmentsettings/maps/divineheights_indoors.env",
-    "sky": "",
-    "terrain": true
-  },
-  {
-    "name": "metadata/environmentsettings/maps/divineheights.env",
-    "sky": "alpine",
-    "terrain": true,
-    "weather": "metadata/effects/weather_attachments/map_alpine/weather_attachment.ao"
-  },
-  {
     "name": "metadata/environmentsettings/maps/docks_arena.env",
     "sky": "",
     "terrain": true
@@ -4561,6 +4560,11 @@
   },
   {
     "name": "metadata/environmentsettings/maps/domes.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/domicile.env",
     "sky": "",
     "terrain": true
   },
@@ -4603,6 +4607,11 @@
   },
   {
     "name": "metadata/environmentsettings/maps/geode.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
+    "name": "metadata/environmentsettings/maps/ghetto.env",
     "sky": "",
     "terrain": true
   },
@@ -4670,12 +4679,6 @@
     "terrain": true
   },
   {
-    "name": "metadata/environmentsettings/maps/kingdomsedge.env",
-    "sky": "red-vale",
-    "terrain": true,
-    "weather": "metadata/effects/weather_attachments/act1/huntingground/falling_wind.ao"
-  },
-  {
     "name": "metadata/environmentsettings/maps/lake.env",
     "sky": "coast",
     "terrain": true,
@@ -4703,18 +4706,12 @@
     "terrain": true
   },
   {
-    "name": "metadata/environmentsettings/maps/mapoverlook.env",
+    "name": "metadata/environmentsettings/maps/marrow.env",
     "sky": "",
     "terrain": true
   },
   {
-    "name": "metadata/environmentsettings/maps/marooned.env",
-    "sky": "coast",
-    "terrain": true,
-    "weather": "metadata/effects/weather_attachments/g3_3_new/weather_attachment.ao"
-  },
-  {
-    "name": "metadata/environmentsettings/maps/marrow.env",
+    "name": "metadata/environmentsettings/maps/mausoleum.env",
     "sky": "",
     "terrain": true
   },
@@ -4738,6 +4735,11 @@
     "sky": "dreadnought",
     "terrain": true,
     "weather": "metadata/effects/weather_attachments/map_mesa/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/mezzanine.env",
+    "sky": "",
+    "terrain": true
   },
   {
     "name": "metadata/environmentsettings/maps/mineshaft.env",
@@ -4852,16 +4854,16 @@
     "weather": "metadata/effects/weather_attachments/g3_3_new/weather_attachment.ao"
   },
   {
+    "name": "metadata/environmentsettings/maps/plaza.env",
+    "sky": "red-vale",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g5_5/clearfell_screenfogwithleaves.ao"
+  },
+  {
     "name": "metadata/environmentsettings/maps/port.env",
     "sky": "coast",
     "terrain": true,
     "weather": "metadata/effects/weather_attachments/g4_2_2/weather_attachment.ao"
-  },
-  {
-    "name": "metadata/environmentsettings/maps/precipice.env",
-    "sky": "ash",
-    "terrain": true,
-    "weather": "metadata/effects/weather_attachments/act1/village/village_embers.ao"
   },
   {
     "name": "metadata/environmentsettings/maps/precursortower_boss.env",
@@ -5069,6 +5071,11 @@
     "terrain": true
   },
   {
+    "name": "metadata/environmentsettings/maps/septic.env",
+    "sky": "",
+    "terrain": true
+  },
+  {
     "name": "metadata/environmentsettings/maps/sevenwaters.env",
     "sky": "dreadnought",
     "terrain": true,
@@ -5160,11 +5167,6 @@
     "terrain": true
   },
   {
-    "name": "metadata/environmentsettings/maps/suburb.env",
-    "sky": "",
-    "terrain": true
-  },
-  {
     "name": "metadata/environmentsettings/maps/sump.env",
     "sky": "",
     "terrain": true
@@ -5202,17 +5204,6 @@
     "name": "metadata/environmentsettings/maps/terraces.env",
     "sky": "red-vale",
     "terrain": true
-  },
-  {
-    "name": "metadata/environmentsettings/maps/trail_boss.env",
-    "sky": "",
-    "terrain": false
-  },
-  {
-    "name": "metadata/environmentsettings/maps/trail.env",
-    "sky": "coast",
-    "terrain": false,
-    "weather": "metadata/effects/weather_attachments/g3_3_new/weather_attachment.ao"
   },
   {
     "name": "metadata/environmentsettings/maps/trenches.env",
@@ -5424,12 +5415,6 @@
     "weather": "metadata/effects/weather_attachments/league_ritual/pitfightsmog.ao"
   },
   {
-    "name": "metadata/environmentsettings/maps/urbanpark.env",
-    "sky": "night",
-    "terrain": true,
-    "weather": "metadata/effects/weather_attachments/act1/graveyard/graveyard_screenfog.ao"
-  },
-  {
     "name": "metadata/environmentsettings/maps/vaalcity_abyss.env",
     "sky": "",
     "terrain": false
@@ -5486,6 +5471,12 @@
     "sky": "dreadnought",
     "terrain": true,
     "weather": "metadata/effects/weather_attachments/g4_11_1/weather_attachment.ao"
+  },
+  {
+    "name": "metadata/environmentsettings/maps/wharf.env",
+    "sky": "coast",
+    "terrain": true,
+    "weather": "metadata/effects/weather_attachments/g5_1/rainatteachment.ao"
   },
   {
     "name": "metadata/environmentsettings/maps/willow.env",

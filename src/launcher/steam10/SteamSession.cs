@@ -114,7 +114,7 @@ namespace Poe2Tpc
             AreaSkyFiles.RequireClean(root);
             progress("Checking the installed Steam build, both programs and the camera layout...");
             SteamPatch patch = SteamPatch.Detect(root);
-            string detected = patch.Label + " - " + (patch.Build == SteamPatch.OriginalBuild ? "original release" : "auto-detected");
+            string detected = patch.Label + " - " + (patch.Build == SteamPatch.OriginalBuild ? "original release" : "pinned release");
             File.AppendAllText(log, detected + Environment.NewLine);
             progress(detected + "\r\nChecking the selected camera and scenery files...");
             string release = ReleaseFiles.Prepare(home, cancel);

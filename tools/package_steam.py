@@ -1,4 +1,4 @@
-"""Build 1.0.1 and export portable and source archives from explicit file lists."""
+"""Build 1.0.2 and export portable and source archives from explicit file lists."""
 import argparse
 from hashlib import sha256
 import os
@@ -10,7 +10,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
-NAME = "Poe2Tpc-Steam-1.0.1"
+NAME = "Poe2Tpc-Steam-1.0.2"
 EXE = "Poe2Tpc-1.0.exe"
 ART = "src/launcher/skies"
 THEMES = ("alpine", "ash", "coast", "dreadnought", "night", "red-vale")

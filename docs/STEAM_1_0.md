@@ -1,6 +1,6 @@
 # Poe2Tpc • Steam 1.0 controls
 
-**Launcher 1.0.1 · Windows x64 · Compatible Steam 1.0.x clients · Experimental**
+**Launcher 1.0.2 · Windows x64 · Pinned Steam 1.0.0 / 1.0.0c clients · Experimental**
 
 The launcher temporarily replaces the game's local asset index. Orbit
 reads the running client and writes values to the mod's four camera settings.
@@ -12,19 +12,21 @@ A successful file check cannot guarantee that every scene will work in game.
 ## After a Steam update
 
 Let Steam finish the update and close the game. Open this launcher as usual.
-**Start via Steam** checks the installed version and camera layout every time.
-For a preview first, use **Check files**. A compatible update shows its
-version and build, for example **Steam 1.0.0b (build 27404403) - auto-detected**.
-Your saved controls carry over. You can keep the same launcher after a
-compatible hotfix. There is no background updater or download to enable.
+**Start via Steam** verifies the pinned release files every time. For a
+preview first, use **Check files**. A pinned update shows its version and
+build, for example **Steam 1.0.0c (build 27491293) - pinned release**. Your
+saved controls carry over. A build outside the pinned releases stops with a
+reviewed-launcher message. There is no background updater or download to
+enable.
 
 - **Update pending** means Steam has more work to do. Let it finish, close
   the game and try again.
 - **Optional scenery skipped** means the launcher left an unfamiliar effect
   as installed. A successful camera check still counts. The log lists the effect.
-- **Signature or layout mismatch** means the launcher stopped. Check Steam's
+- **Signature or hash mismatch** means the launcher stopped. Check Steam's
   update status and run **Check files** again. A new certificate, a changed
-  camera or an unsupported version needs a compatible launcher release.
+  camera or a build outside the pinned releases needs a compatible launcher
+  release.
 - **Previous session** means the backup must be recovered first. Use
   **Restore files** with the game closed. See the recovery instructions below.
 

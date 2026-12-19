@@ -49,8 +49,8 @@ def payload():
     art = (RECIPE / "scene-art.bin").read_bytes()
     data = (RECIPE / "scenes-1.0.0.json").read_bytes()
     catalog = json.loads(data)
-    if (sha256(data).hexdigest() != "ee56ca78942e26983e9022968f63d77e4c8da1d6cfb76df0f9427a2d9dec9988"
-            or catalog["version"] != "1.0.0" or len(catalog["scenes"]) != 1069
+    if (sha256(data).hexdigest() != "27b50a64d81070383dabbab53261ed1b8cf6a2949d64fd5cbcd0d0140f44b988"
+            or catalog["version"] != "1.0.0" or len(catalog["scenes"]) != 1068
             or catalog["camera"]["id"] != "353bb2634b3caa9e"
             or catalog["camera"]["sha256"] != "0a55da3a84822bd6bb48a4bd429f3ad57042b09e0b63833c4d9274a67e037480"
             or sha256(art).hexdigest() != "e04acddf860c8bed7dccd64f393ae3fbd4c8bfef7574ee9430b916f1da5ed654"):

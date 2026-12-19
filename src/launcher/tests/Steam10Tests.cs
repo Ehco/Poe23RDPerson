@@ -544,7 +544,7 @@ namespace Poe2Tpc
             Assert(build(update+"\"BytesToStage\" \"8000000000\" \"BytesStaged\" \"8000000000\" "+tail)==27404403,"complete large update");
             Reject<IOException>(delegate { build(update+"\"BytesToDownload\" \"1024\" \"BytesDownloaded\" \"512\" "+tail); },"partial download");
             Reject<IOException>(delegate { build(update+"\"BytesToStage\" \"512\" \"BytesStaged\" \"0\" "+tail); },"partial install");
-            Reject<IOException>(delegate { build(update+"\"BytesToStage\" \"512\" "+tail); },"incomplete metadata");
+            Reject<IOException>(delegate { build(update+"\"BytesToStage\" \"512\" "+tail); }, "incomplete metadata");
             foreach (string bad in new[] { data.Replace("2694490","1")+tail, data.Replace("27353744","27353743")+tail,
                     data.Replace("27353744","027353744")+tail, data.Replace("27353744","27404403b")+tail,
                     data.Replace("installdir","game_path")+tail, data.Replace("PoE Test","Other")+tail,
@@ -553,15 +553,6 @@ namespace Poe2Tpc
                     data.Replace("buildid","TargetBuildID")+tail.Replace("manifest","buildid").Replace("\"1\"","\"27353744\""),
                     "", "\"AppState\" { }" })
                 Reject<InvalidDataException>(delegate { build(bad); },"ambiguous or invalid install");
-            foreach (string tag in new[] {"1.0.0","1.0.0b","1.0.0c","1.0.1","1.0.12a"})
-                Assert(ClientLayout.ReadVersion(" tags/1.0.0\0/tags/"+tag+"\0 Windows x64\0")==tag,"exact signed release marker");
-            foreach (string tag in new[] { "1.0.0", " tags/1.0.0\0", "/tags/1.0.0b", "/tags/1.0.0b\0/tags/1.1.0\0",
-                "/tags/1.0.0beta\0","/tags/1.0.01\0","/tags/1.0.0b-test\0","/tags/1.1.0\0","/tags/2.0.0\0","/tags/0.5.5h\0" })
-                Reject<InvalidDataException>(delegate { ClientLayout.ReadVersion(tag); },"unexpected release marker");
-            Reject<InvalidDataException>(delegate {
-                string tag;
-                ClientLayout.Camera(new MemoryStream(new byte[63]),out tag);
-            }, "truncated client");
         }
 
         static void Waits()
@@ -671,58 +662,9 @@ namespace Poe2Tpc
                 Assert(patch.CameraRva==0x4c13080 && patch.IndexHash==SteamPatch.OriginalIndex,"original release");
                 return;
             }
-            if (patch.Build==27404403) Assert(patch.CameraRva==0x4c16280 && patch.Version=="1.0.0b","December hotfix");
-            byte[] image=File.ReadAllBytes(Path.Combine(root,"PathOfExileSteam.exe"));
-            Func<int> layout=delegate {
-                string version;
-                using (var s=new MemoryStream(image,false)) return ClientLayout.Camera(s,out version);
-            };
-            Assert(layout()==patch.CameraRva,"independent file check");
-            // These negative cases change a private array, never the installed file.
-            int pe=BitConverter.ToInt32(image,60);
-            foreach (int at in new[] {0,pe,pe+4,pe+24,pe+164,pe+264}) {
-                image[at]^=1;
-                Reject<InvalidDataException>(delegate { layout(); },"incompatible PE header");
-                image[at]^=1;
-            }
-            int section=pe+264, table=0, text=0, textRva=0;
-            for(int i=0; i<BitConverter.ToUInt16(image,pe+6); ++i,section+=40) {
-                string name=System.Text.Encoding.ASCII.GetString(image,section,8).TrimEnd('\0');
-                if(name==".pdata") table=BitConverter.ToInt32(image,section+20);
-                if(name==".text") {
-                    text=BitConverter.ToInt32(image,section+20);
-                    textRva=BitConverter.ToInt32(image,section+12);
-                }
-            }
-            int entry=0;
-            for(int offset=0;offset<=BitConverter.ToInt32(image,pe+164)-72;offset+=12) {
-                int addr=BitConverter.ToInt32(image,table+offset);
-                if(BitConverter.ToInt32(image,table+offset+4)!=addr+23 ||
-                    BitConverter.ToInt32(image,table+offset+64)!=addr+501) continue;
-                int start=addr+text-textRva;
-                if (start>0 && start+501<image.Length && addr+17+BitConverter.ToInt32(image,start+13)==patch.CameraRva)
-                    entry=table+offset;
-            }
-            Assert(entry>0,"camera metadata entry");
-            int block=BitConverter.ToInt32(image,entry)+text-textRva;
-            // Simulate another link of the exact same camera layout without
-            // modifying any PE file, loading the game or using a live process.
-            var layoutBytes=new byte[501];
-            Array.Copy(image,block,layoutBytes,0,layoutBytes.Length);
-            int location=BitConverter.ToInt32(image,entry);
-            foreach (int shift in new[] {-8192, 0, 4096, 12288, 65536}) {
-                int expected=patch.CameraRva+shift;
-                Assert(ClientLayout.VerifyOwner(layoutBytes,location+shift,expected-16,expected+32)==expected,"moved camera layout");
-            }
-            Reject<InvalidDataException>(delegate { ClientLayout.VerifyOwner(layoutBytes,location,patch.CameraRva+8,patch.CameraRva+32); },"below data bounds");
-            Reject<InvalidDataException>(delegate { ClientLayout.VerifyOwner(layoutBytes,location,patch.CameraRva,patch.CameraRva+8); },"truncated pair");
-            foreach (int at in new[] {entry+4,block+1,block+13,block+357,block+380,block+474,block+484}) {
-                image[at]^=1;
-                Reject<InvalidDataException>(delegate { layout(); },"incompatible camera data");
-                image[at]^=1;
-            }
-            Array.Copy(image,entry,image,table,72);
-            Reject<InvalidDataException>(delegate { layout(); },"duplicate layout");
+            if (patch.Build==SteamPatch.CurrentBuild)
+                Assert(patch.CameraRva==0x4c1e380 && patch.Version=="1.0.0c" && patch.IndexHash==SteamPatch.CurrentIndex,
+                    "pinned 1.0.0c release");
             patch.VerifyUnchanged(root);
             Console.WriteLine("Verified client signatures, layout checks and original file hashes.");
         }

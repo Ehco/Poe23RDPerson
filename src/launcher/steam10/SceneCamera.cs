@@ -10,7 +10,7 @@ using System.Windows.Forms;
 
 [assembly: AssemblyTitle("Poe2Tpc • Steam 1.0")]
 [assembly: AssemblyDescription("Third-person WASD camera and area skies")]
-[assembly: AssemblyVersion("1.0.1.0")]
+[assembly: AssemblyVersion("1.0.2.0")]
 
 namespace Poe2Tpc
 {
@@ -113,7 +113,7 @@ namespace Poe2Tpc
         internal SceneCamera()
         {
             SuspendLayout();
-            Text = "Poe2Tpc  |  Steam 1.0  •  Automatic patch detection";
+            Text = "Poe2Tpc  |  Steam 1.0  •  Pinned 1.0.0c";
             Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
@@ -194,7 +194,7 @@ namespace Poe2Tpc
                 string root = SteamSession.Find();
                 if (AreaSkyFiles.HasSession(root)) status.Text = "Previous session found. Close the game, then choose Restore files.";
                 else status.Text = "Steam build " + SteamManifest.Installed(root) +
-                    " found. Check files and Start via Steam both check patch compatibility automatically.";
+                    " found. Check files and Start via Steam both verify the pinned release files.";
             } catch (Exception e) { status.Text = e.Message; }
             FormClosing += delegate(object sender, FormClosingEventArgs e) {
                 if (cancel == null || e.CloseReason == CloseReason.WindowsShutDown) return;

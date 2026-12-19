@@ -67,13 +67,13 @@ check. Keep the entire fixture out of Git and distributed packages.
 
 ## Compatibility checks
 
-`SteamPatch.cs` reads the installed app state and records per-session file
-hashes. `ClientLayout.cs` verifies the Windows signatures with cached trust
-data and checks the signing certificate, release family and camera layout.
-The original 27353744 client retains the original exact-hash path.
-A later client must match the layout in the signed Steam 1.0.0b image.
-A publisher certificate change or new camera implementation requires review.
-Never relax the checks just to accept a new build number.
+`SteamPatch.cs` reads the installed app state and pins the verified releases:
+the original 27353744 exact-hash path and Steam 1.0.0c build 27491293 with its
+own file hashes and camera owner. `ClientLayout.cs` verifies the Windows
+signatures with cached trust data and checks the signing certificate and the
+startup program. Any other build number stops the check. A publisher
+certificate change or new camera implementation requires review. Never relax
+the checks just to accept a new build number.
 
 ## Package
 
@@ -85,9 +85,9 @@ Omit `--check` to build on a machine without the game. The script rebuilds
 the launcher, packs only the listed files, checks every ZIP entry against its
 source and writes three files under `dist\`.
 
-- `Poe2Tpc-Steam-1.0.1.zip` contains a portable launcher, start script,
+- `Poe2Tpc-Steam-1.0.2.zip` contains a portable launcher, start script,
   controls guide and notices.
-- `Poe2Tpc-Steam-1.0.1-source.zip` contains an independent project with
+- `Poe2Tpc-Steam-1.0.2-source.zip` contains an independent project with
   build scripts, source, original art and tests.
 - `SHA256SUMS.txt` lists both archive hashes.
 
